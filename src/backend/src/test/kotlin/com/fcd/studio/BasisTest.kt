@@ -138,6 +138,7 @@ class BasisTest {
         assertTrue(p.bool("manual"))
         assertEquals("tester", p.text("approver"))
         assertTrue(OverviewPlate(fcd, "FCD-basis", "test", false).render().contains("HANDMATIG · tester"))
+        assertTrue(OverviewPlate(fcd, "FCD-basis", "test", false).render().contains("class=\"fcd-icoon\""))
 
         // A gate without policies: a finding that does not block.
         fcd = written(Edits.putGate(fcd, "empty", "Lege gate", create = true))

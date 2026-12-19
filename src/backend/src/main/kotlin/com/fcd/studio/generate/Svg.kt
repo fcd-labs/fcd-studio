@@ -9,6 +9,28 @@ class Svg {
 
     val size: Int get() = out.size
 
+    /** The icon of FCD (src/frontend/public/fcd-icoon.svg): the circle in four blues, the product in the middle. */
+    fun icon(
+        x: Double,
+        y: Double,
+        size: Double,
+    ) {
+        add(
+            "<g class=\"fcd-icoon\" transform=\"translate(${f(x)} ${f(y)}) scale(${f(size / 100)})\">" +
+                "<rect width=\"100\" height=\"100\" rx=\"22\" fill=\"#FFF1B3\"/>" +
+                "<g fill=\"none\" stroke-width=\"12\" stroke-dasharray=\"47.5 178.7\">" +
+                listOf("#A9CBEE" to -82.5, "#6AA0DA" to 7.5, "#3A72B8" to 97.5, "#1E4A86" to 187.5).joinToString("") { (c, r) ->
+                    "<circle cx=\"50\" cy=\"50\" r=\"36\" stroke=\"$c\" transform=\"rotate($r 50 50)\"/>"
+                } +
+                "</g>" +
+                "<ellipse cx=\"44.5\" cy=\"37\" rx=\"5\" ry=\"3.2\" fill=\"#DC2626\" transform=\"rotate(-15 44.5 37)\"/>" +
+                "<ellipse cx=\"55.5\" cy=\"37\" rx=\"5\" ry=\"3.2\" fill=\"#DC2626\" transform=\"rotate(15 55.5 37)\"/>" +
+                "<rect x=\"38\" y=\"47\" width=\"24\" height=\"18\" rx=\"1.5\" fill=\"#16A34A\"/>" +
+                "<rect x=\"35\" y=\"40\" width=\"30\" height=\"8\" rx=\"1.5\" fill=\"#15803D\"/>" +
+                "<rect x=\"47.5\" y=\"40\" width=\"5\" height=\"25\" fill=\"#DC2626\"/></g>",
+        )
+    }
+
     fun add(s: String) {
         out += s
     }

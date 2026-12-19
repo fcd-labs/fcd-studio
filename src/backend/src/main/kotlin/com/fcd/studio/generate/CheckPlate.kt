@@ -36,8 +36,9 @@ class CheckPlate(
     private val views = PolicyView.all(fcd)
 
     fun render(): String {
-        svg.text(ax, 112.0, heading, 68, true)
-        svg.text(ax + 2, 162.0, source, 28, false, MUTED)
+        svg.icon(ax, 52.0, 120.0)
+        svg.text(ax + 148, 112.0, heading, 68, true)
+        svg.text(ax + 150, 162.0, source, 28, false, MUTED)
         var y = 220.0
         val colW = (aw - 40) / 2
         val left = rules(ax, y, colW)

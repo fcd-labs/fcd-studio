@@ -166,6 +166,7 @@ legend {
 }
 .top .brand strong {
   font-size: 20px;
+  white-space: nowrap;
   color: var(--accent);
 }
 .top .pick {
@@ -639,4 +640,11 @@ fieldset.segmented legend {
 }
 .rules li.note > strong {
   color: #c56a00;
+}
+
+.top .brand .logo {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-self: center;
 }

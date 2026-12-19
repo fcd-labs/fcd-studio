@@ -82,8 +82,9 @@ class OverviewPlate(
     }
 
     private fun header(): Double {
-        svg.text(ax, 112.0, heading, 68, true)
-        svg.text(ax + 2, 162.0, source, 28, false, if (findings != null) C_NORM else MUTED)
+        svg.icon(ax, 52.0, 120.0)
+        svg.text(ax + 148, 112.0, heading, 68, true)
+        svg.text(ax + 150, 162.0, source, 28, false, if (findings != null) C_NORM else MUTED)
         if (findings != null) {
             val badge = "VOORBEELD  ·  ${findings.size} bevindingen  ·  niet gegenereerd"
             val bw = tw(badge, 30, true) + 48
