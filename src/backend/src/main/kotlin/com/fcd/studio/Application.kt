@@ -103,6 +103,19 @@ data class LabelEdit(
     val statement: String? = null,
 )
 
+/** F14: a step in Gegevens. */
+data class StepEdit(
+    val name: String? = null,
+    val title: String? = null,
+    val level: String? = null,
+    val backlog: Boolean = false,
+)
+
+/** F12 and F14: another name for a policy or a step. */
+data class RenameRequest(
+    val to: String,
+)
+
 /** F9: move a gate or a policy one place: up (earlier) or down (later). */
 data class MoveRequest(
     val direction: String,
@@ -235,6 +248,28 @@ fun Application.module(service: StudioService) {
                 post("/policies/{name}/move") {
                     val b = call.body<MoveRequest>()
                     call.respond(service.edit(call.id()) { fcd, _ -> Edits.movePolicy(fcd, call.name(), b.up()) })
+                }
+                post("/steps") {
+                    val b = call.body<StepEdit>()
+                    val n = b.name ?: throw BadRequestException("name ontbreekt")
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.putStep(fcd, n, b.title, b.level, b.backlog, true) })
+                }
+                put("/steps/{name}") {
+                    val b = call.body<StepEdit>()
+                    call.respond(
+                        service.edit(call.id()) { fcd, _ -> Edits.putStep(fcd, call.name(), b.title, b.level, b.backlog, false) },
+                    )
+                }
+                delete("/steps/{name}") {
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deleteStep(fcd, call.name()) })
+                }
+                post("/steps/{name}/rename") {
+                    val b = call.body<RenameRequest>()
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.renameStep(fcd, call.name(), b.to) })
+                }
+                post("/policies/{name}/rename") {
+                    val b = call.body<RenameRequest>()
+                    call.respond(service.renamePolicy(call.id(), call.name(), b.to))
                 }
                 delete("/gates/{name}") {
                     call.respond(service.edit(call.id()) { fcd, _ -> Edits.deleteGate(fcd, call.name()) })

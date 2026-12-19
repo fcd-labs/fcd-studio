@@ -150,6 +150,45 @@ test('F10 Handmatig: een mens checkt, met een rol', async ({ page, request }) =>
   await expect(page.locator('[data-policy="unit-testing"] .tag.manual')).toHaveCount(0);
 });
 
+test('F14 Stappen in Gegevens, en F12 een policy hernoemen', async ({ page, request }) => {
+  page.on('dialog', (d) => d.accept());
+  await openFcd(page, 'basis');
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page.getByRole('button', { name: /^Stappen/ }).click();
+
+  // A new step, then another name: the pipeline follows.
+  await page.getByRole('button', { name: 'Nieuwe stap' }).click();
+  const editor = page.getByRole('region', { name: 'Gegevens bewerken' });
+  await editor.getByLabel('Naam (code, kebab-case)').fill('smoke-test');
+  await editor.getByLabel('Titel').fill('Smoketest');
+  await editor.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(page.locator('[data-label="steps/smoke-test"]')).toContainText('zonder policy');
+  await expect(editor.getByRole('heading', { name: 'Smoketest' })).toBeVisible();
+  await editor.getByLabel('Naam (code, kebab-case)').fill('rook-test');
+  await editor.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(page.locator('[data-label="steps/rook-test"]')).toBeVisible();
+  let yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toContain('- rook-test');
+  expect(yaml).not.toContain('smoke-test');
+  await editor.getByRole('button', { name: 'Verwijderen' }).click();
+  await expect(page.locator('[data-label="steps/rook-test"]')).toHaveCount(0);
+
+  // A policy gets another name; its step goes along.
+  await page.getByRole('tab', { name: 'Policies' }).click();
+  await page.locator('[data-policy="unit-testing"]').click();
+  await page.getByLabel('Naam (code, kebab-case)').fill('unit-tests-green');
+  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(page.locator('[data-policy="unit-tests-green"]')).toBeVisible();
+  yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toMatch(/policy: unit-tests-green/);
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+
+  // And back, for the steps that follow.
+  await page.getByLabel('Naam (code, kebab-case)').fill('unit-testing');
+  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(page.locator('[data-policy="unit-testing"]')).toBeVisible();
+});
+
 test('S2 Controleren: wat niet klopt zie je meteen, het houdt niet tegen, en genereren kan dan niet', async ({
   page,
 }) => {

@@ -59,7 +59,8 @@ export class App implements OnInit {
   draft = signal<Draft | null>(null);
 
   // Perspectives and principles (S1)
-  label = signal<{ kind: LabelKind; create: boolean; value: Label } | null>(null);
+  /** [original]: the name before editing (F14: a step can get another name). */
+  label = signal<{ kind: LabelKind; create: boolean; value: Label; original: string } | null>(null);
 
   // New FCD-‹naam› (S5)
   creating = signal(false);
@@ -262,15 +263,22 @@ export class App implements OnInit {
     const d = this.draft();
     if (!s || !d) return;
     const edit = toEdit(d, s.owned);
-    const call = d.isNew
-      ? this.api.createPolicy(s.id, d.name, edit)
-      : this.api.putPolicy(s.id, d.name, edit);
-    this.run(call, (next) => {
-      this.setState(next);
-      const p = next.policies.find((x) => x.name === d.name);
-      if (p) this.select(p);
-      this.notice.set(`Opgeslagen in het concept: ${p?.title ?? d.name}`);
-    });
+    const name = d.name.trim();
+    const original = this.selected();
+    const store = () =>
+      this.run(
+        d.isNew ? this.api.createPolicy(s.id, name, edit) : this.api.putPolicy(s.id, name, edit),
+        (next) => {
+          this.setState(next);
+          const p = next.policies.find((x) => x.name === name);
+          if (p) this.select(p);
+          this.notice.set(`Opgeslagen in het concept: ${p?.title ?? name}`);
+        },
+      );
+    // F12: a policy with another name is renamed first; its step, gate and explain follow.
+    if (!d.isNew && original && original !== name)
+      this.run(this.api.rename(s.id, 'policies', original, name), () => store());
+    else store();
   }
 
   remove(): void {
@@ -285,6 +293,13 @@ export class App implements OnInit {
     });
   }
 
+  /** F12: in a FCD-‹naam› only an own policy gets another name. */
+  canRename(): boolean {
+    const s = this.state();
+    if (!s?.owned) return true;
+    return !!s.policies.find((p) => p.name === this.selected())?.own;
+  }
+
   stepOwner(step: string): string | null {
     const d = this.draft();
     const owner = this.state()?.steps.find((s) => s.name === step)?.policy ?? null;
@@ -297,11 +312,21 @@ export class App implements OnInit {
     { kind: 'perspectives', title: 'Perspectieven', one: 'perspectief', text: 'Beschrijving' },
     { kind: 'principles', title: 'Principles', one: 'principle', text: 'Uitspraak' },
     { kind: 'gates', title: 'Gates', one: 'gate', text: null },
+    { kind: 'steps', title: 'Stappen', one: 'stap', text: null },
   ];
 
   labelsOf(kind: LabelKind): Label[] {
     const s = this.state();
-    return s ? s[kind] : [];
+    if (!s) return [];
+    if (kind === 'steps')
+      return s.steps.map((x) => ({
+        name: x.name,
+        title: x.title,
+        level: x.level,
+        backlog: x.backlog,
+        policy: x.policy,
+      }));
+    return s[kind];
   }
 
   labelText(kind: LabelKind, l: Label): string | null | undefined {
@@ -375,7 +400,17 @@ export class App implements OnInit {
     this.label.set({
       kind,
       create: value === null,
-      value: value ? { ...value } : { name: '', title: '', description: '', statement: '' },
+      value: value
+        ? { ...value }
+        : {
+            name: '',
+            title: '',
+            description: '',
+            statement: '',
+            level: 'subProduct',
+            backlog: false,
+          },
+      original: value?.name ?? '',
     });
   }
 
@@ -383,12 +418,19 @@ export class App implements OnInit {
     const s = this.state();
     const l = this.label();
     if (!s || !l) return;
-    this.run(this.api.putLabel(s.id, l.kind, l.value, l.create), (next) => {
-      this.setState(next);
-      const saved = next[l.kind].find((x) => x.name === l.value.name);
-      this.label.set(saved ? { kind: l.kind, create: false, value: { ...saved } } : null);
-      this.notice.set(`Opgeslagen in het concept: ${saved?.title ?? l.value.name}`);
-    });
+    const put = () =>
+      this.run(this.api.putLabel(s.id, l.kind, l.value, l.create), (next) => {
+        this.setState(next);
+        const saved = this.labelsOf(l.kind).find((x) => x.name === l.value.name);
+        this.label.set(
+          saved ? { kind: l.kind, create: false, value: { ...saved }, original: saved.name } : null,
+        );
+        this.notice.set(`Opgeslagen in het concept: ${saved?.title ?? l.value.name}`);
+      });
+    // F14: a step with another name is renamed first; the pipeline follows.
+    if (l.kind === 'steps' && !l.create && l.value.name !== l.original)
+      this.run(this.api.rename(s.id, 'steps', l.original, l.value.name.trim()), () => put());
+    else put();
   }
 
   deleteLabel(kind: LabelKind, name: string): void {

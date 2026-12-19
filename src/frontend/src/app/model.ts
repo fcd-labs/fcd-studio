@@ -35,7 +35,7 @@ export interface PolicyState {
 }
 
 /** The Gegevens: perspectives, principles and quality gates. */
-export type LabelKind = 'perspectives' | 'principles' | 'gates';
+export type LabelKind = 'perspectives' | 'principles' | 'gates' | 'steps';
 
 export interface Gate extends Label {
   policies: string[];
@@ -48,6 +48,10 @@ export interface Label {
   title: string | null;
   description?: string | null;
   statement?: string | null;
+  /** F14: a step. */
+  level?: string | null;
+  backlog?: boolean;
+  policy?: string | null;
 }
 
 export interface StepState {
@@ -56,6 +60,7 @@ export interface StepState {
   policy: string | null;
   gate: string | null;
   backlog: boolean;
+  level: string | null;
 }
 
 export interface Finding {

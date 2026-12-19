@@ -4,10 +4,17 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ## [Unreleased]
 
-## [Unreleased]
-
 ### Toegevoegd
+- **Stappen in Gegevens** (finding F14): toevoegen, wijzigen, hernoemen en verwijderen, met niveau en backlog; de pipeline gaat mee. **Een policy hernoemen** (F12): stap, gate, explain en "in de plaats van" gaan mee; in een FCD-‹naam› alleen een eigen policy (wijziging `doc/changes/stappen-en-namen.md`).
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
+
+### Gewijzigd
+- Security: nginx 1.30.9; gnupg en sqlite-libs uit de backend-image; css-what 8.1.0 in de build. busybox wacht op Alpine (zie SECURITY.md).
+- De pagina beweegt niet meer mee bij scrollen met een trackpad (geen verend meebewegen, niet opzij), en staat op een breed scherm vast (F22).
+- De pagina scrolt niet meer als geheel: de kop, het overzicht en de tabs staan vast, alleen de inhoud van een tab scrolt (F21).
+- De pagina wordt niet meer door de browser bewaard (`Cache-Control: no-cache`); de gebouwde bestanden wel (met hash, immutable); een ontbrekend bestand is een 404 in plaats van de pagina (F20).
+- De accentkleur is het blauw van het icoon, niet meer paars (F19). De lijst en het paneel ernaast zijn even hoog (F18). Responsive: op een smal scherm staan de panelen onder elkaar (F17). De selectierand gaat om de hele regel, ook om de pijltjes (F16).
+- Gegevens: de keuzes passen in het paneel (twee bij twee) en blijven bovenaan de lijst staan; het paneel rechts blijft staan als de pagina scrolt, ook bij Policies (finding F15).
 
 ## [0.2.0] - 2026-12-19
 

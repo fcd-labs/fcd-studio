@@ -20,11 +20,16 @@ FROM build AS checked
 RUN ls target/surefire-reports/TEST-*.xml >/dev/null && ! grep -qE '<(failure|error)[ >]' target/surefire-reports/TEST-*.xml
 
 FROM eclipse-temurin:21-jre-alpine@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b15ebeae7420429cbc5baf474
-# Apply Alpine security fixes released after the base image was built (as in fcd-policy): CVE-2026-140044
-# (busybox, ssl_client) and CVE-2026-107494, CVE-2026-124709 (openssl).
+# Apply Alpine security fixes released after the base image was built (as in fcd-policy). Minimum versions, so a
+# cached layer rebuilds: CVE-2026-140044 (busybox); CVE-2026-107494, CVE-2026-124709 (openssl).
+# Remove what the backend does not use, so it cannot be vulnerable: gnupg with sqlite-libs (only for verifying the JDK
+# when the base image was built; CVE-2026-119371 to 119379, 119586, 119591).
+# Open: busybox and ssl_client (CVE-2026-124747, CVE-2026-38753/38754/38755); Alpine 3.24 has no fixed package yet.
 RUN apk upgrade --no-cache \
- && apk add --no-cache 'busybox>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
-    'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'openssl>=3.5.10-r0'
+ && apk add --no-cache 'busybox>=1.37.0-r32' \
+    'libssl3>=3.5.10-r0' 'libcrypto3>=3.5.10-r0' 'openssl>=3.5.10-r0' \
+ && apk del --no-cache gnupg gnupg-dirmngr gnupg-gpgconf gnupg-keyboxd gnupg-utils gnupg-wks-client gpg gpg-agent \
+    gpg-wks-server gpgsm gpgv pinentry sqlite-libs
 ARG APP_VERSION=0.0.0-dev
 ENV APP_VERSION=${APP_VERSION}
 WORKDIR /app

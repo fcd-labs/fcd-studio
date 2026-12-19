@@ -61,7 +61,9 @@ export class StudioApi {
         ? { title: label.title, description: label.description ?? null }
         : kind === 'principles'
           ? { title: label.title, statement: label.statement ?? null }
-          : { title: label.title };
+          : kind === 'steps'
+            ? { title: label.title, level: label.level ?? 'subProduct', backlog: !!label.backlog }
+            : { title: label.title };
     return create
       ? this.http.post<State>(`${this.base}/${id}/${kind}`, { name: label.name, ...body })
       : this.http.put<State>(`${this.base}/${id}/${kind}/${label.name}`, body);
@@ -77,6 +79,11 @@ export class StudioApi {
 
   generate(id: string, version: string): Observable<Generated> {
     return this.http.post<Generated>(`${this.base}/${id}/generate`, { version });
+  }
+
+  /** F12 and F14: another name for a policy or a step. */
+  rename(id: string, kind: 'policies' | 'steps', name: string, to: string): Observable<State> {
+    return this.http.post<State>(`${this.base}/${id}/${kind}/${name}/rename`, { to });
   }
 
   convertGate(id: string, name: string): Observable<State> {

@@ -243,6 +243,126 @@ object Edits {
         return out.put(gate.with("beforeSteps", null).with("approver", null))
     }
 
+    /** F14: a step as master data, in Gegevens. [backlog]: not yet in the pipeline. */
+    fun putStep(
+        fcd: Fcd,
+        name: String,
+        title: String?,
+        level: String?,
+        backlog: Boolean,
+        create: Boolean,
+    ): Fcd {
+        requireName(name, "stap")
+        val existing = fcd.find(Kind.Step, name)
+        if (create && existing != null) throw EditError("stap '$name' bestaat al")
+        if (!create && existing == null) throw EditError("stap '$name' bestaat niet")
+        val lvl = level ?: existing?.text("level") ?: "subProduct"
+        if (lvl !in setOf("container", "subProduct")) throw EditError("niveau '$lvl' is container of subProduct")
+        val doc =
+            (existing ?: newDoc(Kind.Step, name, null))
+                .copyWith(title = title?.trim()?.takeIf { it.isNotEmpty() })
+                .with("level", lvl)
+                .with("status", if (backlog) "backlog" else null)
+                .let { if (backlog) it else it.with("after", null) }
+        var out = fcd.put(doc)
+        val pipeline = out.pipeline ?: newDoc(Kind.Pipeline, "pipeline", "Pipeline").with("steps", emptyList<String>())
+        val steps = pipeline.list("steps").filterNot { it == name }
+        val back = pipeline.list("backlog").filterNot { it == name }
+        val wasIn = name in pipeline.list("steps")
+        out =
+            out.put(
+                if (backlog) {
+                    pipeline.with("steps", steps).with("backlog", back + name)
+                } else {
+                    pipeline.with("steps", if (wasIn) pipeline.list("steps") else steps + name).with("backlog", back)
+                },
+            )
+        return out
+    }
+
+    /** F14: removes the step from the pipeline; its policy then has no step, a finding (S2). */
+    fun deleteStep(
+        fcd: Fcd,
+        name: String,
+    ): Fcd {
+        if (fcd.find(Kind.Step, name) == null) throw EditError("stap '$name' bestaat niet")
+        return fcd.remove(Kind.Step, name).map { d ->
+            when (d.kind) {
+                Kind.Pipeline -> d.with("steps", d.list("steps") - name).with("backlog", d.list("backlog") - name)
+                Kind.Step -> if (d.text("after") == name) d.with("after", null) else d
+                Kind.QualityGate -> d.with("beforeSteps", d.list("beforeSteps") - name).with("afterSteps", null)
+                else -> d
+            }
+        }
+    }
+
+    /** F14: a step gets another name; the pipeline and the other steps follow. */
+    fun renameStep(
+        fcd: Fcd,
+        from: String,
+        to: String,
+    ): Fcd {
+        requireName(to, "stap")
+        if (fcd.find(Kind.Step, from) == null) throw EditError("stap '$from' bestaat niet")
+        if (from == to) return fcd
+        if (fcd.find(Kind.Step, to) != null) throw EditError("stap '$to' bestaat al")
+
+        fun swap(list: List<String>) = list.map { if (it == from) to else it }
+        return fcd.map { d ->
+            when {
+                d.kind == Kind.Step && d.name == from -> renamed(d, to)
+                d.kind == Kind.Step && d.text("after") == from -> d.with("after", to)
+                d.kind == Kind.Pipeline -> d.with("steps", swap(d.list("steps"))).with("backlog", swap(d.list("backlog")))
+                d.kind == Kind.QualityGate -> d.with("beforeSteps", swap(d.list("beforeSteps"))).with("afterSteps", null)
+                else -> d
+            }
+        }
+    }
+
+    /** F12: a policy gets another name; its step, gate, explain and "in de plaats van" follow. */
+    fun renamePolicy(
+        fcd: Fcd,
+        from: String,
+        to: String,
+    ): Fcd {
+        requireName(to, "policy")
+        if (fcd.find(Kind.Policy, from) == null) throw EditError("policy '$from' bestaat niet")
+        if (from == to) return fcd
+        if (fcd.find(Kind.Policy, to) != null) throw EditError("policy '$to' bestaat al")
+        return fcd.map { d ->
+            when {
+                d.kind == Kind.Policy && d.name == from -> {
+                    renamed(d, to)
+                }
+
+                d.kind == Kind.Policy && d.text("replaces") == from -> {
+                    d.with("replaces", to)
+                }
+
+                d.kind == Kind.Step && d.text("policy") == from -> {
+                    d.with("policy", to)
+                }
+
+                d.kind == Kind.QualityGate -> {
+                    d.with("policies", d.list("policies").map { if (it == from) to else it })
+                }
+
+                d.kind == Kind.Explanation && d.text("policy") == from -> {
+                    (if (d.name == from) renamed(d, to) else d).with("policy", to)
+                }
+
+                else -> {
+                    d
+                }
+            }
+        }
+    }
+
+    private fun renamed(
+        d: Doc,
+        name: String,
+    ): Doc = Doc(d.kind, name, d.title, d.spec.deepCopy(), null)
+
     /** F9: a gate one place earlier ([up]) or later in the order; the pipeline follows. */
     fun moveGate(
         fcd: Fcd,

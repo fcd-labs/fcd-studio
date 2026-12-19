@@ -4,7 +4,7 @@
   --text: #1b1e23;
   --muted: #646b75;
   --border: #dde1e6;
-  --accent: #6f2dbd;
+  --accent: #2f62a6;
   --on-accent: #ffffff;
   --ok: #2e7d32;
   --warn: #9a6700;
@@ -22,7 +22,7 @@
     --text: #eceef1;
     --muted: #9aa1ab;
     --border: #343941;
-    --accent: #b78cf0;
+    --accent: #8db8e8;
     --on-accent: #15171a;
     --ok: #81c784;
     --warn: #e3b341;
@@ -237,6 +237,7 @@ legend {
 }
 .segmented {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
   background: var(--bg);
@@ -244,7 +245,7 @@ legend {
   margin-bottom: 10px;
 }
 .segmented button {
-  flex: 1;
+  flex: 1 1 auto;
   white-space: nowrap;
   border: none;
   background: transparent;
@@ -647,4 +648,119 @@ fieldset.segmented legend {
   height: 32px;
   flex: none;
   align-self: center;
+}
+
+/* F15, F18 and F21: the page has the height of the screen and does not scroll itself. The header, the summary and the
+   tabs stay; only the content of a tab scrolls. Policies and Gegevens: two panels of the same height, each scrolls. */
+/* F22: the page itself never moves: no elastic bounce (macOS trackpad) and no swipe sideways. On a wide screen it is
+   fixed to the screen; only the panels scroll, and they keep their scrolling to themselves. */
+html,
+body {
+  overscroll-behavior: none;
+}
+@media (min-width: 861px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+.content,
+.split > .list,
+.split > .editor {
+  overscroll-behavior: contain;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding-bottom: 16px;
+}
+app-root > * {
+  flex: none;
+}
+app-root > .content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.content > .split {
+  height: calc(100% - 14px);
+  align-items: stretch;
+}
+.split > .list,
+.split > .editor {
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.split > .list > .segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: sticky;
+  z-index: 1;
+  top: -12px;
+  box-shadow: 0 -12px 0 var(--surface);
+}
+
+/* F16: the selection goes round the whole row, also round the arrows of the order. */
+.list li:has(.move):has(> .item.on) {
+  outline: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.list li:has(.move) > .item.on {
+  outline: none;
+  background: transparent;
+}
+
+/* F16: responsive; on a narrow screen the panels go under each other. */
+@media (max-width: 860px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  .top .brand {
+    flex-basis: 100%;
+    align-items: center;
+  }
+  .top .brand .muted {
+    display: none;
+  }
+  .top .pick {
+    flex: 1;
+    min-width: 0;
+  }
+  .top .pick select {
+    width: 100%;
+    min-width: 0;
+  }
+  .tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .split,
+  .two {
+    grid-template-columns: 1fr;
+  }
+  app-root {
+    height: auto;
+  }
+  app-root > .content {
+    overflow: visible;
+  }
+  .content > .split {
+    height: auto;
+  }
+  .split > .list,
+  .split > .editor {
+    height: auto;
+    max-height: none;
+  }
+  .split > .list {
+    max-height: 50vh;
+  }
 }

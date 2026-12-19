@@ -168,6 +168,7 @@ class StudioService(
                         "policy" to it.text("policy"),
                         "gate" to it.text("gate"),
                         "backlog" to (it.text("status") == "backlog"),
+                        "level" to it.text("level"),
                     )
                 },
             "policies" to
@@ -215,6 +216,19 @@ class StudioService(
             f.saveConcept(change(f.conceptFcd().fcd, f.owned))
             state(id)
         }
+
+    /** F12: in a FCD-‹naam› only an own policy gets another name; a policy of FCD-basis keeps its name (S4, S11). */
+    fun renamePolicy(
+        id: String,
+        from: String,
+        to: String,
+    ): Map<String, Any?> {
+        val f = folder(id)
+        if (f.owned && f.basisCopyFcd()?.find(Kind.Policy, from) != null) {
+            throw EditError("policy '$from' komt uit FCD-basis: alleen een eigen policy krijgt een andere naam")
+        }
+        return edit(id) { fcd, _ -> Edits.renamePolicy(fcd, from, to) }
+    }
 
     fun conceptYaml(id: String): String {
         val f = folder(id)

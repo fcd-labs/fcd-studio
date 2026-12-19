@@ -113,6 +113,41 @@ class BasisTest {
     }
 
     @Test
+    fun `F12 and F14 steps as master data, and a policy and a step get another name`() {
+        var fcd = TestKit.fixtureBasis()
+
+        fun written(f: com.fcd.studio.model.Fcd) = FcdYaml.parse(FcdYaml.write(f, "fcd-basis.fcd.yaml")).fcd
+
+        // A new step goes to the end of the pipeline; to the backlog and back.
+        fcd = written(Edits.putStep(fcd, "smoke-test", "Smoketest", "subProduct", backlog = false, create = true))
+        assertEquals("smoke-test", fcd.pipeline!!.list("steps").last())
+        assertFailsWith<EditError> { Edits.putStep(fcd, "smoke-test", null, null, false, create = true) }
+        fcd = written(Edits.putStep(fcd, "smoke-test", "Smoketest", "container", backlog = true, create = false))
+        assertTrue("smoke-test" !in fcd.pipeline!!.list("steps"))
+        assertTrue("smoke-test" in fcd.pipeline!!.list("backlog"))
+        assertEquals("backlog", fcd.find(Kind.Step, "smoke-test")!!.text("status"))
+        assertEquals("container", fcd.find(Kind.Step, "smoke-test")!!.text("level"))
+
+        // Another name for a step: the pipeline follows; the policy keeps its step.
+        fcd = written(Edits.renameStep(fcd, "unit-tests", "unit-test-run"))
+        assertTrue("unit-test-run" in fcd.pipeline!!.list("steps"))
+        assertEquals("unit-testing", fcd.find(Kind.Step, "unit-test-run")!!.text("policy"))
+        assertEquals(listOf("unit-test-run"), PolicyView.of(fcd, fcd.find(Kind.Policy, "unit-testing")!!).steps)
+
+        // Another name for a policy: step, gate and explain follow.
+        fcd = written(Edits.renamePolicy(fcd, "unit-testing", "unit-tests-green"))
+        assertNull(fcd.find(Kind.Policy, "unit-testing"))
+        assertEquals("unit-tests-green", fcd.find(Kind.Step, "unit-test-run")!!.text("policy"))
+        assertTrue("unit-tests-green" in fcd.find(Kind.QualityGate, "code")!!.list("policies"))
+        assertFailsWith<EditError> { Edits.renamePolicy(fcd, "unit-tests-green", "Geen Kebab") }
+
+        // A removed step leaves its policy without a step: a finding.
+        fcd = written(Edits.deleteStep(Edits.deleteStep(fcd, "smoke-test"), "unit-test-run"))
+        assertTrue("unit-test-run" !in fcd.pipeline!!.list("steps"))
+        assertTrue(checker.check(fcd, false).findings.any { it.rule == Rules.POLICY_STEP && it.policy == "unit-tests-green" })
+    }
+
+    @Test
     fun `F10 a manual policy says who checks, and a gate is a group of policies`() {
         var fcd = TestKit.fixtureBasis()
 

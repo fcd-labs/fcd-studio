@@ -183,6 +183,43 @@ paths:
       operationId: deleteGate
       responses:
         '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/steps:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: F14, a new step (master data, in Gegevens)
+      operationId: createStep
+      requestBody: { $ref: '#/components/requestBodies/Step' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/steps/{name}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    put:
+      summary: F14, changes a step (title, level, backlog)
+      operationId: putStep
+      requestBody: { $ref: '#/components/requestBodies/Step' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+    delete:
+      summary: F14, removes a step from the pipeline; its policy then has no step (a finding)
+      operationId: deleteStep
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/steps/{name}/rename:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    post:
+      summary: F14, another name for a step; the pipeline follows
+      operationId: renameStep
+      requestBody: { $ref: '#/components/requestBodies/Rename' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/policies/{name}/rename:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    post:
+      summary: F12, another name for a policy; its step, gate, explain and replaces follow. In a FCD-‹naam› only an own policy.
+      operationId: renamePolicy
+      requestBody: { $ref: '#/components/requestBodies/Rename' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
   /v1/fcds/{id}/gates/{name}/move:
     parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
     post:
@@ -326,6 +363,28 @@ components:
       required: true
       schema: { $ref: '#/components/schemas/Name' }
   requestBodies:
+    Step:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              name: { type: string, description: 'Only when creating' }
+              title: { type: [string, 'null'] }
+              level: { enum: [container, subProduct] }
+              backlog: { type: boolean, description: 'Not yet in the pipeline' }
+    Rename:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [to]
+            additionalProperties: false
+            properties:
+              to: { type: string, description: 'The new name, kebab-case' }
     Move:
       required: true
       content:
