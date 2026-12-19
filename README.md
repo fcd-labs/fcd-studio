@@ -11,6 +11,7 @@ Het subproduct **FCD-studio** van [Full Circle Delivery](https://fcd-labs.github
 | Subproduct | frontend (Angular, `src/frontend`) en backend (Kotlin, Ktor, Maven, `src/backend`), met de generators van de platen |
 | Wat de eerste versie niet haalt | [doc/changes/explains-eerste-versie.md](doc/changes/explains-eerste-versie.md) |
 | Wat FCD-pipeline en FCD-dashboard moeten wijzigen | [doc/changes/wijzigingen-pipeline-en-dashboard.md](doc/changes/wijzigingen-pipeline-en-dashboard.md) |
+| Hoe FCD-studio gemaakt is | [doc/makingOf.md](doc/makingOf.md): tijden en tokens per werkblok, met Claude Code |
 
 ## FCD-studio starten
 
