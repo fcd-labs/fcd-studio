@@ -1,0 +1,69 @@
+# Sub-product FCD-studio: the unit of deployment. Always deployed as a whole.
+# Versions come from versie.env: docker compose --env-file versie.env up -d --build
+#
+# The folders FCD-studio works on (tool and data side by side, not inside each other):
+# - BASIS_DIR: the folder of FCD-basis (default: ./fcd-basis in this clone; sim007)
+# - WORKSPACE_DIR: where the FCD-‹naam› folders are, and where S5 makes a new one (sim007: .., next to the other repos)
+# - SK_DIR: ShowKitchen, copied into a new FCD-‹naam› (read only; sim007: ../sk-bestellen)
+# Without them: the test basis and an empty workspace in a volume, so the real files are never touched.
+
+# Least privilege for every container.
+x-hardening: &hardening
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  studio-frontend:
+    <<: *hardening
+    build:
+      context: ./src/frontend
+    image: fcd/studio-frontend:${STUDIO_FRONTEND_VERSION:?use --env-file versie.env}
+    ports:
+      # Only on this machine: FCD-studio has no login (no IAM).
+      - "127.0.0.1:${PORT_STUDIO:-8065}:8080"
+    depends_on:
+      studio-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  studio-backend:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: src/backend/Dockerfile
+      args:
+        APP_VERSION: ${STUDIO_BACKEND_VERSION:?use --env-file versie.env}
+    image: fcd/studio-backend:${STUDIO_BACKEND_VERSION:?use --env-file versie.env}
+    # No host port: only reachable inside the Docker network.
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    environment:
+      BASIS_DIR: /data/fcd-basis
+      WORKSPACE_DIR: /data/werkmap
+      SK_DIR: /data/sk-bestellen
+      # Only when BASIS_DIR has no fcd-basis.fcd.yaml yet (the volume of a test): start from the test basis.
+      SEED_BASIS: /seed/fcd-basis/fcd/fcd-basis.fcd.yaml
+      FCD_PIPELINE_VERSION: ${FCD_PIPELINE_VERSION:-0.8.0}
+      FCD_DASHBOARD_VERSION: ${FCD_DASHBOARD_VERSION:-0.5.0}
+    volumes:
+      - ${BASIS_DIR:-studio-basis}:/data/fcd-basis
+      - ${WORKSPACE_DIR:-studio-werkmap}:/data/werkmap
+      - ${SK_DIR:-./e2e/fixtures/sk-bestellen}:/data/sk-bestellen:ro
+      - ./e2e/fixtures:/seed:ro
+
+volumes:
+  studio-basis:
+  studio-werkmap:

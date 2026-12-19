@@ -1,0 +1,768 @@
+<header class="top">
+  <div class="brand">
+    <strong>FCD-studio</strong>
+    <span class="muted">de basis en elke FCD-‹naam›: aanpassen, controleren, genereren</span>
+  </div>
+  <label class="pick">
+    FCD
+    <select aria-label="Kies een FCD" [ngModel]="state()?.id" (ngModelChange)="open($event)">
+      @for (f of fcds(); track f.id) {
+        <option [value]="f.id">
+          {{ f.title }} ({{ f.name }}{{ f.version ? ' ' + f.version : '' }})
+        </option>
+      }
+    </select>
+  </label>
+  <button type="button" (click)="creating.set(!creating())">Nieuwe FCD-‹naam›</button>
+</header>
+
+@if (error()) {
+  <div class="banner error" role="alert">{{ error() }}</div>
+}
+@if (notice()) {
+  <div class="banner notice" role="status">
+    {{ notice() }} <button type="button" class="link" (click)="notice.set(null)">sluiten</button>
+  </div>
+}
+
+@if (creating()) {
+  <section class="panel" aria-label="Nieuwe FCD-naam">
+    <h2>Nieuwe FCD-‹naam› (eigen repo)</h2>
+    <p class="muted">
+      FCD-studio maakt de start van de repo fcd-‹naam›, vanuit FCD-basis: de way of working, de
+      bestanden van FCD-pipeline en FCD-dashboard, de vastgelegde versies en ShowKitchen als kopie.
+      git en GitHub doe je daarna zelf.
+    </p>
+    <div class="row">
+      <label>Naam <input name="newId" [(ngModel)]="newId" placeholder="startup" /></label>
+      <label
+        >Titel <input name="newTitle" [(ngModel)]="newTitle" placeholder="FCD-startup"
+      /></label>
+      <label>Eigenaar <input name="newOwner" [(ngModel)]="newOwner" /></label>
+    </div>
+    <button type="button" class="primary" (click)="create()">
+      Maak fcd-{{ newId || '‹naam›' }}
+    </button>
+    <button type="button" (click)="creating.set(false)">Annuleren</button>
+  </section>
+}
+
+@if (state(); as s) {
+  <section class="summary" aria-label="Overzicht">
+    <div>
+      <h1>{{ s.factory?.title ?? (s.owned ? s.name : 'FCD-basis') }}</h1>
+      <div class="muted">
+        {{ s.file }} · versie {{ s.publishedVersion ?? 'nog geen' }}
+        @if (s.owned) {
+          · gebaseerd op FCD-basis {{ s.factory?.basisVersion ?? '?' }}
+        }
+        @if (s.hasConcept) {
+          · <span class="tag warn">concept met wijzigingen</span>
+        }
+      </div>
+    </div>
+    <dl class="counts" aria-label="Aantallen">
+      <div>
+        <dt>policies</dt>
+        <dd data-count="policies">{{ s.counts.policies }}</dd>
+      </div>
+      @if (s.owned) {
+        <div>
+          <dt>comply</dt>
+          <dd data-count="comply">{{ s.counts.comply }}</dd>
+        </div>
+        <div>
+          <dt>explain</dt>
+          <dd data-count="explain">{{ s.counts.explain }}</dd>
+        </div>
+        <div>
+          <dt>niet van toepassing</dt>
+          <dd data-count="notApplicable">{{ s.counts.notApplicable }}</dd>
+        </div>
+      }
+      <div>
+        <dt>normen</dt>
+        <dd data-count="nonNegotiable">{{ s.counts.nonNegotiable }}</dd>
+      </div>
+      @if (s.owned) {
+        <div>
+          <dt>explain op een norm</dt>
+          <dd data-count="explainOnNorm" [class.bad]="s.counts.explainOnNorm > 0">
+            {{ s.counts.explainOnNorm }}
+          </dd>
+        </div>
+      }
+      <div>
+        <dt>controle</dt>
+        <dd data-count="findings" [class.bad]="!s.check.ok" [class.good]="s.check.ok">
+          {{ s.check.ok ? 'juist en volledig' : s.check.findings.length + ' bevindingen' }}
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" [class.on]="tab() === 'policies'" (click)="showTab('policies')">
+      Policies
+    </button>
+    <button role="tab" [class.on]="tab() === 'labels'" (click)="showTab('labels')">
+      Perspectieven en principles
+    </button>
+    <button role="tab" [class.on]="tab() === 'check'" (click)="showTab('check')">Controle</button>
+    <button role="tab" [class.on]="tab() === 'generate'" (click)="showTab('generate')">
+      Genereren
+    </button>
+    <button role="tab" [class.on]="tab() === 'exchange'" (click)="showTab('exchange')">
+      Import en export
+    </button>
+    <button role="tab" [class.on]="tab() === 'files'" (click)="showTab('files')">Bestanden</button>
+  </nav>
+
+  <!-- ============================================================ Policies (S1, S6, S7, S8) -->
+  @if (tab() === 'policies') {
+    <div class="split">
+      <aside class="list" aria-label="Policies">
+        <div class="row">
+          <input
+            type="search"
+            placeholder="Zoek een policy"
+            [ngModel]="filter()"
+            (ngModelChange)="filter.set($event)"
+            aria-label="Zoek"
+          />
+          <button type="button" (click)="newPolicy()">Nieuwe policy</button>
+        </div>
+        @for (g of groups(); track g.gate) {
+          <h3>
+            {{ g.title }} <span class="muted">{{ g.policies.length }}</span>
+          </h3>
+          <ul>
+            @for (p of g.policies; track p.name) {
+              <li>
+                <button
+                  type="button"
+                  class="item"
+                  [class.on]="selected() === p.name"
+                  (click)="select(p)"
+                  [attr.data-policy]="p.name"
+                >
+                  <span class="t">{{ p.title ?? p.name }}</span>
+                  <span class="badges">
+                    @if (p.nonNegotiable) {
+                      <span class="tag norm">norm</span>
+                    }
+                    @if (s.owned && p.compliance === 'explain') {
+                      <span class="tag warn">explain</span>
+                    }
+                    @if (s.owned && p.compliance === 'not-applicable') {
+                      <span class="tag muted-tag">n.v.t.</span>
+                    }
+                    @if (p.own) {
+                      <span class="tag own">eigen</span>
+                    }
+                    @if (hasFindings(p)) {
+                      <span class="dot" title="bevindingen"></span>
+                    }
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </aside>
+
+      <section class="editor" aria-label="Policy">
+        @if (draft(); as d) {
+          <h2>
+            {{
+              d.isNew
+                ? d.replaces
+                  ? 'Eigen policy in de plaats van ' + policyTitle(d.replaces)
+                  : 'Nieuwe policy'
+                : d.title || d.name
+            }}
+          </h2>
+          @if (d.isNew) {
+            <label
+              >Naam (code, kebab-case)
+              <input name="name" [ngModel]="d.name" (ngModelChange)="patch({ name: $event })" />
+            </label>
+          } @else {
+            <div class="muted">{{ d.name }}</div>
+          }
+          <label
+            >Uitspraak (titel)
+            <textarea
+              name="title"
+              rows="2"
+              [ngModel]="d.title"
+              (ngModelChange)="patch({ title: $event })"
+            ></textarea>
+            <small class="muted"
+              >Een expliciete uitspraak. Is er een keuze, dan staat die erin: "De data staat in
+              PostgreSQL".</small
+            >
+          </label>
+
+          <fieldset>
+            <legend>Principles (het waarom): minstens één</legend>
+            <div class="grid">
+              @for (pr of s.principles; track pr.name) {
+                <label class="check" [title]="pr.statement ?? ''">
+                  <input
+                    type="checkbox"
+                    [checked]="d.principles.includes(pr.name)"
+                    (change)="toggle('principles', pr.name, $any($event.target).checked)"
+                    [attr.data-principle]="pr.name"
+                  />
+                  {{ pr.title ?? pr.name }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Perspectieven (de view): minstens één</legend>
+            <div class="grid">
+              @for (pe of s.perspectives; track pe.name) {
+                <label class="check" [title]="pe.description ?? ''">
+                  <input
+                    type="checkbox"
+                    [checked]="d.perspectives.includes(pe.name)"
+                    (change)="toggle('perspectives', pe.name, $any($event.target).checked)"
+                    [attr.data-perspective]="pe.name"
+                  />
+                  {{ pe.title ?? pe.name }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <label
+              >Stap (precies één)
+              <select name="step" [ngModel]="d.step" (ngModelChange)="patch({ step: $event })">
+                <option value="">— geen —</option>
+                @for (st of s.steps; track st.name) {
+                  <option [value]="st.name">
+                    {{ st.title ?? st.name }}{{ st.backlog ? ' (backlog)' : ''
+                    }}{{
+                      stepOwner(st.name) ? ' · hoort nu bij ' + policyTitle(stepOwner(st.name)) : ''
+                    }}
+                  </option>
+                }
+                <option [value]="NEW">Nieuwe stap…</option>
+              </select>
+            </label>
+            <label
+              >Gate (precies één)
+              <select name="gate" [ngModel]="d.gate" (ngModelChange)="patch({ gate: $event })">
+                <option value="">— geen —</option>
+                @for (g of s.gates; track g.name) {
+                  <option [value]="g.name">{{ g.title ?? g.name }}</option>
+                }
+                <option [value]="NEW">Nieuwe gate…</option>
+              </select>
+            </label>
+          </div>
+          @if (d.step && d.step !== NEW && stepOwner(d.step)) {
+            <p class="hint warn">
+              Deze stap hoort nu bij "{{ policyTitle(stepOwner(d.step)) }}". Opslaan verplaatst hem
+              naar deze policy; de andere policy heeft dan geen stap.
+            </p>
+          }
+          @if (d.step === NEW) {
+            <div class="row sub">
+              <label
+                >Naam stap
+                <input
+                  name="newStepName"
+                  [ngModel]="d.newStepName"
+                  (ngModelChange)="patch({ newStepName: $event })"
+              /></label>
+              <label
+                >Titel stap
+                <input
+                  name="newStepTitle"
+                  [ngModel]="d.newStepTitle"
+                  (ngModelChange)="patch({ newStepTitle: $event })"
+              /></label>
+              <label
+                >Niveau
+                <select
+                  name="newStepLevel"
+                  [ngModel]="d.newStepLevel"
+                  (ngModelChange)="patch({ newStepLevel: $event })"
+                >
+                  <option value="container">per container</option>
+                  <option value="subProduct">het subproduct</option>
+                </select>
+              </label>
+              <label
+                >Na stap
+                <select
+                  name="newStepAfter"
+                  [ngModel]="d.newStepAfter"
+                  (ngModelChange)="patch({ newStepAfter: $event })"
+                >
+                  <option value="">aan het eind</option>
+                  @for (st of s.steps; track st.name) {
+                    @if (!st.backlog) {
+                      <option [value]="st.name">{{ st.title ?? st.name }}</option>
+                    }
+                  }
+                </select>
+              </label>
+            </div>
+          }
+          @if (d.gate === NEW) {
+            <div class="row sub">
+              <label
+                >Naam gate
+                <input
+                  name="newGateName"
+                  [ngModel]="d.newGateName"
+                  (ngModelChange)="patch({ newGateName: $event })"
+              /></label>
+              <label
+                >Titel gate
+                <input
+                  name="newGateTitle"
+                  [ngModel]="d.newGateTitle"
+                  (ngModelChange)="patch({ newGateTitle: $event })"
+              /></label>
+            </div>
+          }
+
+          <label class="check">
+            <input
+              type="checkbox"
+              name="norm"
+              [ngModel]="d.nonNegotiable"
+              (ngModelChange)="patch({ nonNegotiable: $event })"
+            />
+            Norm
+            <small class="muted"
+              >— informatief: ook op een norm kan explain of niet van toepassing; FCD-studio
+              blokkeert niets.</small
+            >
+          </label>
+
+          @if (s.owned) {
+            <fieldset>
+              <legend>Comply or explain</legend>
+              <div class="row">
+                @for (c of COMPLIANCES; track c) {
+                  <label class="check">
+                    <input
+                      type="radio"
+                      name="compliance"
+                      [value]="c"
+                      [ngModel]="d.compliance"
+                      (ngModelChange)="patch({ compliance: $event })"
+                    />
+                    {{ COMPLIANCE_LABEL[c] }}
+                  </label>
+                }
+              </div>
+              @if (d.compliance !== 'comply') {
+                <div class="explain">
+                  <label
+                    >Reden
+                    <textarea
+                      name="reason"
+                      rows="2"
+                      [ngModel]="d.reason"
+                      (ngModelChange)="patch({ reason: $event })"
+                    ></textarea>
+                  </label>
+                  <div class="row">
+                    <label
+                      >Besloten door
+                      <input
+                        name="decidedBy"
+                        [ngModel]="d.decidedBy"
+                        (ngModelChange)="patch({ decidedBy: $event })"
+                    /></label>
+                    <label
+                      >Einddatum {{ d.compliance === 'explain' ? '(verplicht)' : '(optioneel)' }}
+                      <input
+                        type="date"
+                        name="until"
+                        [ngModel]="d.until"
+                        (ngModelChange)="patch({ until: $event })"
+                      />
+                    </label>
+                  </div>
+                </div>
+                @if (d.compliance === 'not-applicable' && !d.isNew) {
+                  <button type="button" (click)="replaceWithOwn()">
+                    Eigen policy in de plaats…
+                  </button>
+                }
+              }
+            </fieldset>
+          }
+
+          <div class="findings" aria-live="polite">
+            @if (live().length === 0 && saved().length === 0) {
+              <p class="good">Deze policy is juist en volledig.</p>
+            }
+            @for (m of live(); track m) {
+              <p class="bad">• {{ m }}</p>
+            }
+            @for (f of saved(); track f.message) {
+              @if (live().length === 0) {
+                <p class="bad">• {{ f.message }}</p>
+              }
+            }
+          </div>
+
+          <div class="actions">
+            <button type="button" class="primary" (click)="save()">Opslaan</button>
+            @if (!d.isNew) {
+              <button type="button" class="danger" (click)="remove()">Verwijderen</button>
+            }
+            <button type="button" (click)="draft.set(null); selected.set(null)">Sluiten</button>
+          </div>
+
+          @if (s.owned && !d.isNew && current(); as p) {
+            <aside class="explainer" aria-label="Uitleg">
+              <h3>Uitleg bij deze policy</h3>
+              <p><strong>Principles</strong>, het waarom:</p>
+              <ul>
+                @for (n of p.principles; track n) {
+                  <li>{{ title(s.principles, n) }}: {{ statement(n) }}</li>
+                }
+              </ul>
+              <p>
+                <strong>Perspectieven</strong>, de view:
+                {{ titles(s.perspectives, p.perspectives) }}
+              </p>
+              <p>
+                <strong>Stap</strong>, hoe het gebeurt:
+                {{ p.steps.length ? stepTitle(p.steps[0]) : '—' }}. <strong>Gate</strong>, waar het
+                wel of niet door mag: {{ p.gates.length ? title(s.gates, p.gates[0]) : '—' }}.
+              </p>
+              <p>
+                <strong>Norm</strong>:
+                {{
+                  p.nonNegotiable ? 'ja: een explain hierop valt op de Overzichtsplaat op.' : 'nee.'
+                }}
+              </p>
+              <p>
+                <strong>Explain</strong>: de stap en de gate draaien; de explain laat de gate voor
+                deze policy doorgaan. Bij niet van toepassing slaan FCD-pipeline en FCD-dashboard de
+                policy over.
+              </p>
+            </aside>
+          }
+        } @else {
+          <p class="muted">
+            Kies een policy, of maak een nieuwe. De view is de policy: per policy de perspectieven,
+            de principles, de stap, de gate en de norm{{ s.owned ? ', en comply or explain' : '' }}.
+          </p>
+        }
+      </section>
+    </div>
+  }
+
+  <!-- ============================================================ Perspectieven en principles (S1) -->
+  @if (tab() === 'labels') {
+    <div class="two">
+      @for (kind of ['perspectives', 'principles']; track kind) {
+        <section class="panel">
+          <h2>{{ kind === 'perspectives' ? 'Perspectieven' : 'Principles' }}</h2>
+          <button type="button" (click)="editLabel($any(kind), null)">
+            {{ kind === 'perspectives' ? 'Nieuw perspectief' : 'Nieuw principle' }}
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th>Naam</th>
+                <th>Titel</th>
+                <th>{{ kind === 'perspectives' ? 'Beschrijving' : 'Uitspraak' }}</th>
+                <th>Policies</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of kind === 'perspectives' ? s.perspectives : s.principles; track l.name) {
+                <tr>
+                  <td>
+                    <code>{{ l.name }}</code>
+                  </td>
+                  <td>{{ l.title }}</td>
+                  <td>{{ kind === 'perspectives' ? l.description : l.statement }}</td>
+                  <td>{{ usage($any(kind), l.name) }}</td>
+                  <td class="nowrap">
+                    <button type="button" class="link" (click)="editLabel($any(kind), l)">
+                      wijzigen
+                    </button>
+                    <button
+                      type="button"
+                      class="link danger"
+                      (click)="deleteLabel($any(kind), l.name)"
+                    >
+                      verwijderen
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+    </div>
+    @if (label(); as l) {
+      <section class="panel" aria-label="Label bewerken">
+        <h3>
+          {{ l.create ? 'Nieuw' : 'Wijzig' }}
+          {{ l.kind === 'perspectives' ? 'perspectief' : 'principle' }}
+        </h3>
+        <div class="row">
+          <label
+            >Naam <input name="labelName" [(ngModel)]="l.value.name" [disabled]="!l.create"
+          /></label>
+          <label>Titel <input name="labelTitle" [(ngModel)]="l.value.title" /></label>
+          @if (l.kind === 'perspectives') {
+            <label
+              >Beschrijving <input name="labelDescription" [(ngModel)]="l.value.description"
+            /></label>
+          } @else {
+            <label>Uitspraak <input name="labelStatement" [(ngModel)]="l.value.statement" /></label>
+          }
+        </div>
+        <button type="button" class="primary" (click)="saveLabel()">Opslaan</button>
+        <button type="button" (click)="label.set(null)">Annuleren</button>
+      </section>
+    }
+  }
+
+  <!-- ============================================================ Controle (S2) -->
+  @if (tab() === 'check') {
+    <section class="panel">
+      <h2>Controle: juist en volledig?</h2>
+      <p class="muted">
+        Wat niet klopt, zie je meteen, ook tijdens het aanpassen. Het houdt je niet tegen; alleen
+        genereren kan pas als alles klopt.
+      </p>
+      <ul class="rules">
+        @for (r of findingsByRule(); track r.rule) {
+          <li
+            [class.good]="r.findings.length === 0"
+            [class.bad]="r.findings.length > 0"
+            [attr.data-rule]="r.rule"
+          >
+            <strong>{{ r.findings.length === 0 ? '✓' : '✗ ' + r.findings.length }}</strong>
+            {{ r.text }}
+            @if (r.findings.length) {
+              <ul>
+                @for (f of r.findings; track $index) {
+                  <li>
+                    @if (f.policy) {
+                      <button type="button" class="link" (click)="openFinding(f)">
+                        {{ f.message }}
+                      </button>
+                    } @else {
+                      {{ f.message }}
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <!-- ============================================================ Genereren (S3, S9) -->
+  @if (tab() === 'generate') {
+    <section class="panel">
+      <h2>Genereren</h2>
+      @if (changes(); as c) {
+        <p>
+          Vorige versie: <strong>{{ c.currentVersion ?? 'nog geen' }}</strong
+          >. Wat verandert er per policy?
+        </p>
+        @if (c.policies.length === 0 && c.other.length === 0) {
+          <p class="muted">Geen wijzigingen ten opzichte van de vorige versie.</p>
+        }
+        @if (c.policies.length) {
+          <table class="changes">
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th>Wat</th>
+                <th>Eigenschappen</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of c.policies; track p.policy) {
+                <tr [attr.data-change]="p.change">
+                  <td>{{ p.title ?? p.policy }}</td>
+                  <td>
+                    <span class="tag {{ p.change }}">{{ CHANGE_LABEL[p.change] }}</span>
+                  </td>
+                  <td>
+                    @for (x of p.properties; track x.property) {
+                      @if (x.before || x.after) {
+                        <div>
+                          <strong>{{ x.property }}</strong
+                          >: <del>{{ x.before }}</del> → <ins>{{ x.after }}</ins>
+                        </div>
+                      }
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        @if (c.other.length) {
+          <p class="muted">Verder: {{ c.other.join('; ') }}</p>
+        }
+        <div class="row version">
+          <label>Nieuwe versie <input name="version" [(ngModel)]="version" /></label>
+          <button type="button" (click)="setVersion('same')">gelijk</button>
+          <button type="button" (click)="setVersion('patch')">patch</button>
+          <button type="button" (click)="setVersion('minor')">minor</button>
+          <button type="button" (click)="setVersion('major')">major</button>
+        </div>
+        <p class="muted">
+          Jij bent de eigenaar: jij bepaalt of de versie omhoog gaat, en hoeveel. Gelijk laten mag
+          ook.
+        </p>
+        @if (!c.check.ok) {
+          <p class="bad">
+            FCD-studio genereert niet: {{ c.check.findings.length }} bevinding(en). Zie Controle.
+          </p>
+        }
+        <button type="button" class="primary" [disabled]="!c.check.ok" (click)="generate()">
+          Genereer {{ s.file }} en de platen
+        </button>
+      }
+      @if (generated(); as g) {
+        <p class="good">Gegenereerd: versie {{ g.version }}, {{ g.files.join(', ') }}.</p>
+      }
+    </section>
+    @if (s.plates.length) {
+      <section class="panel">
+        <h2>Platen</h2>
+        @for (p of s.plates; track p) {
+          <figure>
+            <figcaption>
+              <a [href]="plateUrl(p)" target="_blank" rel="noopener">{{ p }}</a> (openen als SVG:
+              daar klap je "niet van toepassing" in en uit)
+            </figcaption>
+            <img [src]="plateUrl(p)" [alt]="p" />
+          </figure>
+        }
+      </section>
+    }
+  }
+
+  <!-- ============================================================ Import en export (S4, S11) -->
+  @if (tab() === 'exchange') {
+    <section class="panel">
+      @if (s.owned) {
+        <h2>Exporteren naar sim007 (alleen het verschil met FCD-basis)</h2>
+        <p class="muted">
+          Eigen policies en gewijzigde policies, zonder explains. sim007 importeert het in
+          FCD-basis.
+        </p>
+        <a class="button" [href]="exportUrl()" download>Download fcd-{{ s.id }}-export.fcd.yaml</a>
+        <h2>Nieuwe FCD-basis importeren</h2>
+        <p class="muted">
+          Kies een nieuwe fcd-basis.fcd.yaml. Je ziet per policy het verschil met jouw FCD, en kiest
+          wat je overneemt. Je explains blijven.
+        </p>
+      } @else {
+        <h2>Export van een eigenaar importeren</h2>
+        <p class="muted">
+          Kies het exportbestand van een FCD-‹naam›. Je ziet per policy het verschil met FCD-basis,
+          en kiest wat je overneemt.
+        </p>
+      }
+      <input
+        type="file"
+        accept=".yaml,.yml"
+        (change)="readFile($event)"
+        aria-label="Bestand om te importeren"
+      />
+      @if (preview(); as p) {
+        <p>
+          Uit <strong>{{ p.source }}</strong> {{ p.sourceVersion ?? '' }}
+          @if (p.currentBasisVersion) {
+            (nu gebaseerd op FCD-basis {{ p.currentBasisVersion }})
+          }
+        </p>
+        @if (p.policies.length === 0) {
+          <p class="muted">Geen verschil per policy.</p>
+        }
+        <table class="changes">
+          <thead>
+            <tr>
+              <th>Overnemen</th>
+              <th>Policy</th>
+              <th>Wat</th>
+              <th>Verschil</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of p.policies; track c.policy) {
+              <tr [attr.data-change]="c.change">
+                <td>
+                  <input
+                    type="checkbox"
+                    [checked]="chosen()[c.policy]"
+                    (change)="choose(c.policy, $any($event.target).checked)"
+                    [attr.aria-label]="'Overnemen ' + c.policy"
+                  />
+                </td>
+                <td>{{ c.title ?? c.policy }}</td>
+                <td>
+                  <span class="tag {{ c.change }}"
+                    >{{ CHANGE_LABEL[c.change]
+                    }}{{ s.owned && c.change === 'removed' ? ' uit FCD-basis' : '' }}</span
+                  >
+                </td>
+                <td>
+                  @for (x of c.properties; track x.property) {
+                    @if (x.before || x.after) {
+                      <div>
+                        <strong>{{ x.property }}</strong
+                        >: <del>{{ x.before }}</del> → <ins>{{ x.after }}</ins>
+                      </div>
+                    }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <button type="button" class="primary" (click)="applyImport()">
+          Overnemen in het concept
+        </button>
+      }
+    </section>
+  }
+
+  <!-- ============================================================ Bestanden -->
+  @if (tab() === 'files') {
+    <section class="panel">
+      <h2>{{ s.file }} (concept)</h2>
+      <pre>{{ yaml() }}</pre>
+      @if (practical(); as pr) {
+        <h2>fcd/pipeline-{{ s.id }}.fcd.yaml</h2>
+        <pre>{{ pr.pipeline ?? 'Nog niet: FCD-studio maakt hem bij het genereren.' }}</pre>
+        <h2>fcd/dashboard-{{ s.id }}.fcd.yaml</h2>
+        <pre>{{ pr.dashboard ?? 'Nog niet: FCD-studio maakt hem bij het genereren.' }}</pre>
+        <p class="muted">Deze twee bestanden pas je in deze eerste versie met de hand aan.</p>
+      }
+    </section>
+  }
+} @else {
+  <p class="panel muted">FCD-studio laadt…</p>
+}

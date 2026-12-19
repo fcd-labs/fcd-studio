@@ -1,0 +1,5 @@
+# Override for short-lived environments (the end-to-end tests): no host ports, and fresh volumes with the test basis,
+# so it never touches a real FCD-basis or a real workspace.
+services:
+  studio-frontend:
+    ports: !reset []

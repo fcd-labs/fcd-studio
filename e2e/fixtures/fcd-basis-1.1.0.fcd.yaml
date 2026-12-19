@@ -1,0 +1,169 @@
+# Volgende testbasis (1.1.0) van FCD-studio, voor S11: klein, juist en volledig. Alleen voor de tests; de echte basis staat in fcd-basis/.
+apiVersion: fcd/v0
+kind: Factory
+metadata:
+  name: fcd-basis
+  title: FCD-basis
+spec:
+  owner: sim007
+  version: 1.1.0
+---
+apiVersion: fcd/v0
+kind: Perspective
+metadata:
+  name: testing
+  title: Testen
+---
+apiVersion: fcd/v0
+kind: Perspective
+metadata:
+  name: architecture
+  title: Architectuur
+---
+apiVersion: fcd/v0
+kind: Perspective
+metadata:
+  name: security
+  title: Security
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: automated-testing
+  title: Geautomatiseerd testen
+spec:
+  statement: Alles wat getest kan worden, wordt geautomatiseerd getest
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: datamodel-first
+  title: Datamodel first
+spec:
+  statement: Eerst het datamodel, dan de code
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: secure-by-default
+  title: Secure by default
+spec:
+  statement: Veilig, tenzij bewust anders
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: unit-testing
+  title: Elke wijziging heeft unittests
+spec:
+  principles:
+    - automated-testing
+  perspectives:
+    - testing
+  nonNegotiable: true
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: end-to-end-playwright
+  title: End-to-end testen met Playwright, op elke omgeving
+spec:
+  principles:
+    - automated-testing
+  perspectives:
+    - testing
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: no-secrets
+  title: Geen geheimen in de code
+spec:
+  principles:
+    - secure-by-default
+  perspectives:
+    - security
+  nonNegotiable: true
+---
+apiVersion: fcd/v0
+kind: QualityGate
+metadata:
+  name: code
+  title: Codegate
+spec:
+  policies:
+    - unit-testing
+    - licenses
+---
+apiVersion: fcd/v0
+kind: QualityGate
+metadata:
+  name: deploy
+  title: Uitrolgate
+spec:
+  policies:
+    - no-secrets
+    - end-to-end-playwright
+---
+apiVersion: fcd/v0
+kind: Pipeline
+metadata:
+  name: pipeline
+  title: Pipeline
+spec:
+  steps:
+    - unit-tests
+    - sbom
+    - secrets
+    - end-to-end-tests
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: unit-tests
+  title: Unittests
+spec:
+  level: container
+  policy: unit-testing
+  gate: code
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: secrets
+  title: Geheimen
+spec:
+  level: subProduct
+  policy: no-secrets
+  gate: deploy
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: end-to-end-tests
+  title: End-to-end tests
+spec:
+  level: subProduct
+  policy: end-to-end-playwright
+  gate: deploy
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: licenses
+  title: Alleen toegestane licenties
+spec:
+  principles:
+    - secure-by-default
+  perspectives:
+    - security
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: sbom
+  title: SBOM en licenties
+spec:
+  level: container
+  policy: licenses
+  gate: code

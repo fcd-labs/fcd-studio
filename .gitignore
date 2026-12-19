@@ -1,0 +1,16 @@
+.claude/settings.local.json
+
+# Local environment files (may contain secrets)
+.env
+.env.local
+
+# Build output
+target/
+node_modules/
+dist/
+.angular/
+
+# Pipeline runs (fcd)
+.fcd/
+.scan/
+.DS_Store

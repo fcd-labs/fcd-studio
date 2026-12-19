@@ -1,0 +1,123 @@
+import {
+  NEW,
+  bump,
+  byGate,
+  draftFindings,
+  draftOf,
+  emptyDraft,
+  replacementDraft,
+  toEdit,
+} from './logic';
+import { PolicyState, State } from './model';
+
+const policy = (over: Partial<PolicyState> = {}): PolicyState => ({
+  name: 'unit-testing',
+  title: 'Elke wijziging heeft unittests',
+  principles: ['automated-testing'],
+  perspectives: ['testing'],
+  steps: ['unit-tests'],
+  gates: ['code'],
+  nonNegotiable: true,
+  compliance: 'comply',
+  explanation: null,
+  replaces: null,
+  own: false,
+  ...over,
+});
+
+describe('logic of the policy view', () => {
+  it('S1: a complete policy has no findings while typing', () => {
+    expect(draftFindings(draftOf(policy()), false)).toEqual([]);
+  });
+
+  it('S2: what is missing shows at once, but never stops editing', () => {
+    const d = { ...draftOf(policy()), principles: [], step: '', gate: NEW, newGateName: 'Fout' };
+    const f = draftFindings(d, false);
+    expect(f).toContain('Minstens één principle');
+    expect(f).toContain('Precies één stap');
+    expect(f).toContain('De nieuwe gate heeft een naam in kebab-case');
+  });
+
+  it('S7: explain needs a reason, decided by and an end date; not applicable no end date', () => {
+    const d = {
+      ...draftOf(policy()),
+      compliance: 'explain' as const,
+      reason: 'x',
+      decidedBy: 'eigenaar',
+    };
+    expect(draftFindings(d, true)).toEqual(['Bij explain is de einddatum verplicht']);
+    expect(draftFindings({ ...d, compliance: 'not-applicable' }, true)).toEqual([]);
+    expect(draftFindings(d, false)).toEqual([]);
+  });
+
+  it('S6 and S8: the edit sends comply or explain only for a FCD-naam, and the norm always', () => {
+    const d = {
+      ...draftOf(policy()),
+      compliance: 'explain' as const,
+      reason: 'r',
+      decidedBy: 'e',
+      until: '2027-01-31',
+    };
+    expect(toEdit(d, true).explanation).toEqual({
+      reason: 'r',
+      decidedBy: 'e',
+      until: '2027-01-31',
+    });
+    expect(toEdit(d, true).nonNegotiable).toBe(true);
+    expect(toEdit(d, false).compliance).toBe('comply');
+    expect(toEdit(d, false).explanation).toBeNull();
+  });
+
+  it('S6: an own policy in the place of a policy that is not applicable', () => {
+    const r = replacementDraft(policy({ compliance: 'not-applicable' }));
+    expect(r.isNew).toBe(true);
+    expect(r.replaces).toBe('unit-testing');
+    expect(r.gate).toBe('code');
+    expect(emptyDraft().isNew).toBe(true);
+  });
+
+  it('S1: a new step goes with the edit', () => {
+    const d = {
+      ...draftOf(policy()),
+      step: NEW,
+      newStepName: 'lint',
+      newStepTitle: 'Lint',
+      newStepAfter: 'unit-tests',
+    };
+    expect(toEdit(d, false).newStep).toEqual({
+      name: 'lint',
+      title: 'Lint',
+      level: 'subProduct',
+      after: 'unit-tests',
+    });
+    expect(toEdit(d, false).step).toBeNull();
+  });
+
+  it('S3: the owner chooses the version', () => {
+    expect(bump('1.2.3', 'patch')).toBe('1.2.4');
+    expect(bump('1.2.3', 'minor')).toBe('1.3.0');
+    expect(bump('1.2.3', 'major')).toBe('2.0.0');
+    expect(bump('1.2.3', 'same')).toBe('1.2.3');
+    expect(bump(null, 'patch')).toBe('0.1.0');
+  });
+
+  it('the policies per gate, in the order of the pipeline', () => {
+    const state = {
+      gates: [
+        { name: 'deploy', title: 'Uitrolgate' },
+        { name: 'code', title: 'Codegate' },
+      ],
+      steps: [
+        { name: 'unit-tests', title: null, policy: 'unit-testing', gate: 'code', backlog: false },
+        { name: 'e2e', title: null, policy: 'e2e', gate: 'deploy', backlog: false },
+      ],
+      policies: [
+        policy({ name: 'e2e', steps: ['e2e'], gates: ['deploy'] }),
+        policy(),
+        policy({ name: 'x', gates: [] }),
+      ],
+    } as unknown as State;
+    const groups = byGate(state);
+    expect(groups.map((g) => g.gate)).toEqual(['code', 'deploy', '']);
+  });
+});

@@ -1,0 +1,432 @@
+openapi: 3.1.0
+info:
+  title: FCD-studio API
+  version: 0.1.0
+  description: >-
+    Contract first: the API between studio-frontend and studio-backend. The frontend reaches it under /api
+    (nginx passes /api/v1/... to /v1/... of the backend). No login (no IAM): only on 127.0.0.1.
+    Every edit goes to the concept of a FCD and returns the whole state, with the check (S2). The check never stops an edit;
+    only generating (S3, S9) needs the policies to be right and complete.
+  license:
+    name: MIT
+servers:
+  - url: /api
+paths:
+  /v1/fcds:
+    get:
+      summary: The FCDs this FCD-studio works on (FCD-basis and the FCD-‹naam› folders in the workspace)
+      operationId: listFcds
+      responses:
+        '200':
+          description: The FCDs
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FcdSummary' }
+    post:
+      summary: S5, the start of an own repo fcd-‹naam›, from FCD-basis
+      operationId: createFcd
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateFcd' }
+      responses:
+        '201': { $ref: '#/components/responses/State' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: The state of one FCD (the concept), with the check (S1, S2, S6)
+      operationId: getFcd
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/yaml:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: The concept as .fcd.yaml
+      operationId: getYaml
+      responses:
+        '200':
+          description: The YAML
+          content: { text/plain: { schema: { type: string } } }
+  /v1/fcds/{id}/practical:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: The practical files of FCD-pipeline and FCD-dashboard
+      operationId: getPractical
+      responses:
+        '200':
+          description: The texts, or null when there is none yet
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pipeline: { type: [string, 'null'] }
+                  dashboard: { type: [string, 'null'] }
+  /v1/fcds/{id}/factory:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      summary: What the FCD is (title, owner); the version is set when generating
+      operationId: putFactory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                title: { type: [string, 'null'] }
+                owner: { type: [string, 'null'] }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/policies:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S1 and S6, a new policy
+      operationId: createPolicy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, edit]
+              additionalProperties: false
+              properties:
+                name: { $ref: '#/components/schemas/Name' }
+                edit: { $ref: '#/components/schemas/PolicyEdit' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/policies/{name}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    put:
+      summary: S1, S6, S7, S8, everything of one policy in one view
+      operationId: putPolicy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PolicyEdit' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      summary: S1, remove a policy (its step stays, without a policy)
+      operationId: deletePolicy
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/perspectives:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S1, a new perspective
+      operationId: createPerspective
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/perspectives/{name}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    put:
+      operationId: putPerspective
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+    delete:
+      operationId: deletePerspective
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/principles:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S1, a new principle
+      operationId: createPrinciple
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/principles/{name}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    put:
+      operationId: putPrinciple
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+    delete:
+      operationId: deletePrinciple
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/changes:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: S3, per policy what changes with respect to the previous version (added, changed or removed)
+      operationId: getChanges
+      responses:
+        '200':
+          description: The changes
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Changes' }
+  /v1/fcds/{id}/generate:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S3 and S9, generate the .fcd.yaml, the practical files when missing, and the plates
+      operationId: generate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              additionalProperties: false
+              properties:
+                version: { $ref: '#/components/schemas/Semver' }
+      responses:
+        '200':
+          description: Generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version: { type: string }
+                  files: { type: array, items: { type: string } }
+        '422':
+          description: Not right and complete, or no semantic version
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /v1/fcds/{id}/plates/{file}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { name: file, in: path, required: true, schema: { type: string } }]
+    get:
+      summary: A generated plate
+      operationId: getPlate
+      responses:
+        '200':
+          description: The SVG
+          content: { image/svg+xml: { schema: { type: string } } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/export:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: S4, the export of a FCD-‹naam›, only the difference with FCD-basis (own and changed policies, no explains)
+      operationId: exportFcd
+      responses:
+        '200':
+          description: The export file
+          content: { text/plain: { schema: { type: string } } }
+        '422': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/import/preview:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S4 (an export into FCD-basis) or S11 (a new FCD-basis into a FCD-‹naam›), per policy the difference
+      operationId: importPreview
+      requestBody:
+        required: true
+        content: { text/plain: { schema: { type: string } } }
+      responses:
+        '200':
+          description: The difference per policy
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ImportPreview' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/import:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S4 and S11, take over the chosen policies; S11 also records the version of FCD-basis
+      operationId: importApply
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [yaml]
+              additionalProperties: false
+              properties:
+                yaml: { type: string }
+                accept: { type: array, items: { $ref: '#/components/schemas/Name' } }
+                remove: { type: array, items: { $ref: '#/components/schemas/Name' } }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: basis, or the ‹naam› of a FCD-‹naam›
+      schema: { $ref: '#/components/schemas/Name' }
+    Name:
+      name: name
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Name' }
+  requestBodies:
+    Label:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            properties:
+              name: { $ref: '#/components/schemas/Name' }
+              title: { type: [string, 'null'] }
+              description: { type: [string, 'null'] }
+              statement: { type: [string, 'null'] }
+  responses:
+    State:
+      description: The whole state of the FCD, with the check
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/State' }
+    Problem:
+      description: A problem
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Name: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$', maxLength: 80 }
+    Semver: { type: string, pattern: '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' }
+    Problem:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+        check: { $ref: '#/components/schemas/Check' }
+    FcdSummary:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        title: { type: string }
+        owned: { type: boolean }
+        version: { type: [string, 'null'] }
+        basisVersion: { type: [string, 'null'] }
+    CreateFcd:
+      type: object
+      required: [id, title]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Name' }
+        title: { type: string, minLength: 1 }
+        owner: { type: [string, 'null'] }
+    Explain:
+      type: object
+      properties:
+        reason: { type: [string, 'null'] }
+        decidedBy: { type: [string, 'null'] }
+        until: { type: [string, 'null'], format: date }
+    PolicyEdit:
+      type: object
+      additionalProperties: false
+      properties:
+        title: { type: [string, 'null'] }
+        principles: { type: array, items: { $ref: '#/components/schemas/Name' } }
+        perspectives: { type: array, items: { $ref: '#/components/schemas/Name' } }
+        step: { type: [string, 'null'], description: An existing step; it then belongs to this policy }
+        newStep:
+          type: [object, 'null']
+          properties:
+            name: { $ref: '#/components/schemas/Name' }
+            title: { type: [string, 'null'] }
+            level: { enum: [container, subProduct] }
+            after: { type: [string, 'null'], description: The step it comes after in the pipeline }
+        gate: { type: [string, 'null'] }
+        newGate:
+          type: [object, 'null']
+          properties:
+            name: { $ref: '#/components/schemas/Name' }
+            title: { type: [string, 'null'] }
+        nonNegotiable: { type: boolean, description: The norm (S8) }
+        compliance: { enum: [comply, explain, not-applicable, null], description: Only in a FCD-‹naam› }
+        explanation: { oneOf: [{ $ref: '#/components/schemas/Explain' }, { type: 'null' }] }
+        replaces: { type: [string, 'null'], description: An own policy in the place of a policy that is not applicable }
+    Finding:
+      type: object
+      required: [rule, where, message]
+      properties:
+        rule: { type: string }
+        where: { type: string }
+        message: { type: string }
+        policy: { type: string }
+    Check:
+      type: object
+      required: [ok, findings]
+      properties:
+        ok: { type: boolean }
+        findings: { type: array, items: { $ref: '#/components/schemas/Finding' } }
+    PolicyState:
+      type: object
+      properties:
+        name: { type: string }
+        title: { type: [string, 'null'] }
+        principles: { type: array, items: { type: string } }
+        perspectives: { type: array, items: { type: string } }
+        steps: { type: array, items: { type: string } }
+        gates: { type: array, items: { type: string } }
+        nonNegotiable: { type: boolean }
+        compliance: { enum: [comply, explain, not-applicable] }
+        explanation: { oneOf: [{ $ref: '#/components/schemas/Explain' }, { type: 'null' }] }
+        replaces: { type: [string, 'null'] }
+        own: { type: boolean, description: Not in the FCD-basis this FCD-‹naam› is based on }
+    State:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        file: { type: string }
+        owned: { type: boolean }
+        factory: { type: [object, 'null'] }
+        publishedVersion: { type: [string, 'null'] }
+        hasConcept: { type: boolean }
+        perspectives: { type: array, items: { type: object } }
+        principles: { type: array, items: { type: object } }
+        gates: { type: array, items: { type: object } }
+        steps: { type: array, items: { type: object } }
+        policies: { type: array, items: { $ref: '#/components/schemas/PolicyState' } }
+        counts: { type: object, additionalProperties: { type: integer } }
+        check: { $ref: '#/components/schemas/Check' }
+        rules: { type: object, additionalProperties: { type: string } }
+        plates: { type: array, items: { type: string } }
+    PolicyChange:
+      type: object
+      properties:
+        policy: { type: string }
+        title: { type: [string, 'null'] }
+        change: { enum: [added, changed, removed] }
+        properties:
+          type: array
+          items:
+            type: object
+            properties:
+              property: { type: string }
+              before: { type: string }
+              after: { type: string }
+    Changes:
+      type: object
+      properties:
+        currentVersion: { type: [string, 'null'] }
+        conceptVersion: { type: [string, 'null'] }
+        policies: { type: array, items: { $ref: '#/components/schemas/PolicyChange' } }
+        other: { type: array, items: { type: string } }
+        counts: { type: object, additionalProperties: { type: integer } }
+        check: { $ref: '#/components/schemas/Check' }
+    ImportPreview:
+      type: object
+      properties:
+        kind: { enum: [basis, export] }
+        source: { type: [string, 'null'] }
+        sourceVersion: { type: [string, 'null'] }
+        currentBasisVersion: { type: [string, 'null'] }
+        policies: { type: array, items: { $ref: '#/components/schemas/PolicyChange' } }

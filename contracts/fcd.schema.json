@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fcd-labs/fcd-studio/contracts/fcd.schema.json",
+  "title": "The output contract fcd/v0: what FCD-pipeline and FCD-dashboard read from a .fcd.yaml",
+  "x-version": "0.1.0",
+  "description": "One schema per YAML document. The files of a FCD: fcd/fcd-<name>.fcd.yaml (Factory, Perspective, Principle, Policy, QualityGate, Pipeline, Step, Explanation), fcd/pipeline-<name>.fcd.yaml (Environment), fcd/dashboard-<name>.fcd.yaml (Dashboard). The file of the product, such as sk-bestellen.fcd.yaml, holds Product, SubProduct, Container and Contract; FCD-studio does not change it. The view is the policy: via the policy FCD-pipeline and FCD-dashboard find the step, the gate and the explain. FCD-pipeline reads Policy, Step, QualityGate, Explanation, Pipeline, Contract, Environment, Factory, SubProduct and Dashboard. FCD-dashboard reads Policy, Step, QualityGate, Explanation, Pipeline, Dashboard, Factory, Product, SubProduct and Container. Neither reads Principle or Perspective. Nothing runs in production: the contract may still change.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata"],
+  "properties": {
+    "apiVersion": { "const": "fcd/v0" },
+    "kind": {
+      "enum": [
+        "Factory", "Perspective", "Principle", "Policy", "QualityGate", "Pipeline", "Step", "Explanation",
+        "Environment", "Dashboard", "Product", "SubProduct", "Container", "Contract"
+      ]
+    },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "spec": { "type": "object" }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "Factory" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/factory" } } } },
+    { "if": { "properties": { "kind": { "const": "Perspective" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/perspective" } } } },
+    { "if": { "properties": { "kind": { "const": "Principle" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/principle" } } } },
+    { "if": { "properties": { "kind": { "const": "Policy" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/policy" } } } },
+    { "if": { "properties": { "kind": { "const": "QualityGate" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/qualityGate" } } } },
+    { "if": { "properties": { "kind": { "const": "Pipeline" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/pipeline" } } } },
+    { "if": { "properties": { "kind": { "const": "Step" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/step" } } } },
+    { "if": { "properties": { "kind": { "const": "Explanation" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/explanation" } } } },
+    { "if": { "properties": { "kind": { "const": "Environment" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/environment" } } } },
+    { "if": { "properties": { "kind": { "const": "Dashboard" } } }, "then": { "required": ["spec"], "properties": { "spec": { "$ref": "#/$defs/dashboard" } } } }
+  ],
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80, "description": "Code: English, kebab-case, unique per kind." },
+    "names": { "type": "array", "items": { "$ref": "#/$defs/name" }, "uniqueItems": true },
+    "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "metadata": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "title": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "factory": {
+      "type": "object",
+      "description": "What the FCD is: its name (metadata.name, fcd-basis or fcd-<name>), its version, and the version of fcd-basis.fcd.yaml it is based on.",
+      "required": ["version"],
+      "properties": {
+        "description": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text", "description": "The owner of the FCD; decides on the version." },
+        "version": { "$ref": "#/$defs/semver", "description": "The version of this file; the owner decides if and how much it goes up." },
+        "basisVersion": { "$ref": "#/$defs/semver", "description": "Only in a fcd-<name>.fcd.yaml: the version of fcd-basis.fcd.yaml it is based on." },
+        "showcase": { "$ref": "#/$defs/name" },
+        "product": { "$ref": "#/$defs/name" }
+      },
+      "additionalProperties": false
+    },
+    "perspective": {
+      "type": "object",
+      "description": "A way of looking (Viewpoint). A label on the policy.",
+      "properties": {
+        "description": { "$ref": "#/$defs/text" },
+        "placeholder": { "type": "boolean", "description": "The empty box: which perspective is missing for you?" }
+      },
+      "additionalProperties": false
+    },
+    "principle": {
+      "type": "object",
+      "description": "The what and why. A label on the policy; no explain of its own.",
+      "required": ["statement"],
+      "properties": {
+        "statement": { "$ref": "#/$defs/text" },
+        "partOf": { "$ref": "#/$defs/names", "description": "Principles this principle is part of." },
+        "open": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "description": "The core and the view: an explicit statement, with the choice in it (\"De data staat in PostgreSQL\"). One or more principles, one or more perspectives, exactly one step (Step.policy) and exactly one gate (QualityGate.policies). Comply or explain happens only on a policy.",
+      "required": ["principles", "perspectives"],
+      "properties": {
+        "principles": { "$ref": "#/$defs/names", "description": "At least one (checked)." },
+        "perspectives": { "$ref": "#/$defs/names", "description": "Labels, no hierarchy: at least one (checked)." },
+        "nonNegotiable": { "type": "boolean", "description": "The norm. Informative: explain and not applicable stay possible; nothing is blocked." },
+        "compliance": { "enum": ["comply", "explain", "not-applicable"], "description": "Only in a fcd-<name>.fcd.yaml. Absent is comply. explain: the step and the gate run, the explain lets the gate pass for this policy. not-applicable: FCD-pipeline and FCD-dashboard skip the policy." },
+        "replaces": { "$ref": "#/$defs/name", "description": "An own policy in the place of a policy that is not applicable." },
+        "decisions": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true, "description": "Legacy of FCD-policy: the choice is in the policy itself. Not shown on the plates." },
+        "environment": { "$ref": "#/$defs/name" },
+        "subProduct": { "$ref": "#/$defs/name" },
+        "wayOfWorking": { "$ref": "#/$defs/name" },
+        "thresholds": { "type": "object", "description": "The thresholds of the policy; the gate checks against them." },
+        "open": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false
+    },
+    "qualityGate": {
+      "type": "object",
+      "description": "A moment where something may or may not pass. Checks its policies.",
+      "required": ["policies"],
+      "properties": {
+        "policies": { "$ref": "#/$defs/names" },
+        "beforeSteps": { "$ref": "#/$defs/names", "description": "A gate of a human: comes before these steps." },
+        "approver": { "$ref": "#/$defs/text", "description": "The role that approves (Goedkeuring)." },
+        "afterSteps": { "$ref": "#/$defs/names", "description": "Derived by FCD-studio: the steps of this gate in pipeline order. Not editable." }
+      },
+      "additionalProperties": false
+    },
+    "pipeline": {
+      "type": "object",
+      "description": "The order of the steps.",
+      "required": ["steps"],
+      "properties": {
+        "steps": { "$ref": "#/$defs/names" },
+        "backlog": { "$ref": "#/$defs/names" }
+      },
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object",
+      "description": "How it happens. Belongs to exactly one policy, and tests it or makes it true (also build, deploy and release). Human or AI does not matter.",
+      "required": ["level"],
+      "properties": {
+        "level": { "enum": ["container", "subProduct"] },
+        "policy": { "$ref": "#/$defs/name" },
+        "gate": { "$ref": "#/$defs/name" },
+        "status": { "enum": ["backlog"] },
+        "after": { "$ref": "#/$defs/name", "description": "For a backlog step: the step it comes after." }
+      },
+      "additionalProperties": false
+    },
+    "explanation": {
+      "type": "object",
+      "description": "The explain of one policy: the reason, decided by, and the end date (required with explain, optional with not applicable). After the end date FCD-pipeline only passes the date on; FCD-dashboard shows it.",
+      "required": ["policy"],
+      "properties": {
+        "policy": { "$ref": "#/$defs/name" },
+        "reason": { "$ref": "#/$defs/text" },
+        "decidedBy": { "$ref": "#/$defs/text", "description": "Was: approver (goedkeurder)." },
+        "until": { "$ref": "#/$defs/date" }
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "description": "Practical matters of FCD-pipeline (fcd/pipeline-<name>.fcd.yaml), such as the environment and the ports.",
+      "properties": {
+        "composeProjectPrefix": { "$ref": "#/$defs/name" },
+        "ports": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1024, "maximum": 65535 } }
+      },
+      "additionalProperties": true
+    },
+    "dashboard": {
+      "type": "object",
+      "description": "Practical matters of FCD-dashboard (fcd/dashboard-<name>.fcd.yaml), such as the title and the layout.",
+      "properties": {
+        "uses": {
+          "type": "object",
+          "properties": { "subProduct": { "$ref": "#/$defs/name" }, "version": { "$ref": "#/$defs/semver" } }
+        },
+        "live": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

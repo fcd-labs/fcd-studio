@@ -1,0 +1,234 @@
+package com.fcd.studio.edit
+
+import com.fcd.studio.model.Compliance
+import com.fcd.studio.model.Doc
+import com.fcd.studio.model.Explain
+import com.fcd.studio.model.Fcd
+import com.fcd.studio.model.Kind
+import com.fcd.studio.model.newDoc
+
+/** An edit that cannot be done (422): the check never stops an edit, this is about the request itself. */
+class EditError(
+    message: String,
+) : Exception(message)
+
+data class NewStep(
+    val name: String,
+    val title: String?,
+    val level: String = "subProduct",
+    /** The step it comes after in the pipeline; null: at the end. */
+    val after: String? = null,
+)
+
+data class NewGate(
+    val name: String,
+    val title: String?,
+)
+
+/** S1 and S6: everything of one policy in one view. */
+data class PolicyEdit(
+    val title: String?,
+    val principles: List<String> = emptyList(),
+    val perspectives: List<String> = emptyList(),
+    val step: String? = null,
+    val newStep: NewStep? = null,
+    val gate: String? = null,
+    val newGate: NewGate? = null,
+    val nonNegotiable: Boolean = false,
+    val compliance: String? = null,
+    val explanation: Explain? = null,
+    val replaces: String? = null,
+)
+
+private val NAME = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
+
+fun requireName(
+    name: String,
+    what: String,
+) {
+    if (name.length > 80 || !NAME.matches(name)) throw EditError("$what '$name' is geen naam in kebab-case (a-z, 0-9 en -)")
+}
+
+/**
+ * The edits of FCD-studio. Each one returns a new Fcd; the check (S2) runs afterwards and never stops an edit.
+ * [owned]: a FCD-‹naam›; only there comply, explain or not applicable is kept.
+ */
+object Edits {
+    fun putPolicy(
+        fcd: Fcd,
+        name: String,
+        edit: PolicyEdit,
+        create: Boolean,
+        owned: Boolean,
+    ): Fcd {
+        requireName(name, "policy")
+        val existing = fcd.find(Kind.Policy, name)
+        if (create && existing != null) throw EditError("policy '$name' bestaat al")
+        if (!create && existing == null) throw EditError("policy '$name' bestaat niet")
+        val compliance =
+            Compliance.of(edit.compliance) ?: throw EditError("onbekende keuze '${edit.compliance}' (comply, explain of not-applicable)")
+        var out = fcd
+
+        var policy = (existing ?: newDoc(Kind.Policy, name, null)).copyWith(title = edit.title?.trim()?.takeIf { it.isNotEmpty() })
+        policy = policy.with("principles", edit.principles.distinct()).with("perspectives", edit.perspectives.distinct())
+        policy = policy.with("nonNegotiable", edit.nonNegotiable)
+        policy = policy.with("compliance", if (owned && compliance != Compliance.COMPLY) compliance.wire else null)
+        policy = policy.with("replaces", edit.replaces)
+        out = out.put(policy)
+
+        edit.newGate?.let { g ->
+            requireName(g.name, "gate")
+            if (out.find(Kind.QualityGate, g.name) != null) throw EditError("gate '${g.name}' bestaat al")
+            out = out.put(newDoc(Kind.QualityGate, g.name, g.title).with("policies", emptyList<String>()))
+        }
+        edit.newStep?.let { s ->
+            requireName(s.name, "stap")
+            if (out.find(Kind.Step, s.name) != null) throw EditError("stap '${s.name}' bestaat al")
+            if (s.level !in setOf("container", "subProduct")) throw EditError("niveau '${s.level}' is container of subProduct")
+            out = out.put(newDoc(Kind.Step, s.name, s.title).with("level", s.level))
+            out = insertInPipeline(out, s.name, s.after)
+        }
+
+        val gate = edit.newGate?.name ?: edit.gate
+        if (gate != null && out.find(Kind.QualityGate, gate) == null) throw EditError("gate '$gate' bestaat niet")
+        out =
+            out.map { d ->
+                if (d.kind != Kind.QualityGate) return@map d
+                val without = d.list("policies").filterNot { it == name }
+                d.with("policies", if (d.name == gate) without + name else without)
+            }
+
+        val step = edit.newStep?.name ?: edit.step
+        if (step != null && out.find(Kind.Step, step) == null) throw EditError("stap '$step' bestaat niet")
+        out =
+            out.map { d ->
+                when {
+                    d.kind != Kind.Step -> d
+                    d.name == step -> d.with("policy", name).with("gate", gate)
+                    d.text("policy") == name -> d.with("policy", null)
+                    else -> d
+                }
+            }
+
+        out = removeExplanations(out, name)
+        if (owned && compliance != Compliance.COMPLY && edit.explanation != null) {
+            val e = edit.explanation
+            out =
+                out.put(
+                    newDoc(Kind.Explanation, name, null)
+                        .with("policy", name)
+                        .with("reason", e.reason?.trim())
+                        .with("decidedBy", e.decidedBy?.trim())
+                        .with("until", e.until?.trim()),
+                )
+        }
+        return out
+    }
+
+    fun deletePolicy(
+        fcd: Fcd,
+        name: String,
+    ): Fcd {
+        if (fcd.find(Kind.Policy, name) == null) throw EditError("policy '$name' bestaat niet")
+        return removeExplanations(fcd.remove(Kind.Policy, name), name).map { d ->
+            when (d.kind) {
+                Kind.Step -> if (d.text("policy") == name) d.with("policy", null) else d
+                Kind.QualityGate -> d.with("policies", d.list("policies").filterNot { it == name })
+                Kind.Policy -> if (d.text("replaces") == name) d.with("replaces", null) else d
+                else -> d
+            }
+        }
+    }
+
+    fun putPerspective(
+        fcd: Fcd,
+        name: String,
+        title: String?,
+        description: String?,
+        create: Boolean,
+    ): Fcd {
+        requireName(name, "perspectief")
+        val existing = fcd.find(Kind.Perspective, name)
+        if (create && existing != null) throw EditError("perspectief '$name' bestaat al")
+        if (!create && existing == null) throw EditError("perspectief '$name' bestaat niet")
+        val doc = (existing ?: newDoc(Kind.Perspective, name, null)).copyWith(title = title?.takeIf { it.isNotBlank() })
+        return fcd.put(doc.with("description", description))
+    }
+
+    /** Removes the perspective and every reference to it; a policy without a perspective is then a finding (S2). */
+    fun deletePerspective(
+        fcd: Fcd,
+        name: String,
+    ): Fcd {
+        if (fcd.find(Kind.Perspective, name) == null) throw EditError("perspectief '$name' bestaat niet")
+        return fcd.remove(Kind.Perspective, name).map { d ->
+            if (d.kind == Kind.Policy) d.with("perspectives", d.list("perspectives").filterNot { it == name }) else d
+        }
+    }
+
+    fun putPrinciple(
+        fcd: Fcd,
+        name: String,
+        title: String?,
+        statement: String?,
+        create: Boolean,
+    ): Fcd {
+        requireName(name, "principle")
+        val existing = fcd.find(Kind.Principle, name)
+        if (create && existing != null) throw EditError("principle '$name' bestaat al")
+        if (!create && existing == null) throw EditError("principle '$name' bestaat niet")
+        val doc = (existing ?: newDoc(Kind.Principle, name, null)).copyWith(title = title?.takeIf { it.isNotBlank() })
+        return fcd.put(doc.with("statement", statement ?: title))
+    }
+
+    fun deletePrinciple(
+        fcd: Fcd,
+        name: String,
+    ): Fcd {
+        if (fcd.find(Kind.Principle, name) == null) throw EditError("principle '$name' bestaat niet")
+        return fcd.remove(Kind.Principle, name).map { d ->
+            when (d.kind) {
+                Kind.Policy -> d.with("principles", d.list("principles").filterNot { it == name })
+                Kind.Principle -> if (d.list("partOf").contains(name)) d.with("partOf", d.list("partOf").filterNot { it == name }) else d
+                else -> d
+            }
+        }
+    }
+
+    /** The Factory: what the FCD is, with its version (and the version of FCD-basis it is based on). */
+    fun putFactory(
+        fcd: Fcd,
+        name: String,
+        title: String?,
+        version: String?,
+        owner: String?,
+        basisVersion: String? = fcd.basisVersion,
+    ): Fcd {
+        val existing = fcd.factory
+        val base = existing ?: newDoc(Kind.Factory, name, null)
+        val doc =
+            base
+                .copyWith(title = title?.takeIf { it.isNotBlank() } ?: base.title)
+                .with("version", version)
+                .with("owner", owner ?: base.text("owner"))
+                .with("basisVersion", basisVersion)
+        return if (existing == null) Fcd(listOf(doc) + fcd.docs) else fcd.put(doc)
+    }
+
+    fun insertInPipeline(
+        fcd: Fcd,
+        step: String,
+        after: String?,
+    ): Fcd {
+        val pipeline: Doc = fcd.pipeline ?: newDoc(Kind.Pipeline, "pipeline", "Pipeline").with("steps", emptyList<String>())
+        val steps = pipeline.list("steps").filterNot { it == step }.toMutableList()
+        val i = if (after == null) -1 else steps.indexOf(after)
+        if (i < 0) steps += step else steps.add(i + 1, step)
+        return fcd.put(pipeline.with("steps", steps))
+    }
+
+    private fun removeExplanations(
+        fcd: Fcd,
+        policy: String,
+    ): Fcd = Fcd(fcd.docs.filterNot { it.kind == Kind.Explanation && it.text("policy") == policy })
+}
