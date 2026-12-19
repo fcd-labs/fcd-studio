@@ -9,6 +9,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 
 ### Gewijzigd
+- `.gitignore`: het concept (`fcd-basis/.studio/`) en backups (`*.bak`) gaan niet in git.
 - Security: nginx 1.30.9; gnupg en sqlite-libs uit de backend-image; css-what 8.1.0 in de build. busybox wacht op Alpine (zie SECURITY.md).
 - De pagina beweegt niet meer mee bij scrollen met een trackpad (geen verend meebewegen, niet opzij), en staat op een breed scherm vast (F22).
 - De pagina scrolt niet meer als geheel: de kop, het overzicht en de tabs staan vast, alleen de inhoud van een tab scrolt (F21).

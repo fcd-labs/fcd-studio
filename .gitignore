@@ -14,3 +14,9 @@ dist/
 .fcd/
 .scan/
 .DS_Store
+
+# The concept FCD-studio keeps while editing (only the published file goes in git)
+fcd-basis/.studio/
+
+# Backups
+*.bak
