@@ -4,6 +4,10 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ## [Unreleased]
 
+### Gewijzigd
+- FCD-studio luistert standaard op 127.0.0.1:8060, de poort van zijn voorganger FCD-policy (was 8065).
+- README: stoppen met `docker compose --env-file versie.env down` (zonder het env-bestand weigert Compose).
+
 ## [0.1.0] - 2026-12-19
 
 ### Toegevoegd

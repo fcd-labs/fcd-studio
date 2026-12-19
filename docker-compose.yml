@@ -26,7 +26,7 @@ services:
     image: fcd/studio-frontend:${STUDIO_FRONTEND_VERSION:?use --env-file versie.env}
     ports:
       # Only on this machine: FCD-studio has no login (no IAM).
-      - "127.0.0.1:${PORT_STUDIO:-8065}:8080"
+      - "127.0.0.1:${PORT_STUDIO:-8060}:8080"
     depends_on:
       studio-backend:
         condition: service_healthy

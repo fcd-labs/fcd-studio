@@ -30,10 +30,10 @@ Start FCD-studio (sim007, in deze clone):
 BASIS_DIR=./fcd-basis WORKSPACE_DIR=.. SK_DIR=../sk-bestellen docker compose --env-file versie.env up -d --build --wait
 ```
 
-Open http://127.0.0.1:8065. Stoppen:
+Open http://127.0.0.1:8060. Stoppen:
 
 ```bash
-docker compose down
+docker compose --env-file versie.env down
 ```
 
 FCD-studio toont in de werkmap alleen mappen fcd-‹naam› met de opbouw van de intent (`fcd/fcd-‹naam›.fcd.yaml` en `fcd-versies.env`). fcd-demo en de andere repo's laat hij dus met rust.
