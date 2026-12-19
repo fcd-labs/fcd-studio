@@ -16,21 +16,28 @@ data class Finding(
     val where: String,
     val message: String,
     val policy: String? = null,
+    /** False: shown, but it does not stop generating (F10: a gate without policies, a gate of a human from before F10). */
+    val blocking: Boolean = true,
 )
 
 data class CheckResult(
     val findings: List<Finding>,
 ) {
     /** Right and complete: only then FCD-studio generates (S2). */
-    val ok: Boolean get() = findings.isEmpty()
+    val ok: Boolean get() = findings.none { it.blocking }
 
     fun view(): Map<String, Any> =
         mapOf(
             "ok" to ok,
             "findings" to
                 findings.map {
-                    linkedMapOf("rule" to it.rule, "where" to it.where, "message" to it.message, "policy" to it.policy)
-                        .filterValues { v -> v != null }
+                    linkedMapOf(
+                        "rule" to it.rule,
+                        "where" to it.where,
+                        "message" to it.message,
+                        "policy" to it.policy,
+                        "blocking" to it.blocking,
+                    ).filterValues { v -> v != null }
                 },
         )
 }
@@ -48,6 +55,8 @@ object Rules {
     const val STEP_POLICY = "step-policy"
     const val REFERENCE = "reference"
     const val EXPLAIN = "explain"
+    const val GATE = "gate"
+    const val POLICY_MANUAL = "policy-manual"
 
     /** What each rule checks, in Dutch: shown in the view and on the Checkplaat. */
     val DESCRIPTIONS: Map<String, String> =
@@ -62,6 +71,8 @@ object Rules {
             POLICY_GATE to "Elke policy heeft precies één gate",
             STEP_POLICY to "Elke stap hoort bij precies één policy",
             REFERENCE to "Alles verwijst alleen naar wat bestaat",
+            GATE to "Een gate is een groep policies, niet meer en niet minder (blokkeert niet)",
+            POLICY_MANUAL to "Een handmatige policy zegt wie checkt (een rol)",
             EXPLAIN to "Elke explain heeft een reden en besloten door, en bij explain ook een einddatum",
         )
 }
@@ -107,6 +118,7 @@ class Checker {
         version(fcd, owned, f)
         policies(fcd, f)
         steps(fcd, f)
+        gates(fcd, f)
         references(fcd, f)
         explains(fcd, owned, f)
         return CheckResult(f.distinct())
@@ -182,6 +194,31 @@ class Checker {
                     f += Finding(Rules.POLICY_GATE, key, "${p.label}: ${inGates.size} gates (${inGates.joinToString { it.name }})", p.name)
                 }
             }
+        }
+    }
+
+    /** F10: a gate is a group of policies; a manual policy says who checks it. */
+    private fun gates(
+        fcd: Fcd,
+        f: MutableList<Finding>,
+    ) {
+        fcd.of(Kind.QualityGate).forEach { g ->
+            if (g.list("policies").isEmpty()) {
+                f += Finding(Rules.GATE, g.key, "gate ${g.label}: heeft geen policies", blocking = false)
+            }
+            if (g.list("beforeSteps").isNotEmpty() || g.text("approver") != null) {
+                f +=
+                    Finding(
+                        Rules.GATE,
+                        g.key,
+                        "gate ${g.label}: een gate van een mens van vóór F10 (vóór stappen, goedkeurder); " +
+                            "zet handmatig op de policies (Gegevens, Omzetten)",
+                        blocking = false,
+                    )
+            }
+        }
+        fcd.of(Kind.Policy).filter { it.bool("manual") && it.text("approver") == null }.forEach { p ->
+            f += Finding(Rules.POLICY_MANUAL, p.key, "${p.label}: handmatig, maar wie checkt (de rol)?", p.name)
         }
     }
 

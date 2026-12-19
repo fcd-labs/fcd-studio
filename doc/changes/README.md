@@ -9,4 +9,11 @@
 Nu in `doc/changes/`:
 
 - [explains-eerste-versie.md](explains-eerste-versie.md): wat de eerste versie van FCD-studio (0.1.0) niet haalt, waarom, en wat er dan met de hand moet.
+- [gegevens-onderhouden.md](gegevens-onderhouden.md): perspectieven, principles en gates onderhouden in één scherm, Gegevens (FCD-studio 0.2.0).
+- [explain-en-audit.md](explain-en-audit.md): tijdelijk uitzetten is een explain; één run doorlaten is een functie van FCD-pipeline; git is het spoor (genoteerd, niets gebouwd).
+- [findings-sim007.md](findings-sim007.md): de findings van sim007 en wat ermee gebeurt.
+- [git-zelf.md](git-zelf.md): FCD-studio doet niets met git; na vastleggen commit en push je zelf (FCD-studio 0.2.0).
+- [voorbeeld-overzichtsplaat.md](voorbeeld-overzichtsplaat.md): een voorbeeld van de Overzichtsplaat, ook als er nog bevindingen zijn (FCD-studio 0.2.0).
+- [volgorde.md](volgorde.md): gates en policies in volgorde zetten; de pipeline volgt (FCD-studio 0.2.0).
+- [gate-is-groep-policies.md](gate-is-groep-policies.md): handmatig op de policy; een gate is een groep policies (FCD-studio 0.2.0).
 - [wijzigingen-pipeline-en-dashboard.md](wijzigingen-pipeline-en-dashboard.md): wat het outputcontract `fcd/v0` vraagt van FCD-pipeline en FCD-dashboard. Voorgesteld, niet uitgevoerd.

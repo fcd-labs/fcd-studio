@@ -18,6 +18,8 @@ const policy = (over: Partial<PolicyState> = {}): PolicyState => ({
   steps: ['unit-tests'],
   gates: ['code'],
   nonNegotiable: true,
+  manual: false,
+  approver: null,
   compliance: 'comply',
   explanation: null,
   replaces: null,
@@ -93,6 +95,13 @@ describe('logic of the policy view', () => {
     expect(toEdit(d, false).step).toBeNull();
   });
 
+  it('F10: a manual policy keeps its role; without manual no role', () => {
+    const d = { ...draftOf(policy()), manual: true, approver: ' product owner ' };
+    expect(toEdit(d, false).manual).toBe(true);
+    expect(toEdit(d, false).approver).toBe('product owner');
+    expect(toEdit({ ...d, manual: false }, false).approver).toBeNull();
+  });
+
   it('S3: the owner chooses the version', () => {
     expect(bump('1.2.3', 'patch')).toBe('1.2.4');
     expect(bump('1.2.3', 'minor')).toBe('1.3.0');
@@ -101,23 +110,22 @@ describe('logic of the policy view', () => {
     expect(bump(null, 'patch')).toBe('0.1.0');
   });
 
-  it('the policies per gate, in the order of the pipeline', () => {
+  it('F9: the policies per gate, in the order FCD-studio gives', () => {
     const state = {
       gates: [
-        { name: 'deploy', title: 'Uitrolgate' },
-        { name: 'code', title: 'Codegate' },
+        { name: 'deploy', title: 'Uitrolgate', policies: ['e2e', 'no-secrets'] },
+        { name: 'code', title: 'Codegate', policies: ['unit-testing'] },
       ],
-      steps: [
-        { name: 'unit-tests', title: null, policy: 'unit-testing', gate: 'code', backlog: false },
-        { name: 'e2e', title: null, policy: 'e2e', gate: 'deploy', backlog: false },
-      ],
+      steps: [],
       policies: [
+        policy({ name: 'no-secrets', gates: ['deploy'] }),
         policy({ name: 'e2e', steps: ['e2e'], gates: ['deploy'] }),
         policy(),
         policy({ name: 'x', gates: [] }),
       ],
     } as unknown as State;
     const groups = byGate(state);
-    expect(groups.map((g) => g.gate)).toEqual(['code', 'deploy', '']);
+    expect(groups.map((g) => g.gate)).toEqual(['deploy', 'code', '']);
+    expect(groups[0].policies.map((p) => p.name)).toEqual(['e2e', 'no-secrets']);
   });
 });

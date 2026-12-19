@@ -103,6 +103,18 @@ data class LabelEdit(
     val statement: String? = null,
 )
 
+/** F9: move a gate or a policy one place: up (earlier) or down (later). */
+data class MoveRequest(
+    val direction: String,
+) {
+    fun up(): Boolean =
+        when (direction) {
+            "up" -> true
+            "down" -> false
+            else -> throw BadRequestException("direction is up of down")
+        }
+}
+
 data class GenerateRequest(
     val version: String,
 )
@@ -204,10 +216,36 @@ fun Application.module(service: StudioService) {
                 delete("/principles/{name}") {
                     call.respond(service.edit(call.id()) { fcd, _ -> Edits.deletePrinciple(fcd, call.name()) })
                 }
+                post("/gates") {
+                    val b = call.body<LabelEdit>()
+                    val n = b.name ?: throw BadRequestException("name ontbreekt")
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.putGate(fcd, n, b.title, true) })
+                }
+                put("/gates/{name}") {
+                    val b = call.body<LabelEdit>()
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.putGate(fcd, call.name(), b.title, false) })
+                }
+                post("/gates/{name}/move") {
+                    val b = call.body<MoveRequest>()
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.moveGate(fcd, call.name(), b.up()) })
+                }
+                post("/gates/{name}/convert") {
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.convertGate(fcd, call.name()) })
+                }
+                post("/policies/{name}/move") {
+                    val b = call.body<MoveRequest>()
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.movePolicy(fcd, call.name(), b.up()) })
+                }
+                delete("/gates/{name}") {
+                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deleteGate(fcd, call.name()) })
+                }
                 get("/changes") { call.respond(service.changes(call.id())) }
                 post("/generate") {
                     val b = call.body<GenerateRequest>()
                     call.respond(service.generate(call.id(), b.version))
+                }
+                get("/preview/overview") {
+                    call.respondText(service.preview(call.id()), ContentType.parse("image/svg+xml"))
                 }
                 get("/plates/{file}") {
                     val file = call.parameters["file"] ?: throw BadRequestException("file ontbreekt")

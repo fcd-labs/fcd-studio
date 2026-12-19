@@ -24,12 +24,14 @@ import {
   Generated,
   ImportPreview,
   Label,
+  LabelKind,
   PolicyState,
   Practical,
   State,
 } from './model';
 import { StudioApi } from './studio-api';
 
+type VersionPart = 'major' | 'minor' | 'patch' | 'same';
 type Tab = 'policies' | 'labels' | 'check' | 'generate' | 'exchange' | 'files';
 
 @Component({
@@ -57,9 +59,7 @@ export class App implements OnInit {
   draft = signal<Draft | null>(null);
 
   // Perspectives and principles (S1)
-  label = signal<{ kind: 'perspectives' | 'principles'; create: boolean; value: Label } | null>(
-    null,
-  );
+  label = signal<{ kind: LabelKind; create: boolean; value: Label } | null>(null);
 
   // New FCD-‹naam› (S5)
   creating = signal(false);
@@ -141,6 +141,7 @@ export class App implements OnInit {
   }
 
   private setState(s: State): void {
+    this.plateStamp.set(Date.now());
     this.state.set(s);
     const sel = this.selected();
     if (sel && !s.policies.some((p) => p.name === sel)) {
@@ -149,15 +150,16 @@ export class App implements OnInit {
     }
   }
 
-  loadList(select?: string): void {
+  /** [notice]: shown once the FCD is open (open clears the previous one). */
+  loadList(select?: string, notice?: string): void {
     this.run(this.api.list(), (list) => {
       this.fcds.set(list);
       const id = select ?? this.state()?.id ?? list[0]?.id;
-      if (id) this.open(id);
+      if (id) this.open(id, notice);
     });
   }
 
-  open(id: string): void {
+  open(id: string, notice?: string): void {
     this.selected.set(null);
     this.draft.set(null);
     this.changes.set(null);
@@ -168,6 +170,7 @@ export class App implements OnInit {
     this.run(this.api.state(id), (s) => {
       this.setState(s);
       this.showTab(this.tab());
+      if (notice) this.notice.set(notice);
     });
   }
 
@@ -214,11 +217,11 @@ export class App implements OnInit {
       this.api.create(this.newId.trim(), this.newTitle.trim(), this.newOwner.trim() || null),
       (s) => {
         this.creating.set(false);
-        this.notice.set(
+        this.newId = this.newTitle = this.newOwner = '';
+        this.loadList(
+          s.id,
           `De map fcd-${s.id} is gemaakt, vanuit FCD-basis. Maak er zelf een repository van (git init, gh repo create): zie de README in de map.`,
         );
-        this.newId = this.newTitle = this.newOwner = '';
-        this.loadList(s.id);
       },
     );
   }
@@ -288,9 +291,87 @@ export class App implements OnInit {
     return owner && owner !== d?.name ? owner : null;
   }
 
-  // ---------------------------------------------------------------- S1: perspectives and principles
+  // ---------------------------------------------------------------- S1: Gegevens (perspectives, principles, gates)
 
-  editLabel(kind: 'perspectives' | 'principles', value: Label | null): void {
+  readonly LABEL_KINDS: { kind: LabelKind; title: string; one: string; text: string | null }[] = [
+    { kind: 'perspectives', title: 'Perspectieven', one: 'perspectief', text: 'Beschrijving' },
+    { kind: 'principles', title: 'Principles', one: 'principle', text: 'Uitspraak' },
+    { kind: 'gates', title: 'Gates', one: 'gate', text: null },
+  ];
+
+  labelsOf(kind: LabelKind): Label[] {
+    const s = this.state();
+    return s ? s[kind] : [];
+  }
+
+  labelText(kind: LabelKind, l: Label): string | null | undefined {
+    return kind === 'perspectives' ? l.description : kind === 'principles' ? l.statement : null;
+  }
+
+  labelKind(kind: LabelKind) {
+    return this.LABEL_KINDS.find((k) => k.kind === kind)!;
+  }
+
+  /** The findings that stop generating (F10: some are only shown). */
+  blockingOf(findings: Finding[]): Finding[] {
+    return findings.filter((f) => f.blocking !== false);
+  }
+
+  blocking(check: { findings: Finding[] }): Finding[] {
+    return this.blockingOf(check.findings);
+  }
+
+  gateLegacy(name: string): boolean {
+    return !!this.state()?.gates.find((g) => g.name === name)?.legacy;
+  }
+
+  /** F10: a gate of a human from before F10 becomes manual policies with its approver. */
+  convertGate(name: string): void {
+    const s = this.state();
+    if (!s) return;
+    this.run(this.api.convertGate(s.id, name), (next) => {
+      this.setState(next);
+      this.notice.set('Omgezet: de policies van deze gate zijn handmatig.');
+    });
+  }
+
+  /** F9: a gate or a policy one place earlier or later; the pipeline follows. */
+  move(kind: 'gates' | 'policies', name: string, direction: 'up' | 'down', ev?: Event): void {
+    ev?.stopPropagation();
+    const s = this.state();
+    if (!s) return;
+    this.run(this.api.move(s.id, kind, name, direction), (next) => {
+      this.setState(next);
+      // The item moved in the list: keep the focus on its arrow, or on the other one at the top or bottom.
+      setTimeout(() => {
+        const other = direction === 'up' ? 'down' : 'up';
+        const at = (d: string) =>
+          document.querySelector<HTMLButtonElement>(`[data-move="${kind}/${name}/${d}"]`);
+        const b = at(direction);
+        (b && !b.disabled ? b : at(other))?.focus();
+      });
+    });
+  }
+
+  /** The list shown on the Gegevens tab. */
+  labelTab = signal<LabelKind>('perspectives');
+
+  showLabels(kind: LabelKind): void {
+    this.labelTab.set(kind);
+    this.label.set(null);
+  }
+
+  /** The policies that use this perspective, principle or gate. */
+  usersOf(kind: LabelKind, name: string): PolicyState[] {
+    return this.state()?.policies.filter((p) => p[kind].includes(name)) ?? [];
+  }
+
+  openPolicy(p: PolicyState): void {
+    this.showTab('policies');
+    this.select(p);
+  }
+
+  editLabel(kind: LabelKind, value: Label | null): void {
     this.label.set({
       kind,
       create: value === null,
@@ -303,24 +384,29 @@ export class App implements OnInit {
     const l = this.label();
     if (!s || !l) return;
     this.run(this.api.putLabel(s.id, l.kind, l.value, l.create), (next) => {
+      this.setState(next);
+      const saved = next[l.kind].find((x) => x.name === l.value.name);
+      this.label.set(saved ? { kind: l.kind, create: false, value: { ...saved } } : null);
+      this.notice.set(`Opgeslagen in het concept: ${saved?.title ?? l.value.name}`);
+    });
+  }
+
+  deleteLabel(kind: LabelKind, name: string): void {
+    const s = this.state();
+    if (!s) return;
+    if (
+      !confirm(
+        `"${name}" verwijderen? Policies verliezen dit; de controle laat zien wat dan niet klopt.`,
+      )
+    )
+      return;
+    this.run(this.api.deleteLabel(s.id, kind, name), (next) => {
       this.label.set(null);
       this.setState(next);
     });
   }
 
-  deleteLabel(kind: 'perspectives' | 'principles', name: string): void {
-    const s = this.state();
-    if (!s) return;
-    if (
-      !confirm(
-        `"${name}" verwijderen? Policies verliezen dit label; de controle laat zien wat dan niet klopt.`,
-      )
-    )
-      return;
-    this.run(this.api.deleteLabel(s.id, kind, name), (next) => this.setState(next));
-  }
-
-  usage(kind: 'perspectives' | 'principles', name: string): number {
+  usage(kind: LabelKind, name: string): number {
     return this.state()?.policies.filter((p) => p[kind].includes(name)).length ?? 0;
   }
 
@@ -355,9 +441,28 @@ export class App implements OnInit {
     });
   }
 
-  setVersion(part: 'major' | 'minor' | 'patch' | 'same'): void {
+  readonly VERSION_PARTS = ['same', 'patch', 'minor', 'major'] as const;
+  readonly VERSION_LABEL: Record<VersionPart, string> = {
+    same: 'gelijk',
+    patch: 'patch',
+    minor: 'minor',
+    major: 'major',
+  };
+
+  /** The number a choice gives, from the previous version (S3). */
+  bumped(part: VersionPart): string {
     const c = this.changes();
-    this.version = bump(c?.currentVersion ?? c?.conceptVersion ?? null, part);
+    return bump(c?.currentVersion ?? c?.conceptVersion ?? null, part);
+  }
+
+  /** The choice that gives the version in the field; null when you typed another one yourself. */
+  versionPart(): VersionPart | null {
+    const v = this.version.trim();
+    return this.VERSION_PARTS.find((p) => this.bumped(p) === v) ?? null;
+  }
+
+  setVersion(part: VersionPart): void {
+    this.version = this.bumped(part);
   }
 
   generate(): void {
@@ -373,6 +478,22 @@ export class App implements OnInit {
         this.run(this.api.list(), (l) => this.fcds.set(l));
       });
     });
+  }
+
+  /** What sim007 or the owner runs after Vastleggen: FCD-studio does nothing with git. */
+  gitCommands(): string {
+    const s = this.state();
+    if (!s) return '';
+    const version = this.generated()?.version ?? (this.version.trim() || 'x.y.z');
+    const name = s.owned ? (s.factory?.title ?? `fcd-${s.id}`) : 'FCD-basis';
+    const paths = s.owned ? 'fcd platen' : 'fcd-basis/fcd fcd-basis/platen';
+    return `git add ${paths}\ngit commit -m "${name} ${version}"\ngit push`;
+  }
+
+  /** The preview of the Overzichtsplaat from the concept, also with findings (not written). */
+  previewUrl(): string {
+    const s = this.state();
+    return s ? `${this.api.previewUrl(s.id)}?t=${this.plateStamp()}` : '';
   }
 
   plateUrl(file: string): string {

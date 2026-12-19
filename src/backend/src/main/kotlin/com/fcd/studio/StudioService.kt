@@ -15,6 +15,7 @@ import com.fcd.studio.model.Compliance
 import com.fcd.studio.model.Fcd
 import com.fcd.studio.model.FcdYaml
 import com.fcd.studio.model.Kind
+import com.fcd.studio.model.Order
 import com.fcd.studio.model.PolicyView
 import com.fcd.studio.store.FcdFolder
 import com.fcd.studio.store.FcdVersions
@@ -95,16 +96,36 @@ class StudioService(
 
     // ---------------------------------------------------------------- state (S1, S2, S6)
 
+    /** The check of what will be generated: the version is chosen when generating, so it counts as set. */
     fun check(f: FcdFolder): CheckResult {
         val parsed = f.conceptFcd()
-        return checker.check(parsed.fcd, f.owned, parsed.unreadable)
+        return checker.check(withVersion(f, parsed.fcd), f.owned, parsed.unreadable)
+    }
+
+    private fun withVersion(
+        f: FcdFolder,
+        fcd: Fcd,
+    ): Fcd {
+        val factory = fcd.factory
+        return Edits.putFactory(fcd, factory?.name ?: f.fcdName, factory?.title, fcd.version ?: "0.1.0", factory?.text("owner"))
+    }
+
+    /** A preview of the Overzichtsplaat from the concept, also when it is not right and complete; not written (S3, S9). */
+    fun preview(id: String): String {
+        val f = folder(id)
+        val fcd = f.conceptFcd().fcd
+        val check = check(f)
+        val title = fcd.factory?.title ?: f.fcdName
+        val heading = if (f.owned) "Overzichtsplaat $title" else "Overzichtsplaat FCD-basis"
+        val source = "voorbeeld uit het concept, niet gegenereerd  ·  ${fcd.version?.let { "vorige versie $it" } ?: "nog geen versie"}"
+        return OverviewPlate(fcd, heading, source, f.owned, check.findings).render()
     }
 
     fun state(id: String): Map<String, Any?> {
         val f = folder(id)
         val parsed = f.conceptFcd()
         val fcd = parsed.fcd
-        val check = checker.check(fcd, f.owned, parsed.unreadable)
+        val check = check(f)
         val basis = if (f.owned) f.basisCopyFcd() else null
         val basisNames = basis?.names(Kind.Policy)
         val views = PolicyView.all(fcd)
@@ -129,7 +150,16 @@ class StudioService(
                 fcd.of(Kind.Perspective).map { mapOf("name" to it.name, "title" to it.title, "description" to it.text("description")) },
             "principles" to
                 fcd.of(Kind.Principle).map { mapOf("name" to it.name, "title" to it.title, "statement" to it.text("statement")) },
-            "gates" to fcd.of(Kind.QualityGate).map { mapOf("name" to it.name, "title" to it.title) },
+            "gates" to
+                Order.gates(fcd).map {
+                    mapOf(
+                        "name" to it.name,
+                        "title" to it.title,
+                        "policies" to Order.policies(fcd, it),
+                        "legacy" to (it.list("beforeSteps").isNotEmpty() || it.text("approver") != null),
+                    )
+                },
+            "orderSet" to Order.explicit(fcd),
             "steps" to
                 fcd.stepsInOrder().map {
                     mapOf(
@@ -150,6 +180,8 @@ class StudioService(
                         "steps" to v.steps,
                         "gates" to v.gates,
                         "nonNegotiable" to v.nonNegotiable,
+                        "manual" to v.manual,
+                        "approver" to v.approver,
                         "compliance" to v.compliance,
                         "explanation" to v.explanation,
                         "replaces" to v.replaces,
@@ -202,23 +234,13 @@ class StudioService(
         val before = f.publishedFcd()?.fcd ?: Fcd(emptyList())
         val after = f.conceptFcd().fcd
         val diff = PolicyDiff.compare(before, after)
-        // The version is chosen when generating: check what will be generated, with a version.
-        val factory = after.factory
-        val toGenerate =
-            Edits.putFactory(
-                after,
-                factory?.name ?: f.fcdName,
-                factory?.title,
-                after.version ?: "0.1.0",
-                factory?.text("owner"),
-            )
         return linkedMapOf(
             "currentVersion" to before.version,
             "conceptVersion" to after.version,
             "policies" to diff.policies,
             "other" to diff.other,
             "counts" to diff.counts(),
-            "check" to checker.check(toGenerate, f.owned, f.conceptFcd().unreadable).view(),
+            "check" to check(f).view(),
         )
     }
 

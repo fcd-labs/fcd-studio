@@ -7,6 +7,7 @@ import {
   Generated,
   ImportPreview,
   Label,
+  LabelKind,
   PolicyEdit,
   Practical,
   State,
@@ -54,22 +55,19 @@ export class StudioApi {
     return this.http.delete<State>(`${this.base}/${id}/policies/${name}`);
   }
 
-  putLabel(
-    id: string,
-    kind: 'perspectives' | 'principles',
-    label: Label,
-    create: boolean,
-  ): Observable<State> {
+  putLabel(id: string, kind: LabelKind, label: Label, create: boolean): Observable<State> {
     const body =
       kind === 'perspectives'
         ? { title: label.title, description: label.description ?? null }
-        : { title: label.title, statement: label.statement ?? null };
+        : kind === 'principles'
+          ? { title: label.title, statement: label.statement ?? null }
+          : { title: label.title };
     return create
       ? this.http.post<State>(`${this.base}/${id}/${kind}`, { name: label.name, ...body })
       : this.http.put<State>(`${this.base}/${id}/${kind}/${label.name}`, body);
   }
 
-  deleteLabel(id: string, kind: 'perspectives' | 'principles', name: string): Observable<State> {
+  deleteLabel(id: string, kind: LabelKind, name: string): Observable<State> {
     return this.http.delete<State>(`${this.base}/${id}/${kind}/${name}`);
   }
 
@@ -79,6 +77,24 @@ export class StudioApi {
 
   generate(id: string, version: string): Observable<Generated> {
     return this.http.post<Generated>(`${this.base}/${id}/generate`, { version });
+  }
+
+  convertGate(id: string, name: string): Observable<State> {
+    return this.http.post<State>(`${this.base}/${id}/gates/${name}/convert`, {});
+  }
+
+  /** F9: a gate or a policy one place earlier (up) or later (down). */
+  move(
+    id: string,
+    kind: 'gates' | 'policies',
+    name: string,
+    direction: 'up' | 'down',
+  ): Observable<State> {
+    return this.http.post<State>(`${this.base}/${id}/${kind}/${name}/move`, { direction });
+  }
+
+  previewUrl(id: string): string {
+    return `${this.base}/${id}/preview/overview`;
   }
 
   plateUrl(id: string, file: string): string {

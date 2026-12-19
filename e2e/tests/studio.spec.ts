@@ -23,10 +23,12 @@ async function save(page: Page) {
 }
 
 async function generate(page: Page, part: 'gelijk' | 'patch' | 'minor' | 'major') {
-  await page.getByRole('tab', { name: 'Genereren' }).click();
-  await page.getByRole('button', { name: part, exact: true }).click();
-  await page.getByRole('button', { name: /^Genereer / }).click();
-  await expect(page.getByText(/^Gegenereerd: versie/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Overzichtsplaat' }).click();
+  await page.getByRole('radio', { name: new RegExp(`^${part} `) }).check();
+  // Vastleggen is the only button with an action; the choice only fills in the version.
+  await expect(page.locator('input[name=version]')).not.toHaveValue('');
+  await page.getByRole('button', { name: /^Vastleggen als versie/ }).click();
+  await expect(page.getByText(/^Vastgelegd: versie/)).toBeVisible();
 }
 
 test('S1 Aanpassen: per policy in één view de perspectieven, principles, stap, gate en norm; perspectief toevoegen', async ({
@@ -35,12 +37,12 @@ test('S1 Aanpassen: per policy in één view de perspectieven, principles, stap,
   await openFcd(page, 'basis');
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
 
-  await page.getByRole('tab', { name: 'Perspectieven en principles' }).click();
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
   await page.getByRole('button', { name: 'Nieuw perspectief' }).click();
   await page.locator('input[name=labelName]').fill('operations');
   await page.locator('input[name=labelTitle]').fill('Operations');
   await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
-  await expect(page.getByRole('cell', { name: 'operations', exact: true })).toBeVisible();
+  await expect(page.locator('[data-label="perspectives/operations"]')).toContainText('Operations');
 
   await openPolicy(page, 'database-postgresql');
   await page.getByRole('textbox', { name: /Uitspraak/ }).fill('De data staat in PostgreSQL 18');
@@ -49,6 +51,103 @@ test('S1 Aanpassen: per policy in één view de perspectieven, principles, stap,
   await save(page);
   await expect(page.locator('[data-policy="database-postgresql"]')).toContainText('PostgreSQL 18');
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
+});
+
+test('S1 Gegevens: een gate toevoegen, wijzigen en verwijderen', async ({ page }) => {
+  await openFcd(page, 'basis');
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page.getByRole('button', { name: /^Gates/ }).click();
+  await expect(page.locator('[data-label="gates/code"]')).toContainText('Codegate');
+
+  await page.getByRole('button', { name: 'Nieuwe gate' }).click();
+  await page.locator('input[name=labelName]').fill('run');
+  await page.locator('input[name=labelTitle]').fill('Draaigate');
+  await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
+  const run = page.locator('[data-label="gates/run"]');
+  await expect(run).toContainText('Draaigate');
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+
+  await page.locator('[data-label="gates/code"]').click();
+  const editor = page.getByRole('region', { name: 'Gegevens bewerken' });
+  await expect(editor).toContainText('Policies (1)');
+  await expect(
+    editor.getByRole('button', { name: 'Elke wijziging heeft unittests' }),
+  ).toBeVisible();
+
+  await run.click();
+  await expect(editor.getByRole('heading', { level: 2 })).toHaveText('Draaigate');
+  await page.locator('input[name=labelTitle]').fill('Draai- en beheergate');
+  await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
+  await expect(run).toContainText('Draai- en beheergate');
+
+  page.once('dialog', (d) => d.accept());
+  await editor.getByRole('button', { name: 'Verwijderen' }).click();
+  await expect(run).toHaveCount(0);
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+});
+
+test('F9 Volgorde: gates en policies in volgorde zetten, de pipeline volgt', async ({
+  page,
+  request,
+}) => {
+  await openFcd(page, 'basis');
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page.getByRole('button', { name: /^Gates/ }).click();
+  await page
+    .getByRole('group', { name: 'Volgorde van Uitrolgate' })
+    .getByRole('button', { name: 'Eerder' })
+    .click();
+  // The focus stays on the arrows of the gate that moved (now first: on 'Later').
+  await expect(page.locator(':focus')).toHaveAttribute('data-move', 'gates/deploy/down');
+
+  await page.getByRole('tab', { name: 'Policies' }).click();
+  const headings = page
+    .getByRole('complementary', { name: 'Policies' })
+    .getByRole('heading', { level: 3 });
+  await expect(headings.first()).toContainText('Uitrolgate');
+  let yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toMatch(/gates:\s+- deploy\s+- code/);
+
+  // A policy one place earlier in its gate: its step moves along in the pipeline.
+  const first = await page.locator('[data-policy]').first().getAttribute('data-policy');
+  const second = await page.locator('[data-policy]').nth(1).getAttribute('data-policy');
+  await page
+    .getByRole('group', { name: /^Volgorde van / })
+    .nth(1)
+    .getByRole('button', { name: 'Eerder' })
+    .click();
+  await expect(page.locator('[data-policy]').first()).toHaveAttribute('data-policy', second!);
+  await expect(page.locator('[data-policy]').nth(1)).toHaveAttribute('data-policy', first!);
+
+  // And back: the gates as they were.
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page.getByRole('button', { name: /^Gates/ }).click();
+  await page
+    .getByRole('group', { name: 'Volgorde van Uitrolgate' })
+    .getByRole('button', { name: 'Later' })
+    .click();
+  await expect(page.locator('[data-label="gates/code"]')).toBeVisible();
+  yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toMatch(/gates:\s+- code\s+- deploy/);
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+});
+
+test('F10 Handmatig: een mens checkt, met een rol', async ({ page, request }) => {
+  await openFcd(page, 'basis');
+  await page.locator('[data-policy="unit-testing"]').click();
+  await page.getByRole('checkbox', { name: /^Handmatig/ }).check();
+  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(count(page, 'findings')).toHaveText('1 bevindingen');
+  await page.getByLabel('Wie checkt (een rol)').fill('tester');
+  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+  await expect(page.locator('[data-policy="unit-testing"] .tag.manual')).toBeVisible();
+  const yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toMatch(/manual: true\s+approver: tester/);
+
+  await page.getByRole('checkbox', { name: /^Handmatig/ }).uncheck();
+  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await expect(page.locator('[data-policy="unit-testing"] .tag.manual')).toHaveCount(0);
 });
 
 test('S2 Controleren: wat niet klopt zie je meteen, het houdt niet tegen, en genereren kan dan niet', async ({
@@ -63,8 +162,13 @@ test('S2 Controleren: wat niet klopt zie je meteen, het houdt niet tegen, en gen
 
   await page.getByRole('tab', { name: 'Controle' }).click();
   await expect(page.locator('[data-rule="policy-principle"]')).toContainText('✗ 1');
-  await page.getByRole('tab', { name: 'Genereren' }).click();
-  await expect(page.getByRole('button', { name: /^Genereer / })).toBeDisabled();
+  await page.getByRole('tab', { name: 'Overzichtsplaat' }).click();
+  await expect(page.getByRole('button', { name: /^Vastleggen als versie/ })).toBeDisabled();
+  // The preview of the Overzichtsplaat is there anyway, with what is wrong.
+  await expect(page.getByRole('img', { name: 'Overzichtsplaat' })).toBeVisible();
+  const preview = await (await page.request.get('/api/v1/fcds/basis/preview/overview')).text();
+  expect(preview).toContain('VOORBEELD  ·  1 bevindingen');
+  expect(preview).toContain('geen principle');
 
   await openPolicy(page, 'database-postgresql');
   await page.locator('[data-principle="datamodel-first"]').check();
@@ -86,14 +190,18 @@ test('S3 Genereren: per policy wat er verandert, de versie, en de Overzichtsplaa
   request,
 }) => {
   await openFcd(page, 'basis');
-  await page.getByRole('tab', { name: 'Genereren' }).click();
-  await expect(page.getByText('Vorige versie: 1.0.0')).toBeVisible();
+  await page.getByRole('tab', { name: 'Overzichtsplaat' }).click();
+  await expect(page.locator('dl.facts')).toContainText('Vorige versie1.0.0');
   const row = page.locator('tr[data-change="changed"]');
   await expect(row).toContainText('PostgreSQL 18');
   await expect(row).toContainText('norm');
   await generate(page, 'minor');
-  await expect(page.getByText(/Gegenereerd: versie 1\.1\.0/)).toBeVisible();
-  await expect(page.locator('img[alt="overzichtsplaat-fcd-basis.svg"]')).toBeVisible();
+  await expect(page.getByText(/Vastgelegd: versie 1\.1\.0/)).toBeVisible();
+  // FCD-studio does nothing with git: the remark says how to commit and push yourself.
+  await expect(page.getByRole('note', { name: 'Git' })).toContainText(
+    'git commit -m "FCD-basis 1.1.0"',
+  );
+  await expect(page.getByRole('link', { name: 'overzichtsplaat-fcd-basis.svg' })).toBeVisible();
   const svg = await (
     await request.get('/api/v1/fcds/basis/plates/overzichtsplaat-fcd-basis.svg')
   ).text();
@@ -166,8 +274,8 @@ test('S7 Explain vastleggen: reden, besloten door, en bij explain een einddatum'
 test('S9 Genereren: de Overzichtsplaat en de Checkplaat FCD-startup', async ({ page, request }) => {
   await openFcd(page, 'startup');
   await generate(page, 'patch');
-  await expect(page.getByText(/Gegenereerd: versie 0\.1\.1/)).toBeVisible();
-  await expect(page.locator('img[alt="checkplaat-fcd-startup.svg"]')).toBeVisible();
+  await expect(page.getByText(/Vastgelegd: versie 0\.1\.1/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'checkplaat-fcd-startup.svg' })).toBeVisible();
   const overview = await (
     await request.get('/api/v1/fcds/startup/plates/overzichtsplaat-fcd-startup.svg')
   ).text();
@@ -201,7 +309,7 @@ test('S4 Overnemen: de eigenaar exporteert het verschil, sim007 kiest per policy
   await expect(page.getByRole('status')).toContainText('overgenomen');
   await expect(count(page, 'policies')).toHaveText('5');
   await generate(page, 'minor');
-  await expect(page.getByText(/Gegenereerd: versie 1\.2\.0/)).toBeVisible();
+  await expect(page.getByText(/Vastgelegd: versie 1\.2\.0/)).toBeVisible();
 });
 
 test('S11 Nieuwe basis importeren: per policy kiezen, de explains blijven, de basisversie wordt vastgelegd', async ({
@@ -235,7 +343,7 @@ test('S10 Zelf onderhouden: de eigenaar past zijn FCD-startup zelf aan en genere
     .fill('Geen geheimen, ook niet in de tests');
   await save(page);
   await generate(page, 'minor');
-  await expect(page.getByText(/Gegenereerd: versie 0\.2\.0/)).toBeVisible();
+  await expect(page.getByText(/Vastgelegd: versie 0\.2\.0/)).toBeVisible();
   const yaml = await (await request.get('/api/v1/fcds/startup/yaml')).text();
   expect(yaml).toContain('Geen geheimen, ook niet in de tests');
   expect(yaml).toContain('basisVersion: 1.2.0');

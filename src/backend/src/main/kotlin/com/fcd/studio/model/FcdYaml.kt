@@ -113,7 +113,9 @@ object FcdYaml {
  * and without the steps the gate comes before (a gate of a human, beforeSteps).
  */
 object Derive {
-    fun apply(fcd: Fcd): Fcd {
+    fun apply(input: Fcd): Fcd {
+        // With an explicit order of gates and policies, the steps of the pipeline follow from it (F9).
+        val fcd = Order.deriveSteps(input)
         val order = fcd.pipeline?.list("steps").orEmpty()
         val steps = fcd.of(Kind.Step).associateBy { it.name }
         return fcd.map { doc ->

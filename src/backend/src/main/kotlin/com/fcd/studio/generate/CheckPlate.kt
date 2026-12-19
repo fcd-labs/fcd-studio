@@ -141,7 +141,7 @@ class CheckPlate(
             val soort = if (p.compliance == Compliance.EXPLAIN.wire) "explain" else "niet van toepassing"
             val cells =
                 listOf(
-                    (if (p.nonNegotiable) "NORM · " else "") + (p.title ?: p.name),
+                    (if (p.nonNegotiable) "NORM · " else "") + (if (p.manual) "HANDMATIG · " else "") + (p.title ?: p.name),
                     soort,
                     e?.reason ?: "",
                     e?.decidedBy ?: "",

@@ -4,8 +4,26 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Toegevoegd
+- Tab **Gegevens** (was: Perspectieven en principles): perspectieven, principles en gates toevoegen, wijzigen en verwijderen. Links de lijst met per item het aantal policies, rechts het formulier met de policies die het gebruiken (wijziging `doc/changes/gegevens-onderhouden.md`, finding sim007). Contract: `/v1/fcds/{id}/gates`.
+- Tab **Overzichtsplaat** (was: Genereren): bovenaan de Overzichtsplaat uit het concept, ook als er nog bevindingen zijn (niet weggeschreven, met wat niet klopt op de plaat); daaronder **Vastleggen als versie x.y.z** (was: Genereer). Wijziging `doc/changes/voorbeeld-overzichtsplaat.md`, findings F3 en F6. Contract: `/v1/fcds/{id}/preview/overview`. Contract studio-api 0.2.0.
+
+- **Volgorde** (finding F9): gates (in Gegevens) en policies binnen hun gate (in Policies) met ↑ en ↓ in volgorde zetten; de stappen van de pipeline volgen daaruit, en de Overzichtsplaat ook (wijziging `doc/changes/volgorde.md`). Contract: `/gates/{name}/move` en `/policies/{name}/move`; outputcontract 0.2.0: `Pipeline.spec.gates`.
+- **Handmatig** (finding F10): een policy kan handmatig zijn, met wie checkt (een rol); label in de lijst en op de platen. Een gate is een groep policies: een gate zonder policies of van vóór F10 is een bevinding die niet blokkeert; Omzetten in Gegevens maakt van een gate van een mens handmatige policies (wijziging `doc/changes/gate-is-groep-policies.md`). Outputcontract: `Policy.spec.manual` en `approver`.
+
 ### Gewijzigd
+- Na ↑ of ↓ blijft de focus op de pijl (F9).
 - FCD-studio luistert standaard op 127.0.0.1:8060, de poort van zijn voorganger FCD-policy (was 8065).
+- De controle telt de versie als gezet (FCD-studio zet die bij het genereren): de bevinding "geen Factory met de naam en de versie" valt weg.
+- Platen schalen mee met de breedte van het scherm.
+- Invoervelden en knoppen in een rij staan op één lijn en zijn even hoog (finding F4).
+- De uitleg bij de nieuwe versie staat als mouse-over (finding F5).
+- De versie kies je in een keuzegroep (gelijk, patch, minor, major, met het nummer erbij) of vul je zelf in; Vastleggen is de enige knop met een actie (finding F8).
+- Onder Vastleggen staat dat FCD-studio niet commit en pusht, met de commando's om het zelf te doen (finding F7, wijziging `doc/changes/git-zelf.md`).
+- Alle findings van sim007 staan in `doc/changes/findings-sim007.md`.
+- Na het maken van een FCD-‹naam› (S5) blijft de melding staan; die werd soms meteen weer gewist bij het openen van de nieuwe FCD.
 - README: stoppen met `docker compose --env-file versie.env down` (zonder het env-bestand weigert Compose).
 
 ## [0.1.0] - 2026-12-19

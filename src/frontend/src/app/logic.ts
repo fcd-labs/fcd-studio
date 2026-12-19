@@ -17,6 +17,8 @@ export interface Draft {
   newGateName: string;
   newGateTitle: string;
   nonNegotiable: boolean;
+  manual: boolean;
+  approver: string;
   compliance: Compliance;
   reason: string;
   decidedBy: string;
@@ -42,6 +44,8 @@ export function draftOf(p: PolicyState): Draft {
     newGateName: '',
     newGateTitle: '',
     nonNegotiable: p.nonNegotiable,
+    manual: p.manual,
+    approver: p.approver ?? '',
     compliance: p.compliance,
     reason: p.explanation?.reason ?? '',
     decidedBy: p.explanation?.decidedBy ?? '',
@@ -60,6 +64,8 @@ export function emptyDraft(): Draft {
       steps: [],
       gates: [],
       nonNegotiable: false,
+      manual: false,
+      approver: null,
       compliance: 'comply',
       explanation: null,
       replaces: null,
@@ -107,6 +113,8 @@ export function toEdit(d: Draft, owned: boolean): PolicyEdit {
           }
         : null,
     nonNegotiable: d.nonNegotiable,
+    manual: d.manual,
+    approver: d.manual && !blank(d.approver) ? d.approver.trim() : null,
     compliance: owned ? d.compliance : 'comply',
     explanation: explain
       ? {
@@ -149,24 +157,15 @@ export function findingsOf(state: State, policy: string): Finding[] {
   return state.check.findings.filter((f) => f.policy === policy);
 }
 
-/** The policies per gate, in the order of the pipeline; policies without a gate last. */
+/** The policies per gate, in the order FCD-studio gives (F9: set by the owner, or derived); without a gate last. */
 export function byGate(state: State): { gate: string; title: string; policies: PolicyState[] }[] {
-  const order = state.steps.map((s) => s.name);
-  const stepIndex = (p: PolicyState) => {
-    const i = p.steps.length ? order.indexOf(p.steps[0]) : -1;
-    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
-  };
-  const firstStep = (g: string) => {
-    const i = state.steps.findIndex((s) => s.gate === g);
-    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
-  };
-  const gates = [...state.gates].sort((a, b) => firstStep(a.name) - firstStep(b.name));
-  const groups = gates.map((g) => ({
+  const byName = new Map(state.policies.map((p) => [p.name, p]));
+  const groups = state.gates.map((g) => ({
     gate: g.name,
     title: g.title ?? g.name,
-    policies: state.policies
-      .filter((p) => p.gates.length === 1 && p.gates[0] === g.name)
-      .sort((a, b) => stepIndex(a) - stepIndex(b)),
+    policies: g.policies
+      .map((n) => byName.get(n))
+      .filter((p): p is PolicyState => !!p && p.gates.length === 1),
   }));
   const rest = state.policies.filter((p) => p.gates.length !== 1);
   if (rest.length)

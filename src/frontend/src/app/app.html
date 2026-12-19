@@ -95,7 +95,7 @@
       <div>
         <dt>controle</dt>
         <dd data-count="findings" [class.bad]="!s.check.ok" [class.good]="s.check.ok">
-          {{ s.check.ok ? 'juist en volledig' : s.check.findings.length + ' bevindingen' }}
+          {{ s.check.ok ? 'juist en volledig' : blocking(s.check).length + ' bevindingen' }}
         </dd>
       </div>
     </dl>
@@ -105,12 +105,10 @@
     <button role="tab" [class.on]="tab() === 'policies'" (click)="showTab('policies')">
       Policies
     </button>
-    <button role="tab" [class.on]="tab() === 'labels'" (click)="showTab('labels')">
-      Perspectieven en principles
-    </button>
+    <button role="tab" [class.on]="tab() === 'labels'" (click)="showTab('labels')">Gegevens</button>
     <button role="tab" [class.on]="tab() === 'check'" (click)="showTab('check')">Controle</button>
     <button role="tab" [class.on]="tab() === 'generate'" (click)="showTab('generate')">
-      Genereren
+      Overzichtsplaat
     </button>
     <button role="tab" [class.on]="tab() === 'exchange'" (click)="showTab('exchange')">
       Import en export
@@ -151,6 +149,11 @@
                     @if (p.nonNegotiable) {
                       <span class="tag norm">norm</span>
                     }
+                    @if (p.manual) {
+                      <span class="tag manual" [title]="'handmatig: ' + (p.approver ?? 'wie?')"
+                        >handmatig</span
+                      >
+                    }
                     @if (s.owned && p.compliance === 'explain') {
                       <span class="tag warn">explain</span>
                     }
@@ -165,6 +168,34 @@
                     }
                   </span>
                 </button>
+                @if (g.gate && !filter().trim()) {
+                  <span
+                    class="move"
+                    role="group"
+                    [attr.aria-label]="'Volgorde van ' + (p.title ?? p.name)"
+                  >
+                    <button
+                      type="button"
+                      title="Eerder in de gate"
+                      aria-label="Eerder"
+                      [attr.data-move]="'policies/' + p.name + '/up'"
+                      [disabled]="$first"
+                      (click)="move('policies', p.name, 'up', $event)"
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      title="Later in de gate"
+                      aria-label="Later"
+                      [attr.data-move]="'policies/' + p.name + '/down'"
+                      [disabled]="$last"
+                      (click)="move('policies', p.name, 'down', $event)"
+                    >
+                      ↓
+                    </button>
+                  </span>
+                }
               </li>
             }
           </ul>
@@ -348,6 +379,32 @@
             >
           </label>
 
+          <div class="row">
+            <label class="check">
+              <input
+                type="checkbox"
+                name="manual"
+                [ngModel]="d.manual"
+                (ngModelChange)="patch({ manual: $event })"
+              />
+              Handmatig
+              <small class="muted"
+                >— een mens checkt deze policy; de pipeline wacht. Bij een explain gaat hij
+                door.</small
+              >
+            </label>
+          </div>
+          @if (d.manual) {
+            <label
+              >Wie checkt (een rol)
+              <input
+                name="approver"
+                placeholder="bijvoorbeeld product owner"
+                [ngModel]="d.approver"
+                (ngModelChange)="patch({ approver: $event })"
+            /></label>
+          }
+
           @if (s.owned) {
             <fieldset>
               <legend>Comply or explain</legend>
@@ -467,76 +524,153 @@
     </div>
   }
 
-  <!-- ============================================================ Perspectieven en principles (S1) -->
+  <!-- ============================================================ Gegevens: perspectieven, principles en gates (S1) -->
   @if (tab() === 'labels') {
-    <div class="two">
-      @for (kind of ['perspectives', 'principles']; track kind) {
-        <section class="panel">
-          <h2>{{ kind === 'perspectives' ? 'Perspectieven' : 'Principles' }}</h2>
-          <button type="button" (click)="editLabel($any(kind), null)">
-            {{ kind === 'perspectives' ? 'Nieuw perspectief' : 'Nieuw principle' }}
-          </button>
-          <table>
-            <thead>
-              <tr>
-                <th>Naam</th>
-                <th>Titel</th>
-                <th>{{ kind === 'perspectives' ? 'Beschrijving' : 'Uitspraak' }}</th>
-                <th>Policies</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (l of kind === 'perspectives' ? s.perspectives : s.principles; track l.name) {
-                <tr>
-                  <td>
-                    <code>{{ l.name }}</code>
-                  </td>
-                  <td>{{ l.title }}</td>
-                  <td>{{ kind === 'perspectives' ? l.description : l.statement }}</td>
-                  <td>{{ usage($any(kind), l.name) }}</td>
-                  <td class="nowrap">
-                    <button type="button" class="link" (click)="editLabel($any(kind), l)">
-                      wijzigen
-                    </button>
-                    <button
-                      type="button"
-                      class="link danger"
-                      (click)="deleteLabel($any(kind), l.name)"
-                    >
-                      verwijderen
-                    </button>
-                  </td>
-                </tr>
+    <div class="split">
+      <aside class="list" aria-label="Gegevens">
+        <div class="segmented" role="group" aria-label="Soort gegevens">
+          @for (k of LABEL_KINDS; track k.kind) {
+            <button
+              type="button"
+              [class.on]="labelTab() === k.kind"
+              [attr.aria-pressed]="labelTab() === k.kind"
+              (click)="showLabels(k.kind)"
+            >
+              {{ k.title }} <span class="muted">{{ labelsOf(k.kind).length }}</span>
+            </button>
+          }
+        </div>
+        @let k = labelKind(labelTab());
+        <button type="button" class="new" (click)="editLabel(k.kind, null)">
+          {{ k.kind === 'gates' ? 'Nieuwe' : 'Nieuw' }} {{ k.one }}
+        </button>
+        <ul>
+          @for (l of labelsOf(k.kind); track l.name) {
+            <li>
+              <button
+                type="button"
+                class="item"
+                [class.on]="label()?.value?.name === l.name && !label()?.create"
+                (click)="editLabel(k.kind, l)"
+                [attr.data-label]="k.kind + '/' + l.name"
+              >
+                <span class="t">
+                  {{ l.title || l.name }}
+                  <span class="sub">{{ l.name }}</span>
+                </span>
+                <span class="badges">
+                  <span class="count" title="policies">{{ usage(k.kind, l.name) }}</span>
+                </span>
+              </button>
+              @if (k.kind === 'gates') {
+                <span
+                  class="move"
+                  role="group"
+                  [attr.aria-label]="'Volgorde van ' + (l.title || l.name)"
+                >
+                  <button
+                    type="button"
+                    title="Eerder in de pipeline"
+                    aria-label="Eerder"
+                    [attr.data-move]="'gates/' + l.name + '/up'"
+                    [disabled]="$first"
+                    (click)="move('gates', l.name, 'up', $event)"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    title="Later in de pipeline"
+                    aria-label="Later"
+                    [attr.data-move]="'gates/' + l.name + '/down'"
+                    [disabled]="$last"
+                    (click)="move('gates', l.name, 'down', $event)"
+                  >
+                    ↓
+                  </button>
+                </span>
               }
-            </tbody>
-          </table>
-        </section>
-      }
-    </div>
-    @if (label(); as l) {
-      <section class="panel" aria-label="Label bewerken">
-        <h3>
-          {{ l.create ? 'Nieuw' : 'Wijzig' }}
-          {{ l.kind === 'perspectives' ? 'perspectief' : 'principle' }}
-        </h3>
-        <div class="row">
+            </li>
+          }
+        </ul>
+      </aside>
+
+      <section class="editor" aria-label="Gegevens bewerken">
+        @if (label(); as l) {
+          @let lk = labelKind(l.kind);
+          <h2>
+            {{
+              l.create
+                ? (l.kind === 'gates' ? 'Nieuwe' : 'Nieuw') + ' ' + lk.one
+                : l.value.title || l.value.name
+            }}
+          </h2>
           <label
-            >Naam <input name="labelName" [(ngModel)]="l.value.name" [disabled]="!l.create"
+            >Naam (code, kebab-case)
+            <input name="labelName" [(ngModel)]="l.value.name" [disabled]="!l.create"
           /></label>
           <label>Titel <input name="labelTitle" [(ngModel)]="l.value.title" /></label>
           @if (l.kind === 'perspectives') {
             <label
-              >Beschrijving <input name="labelDescription" [(ngModel)]="l.value.description"
-            /></label>
-          } @else {
-            <label>Uitspraak <input name="labelStatement" [(ngModel)]="l.value.statement" /></label>
+              >Beschrijving
+              <textarea
+                name="labelDescription"
+                rows="2"
+                [(ngModel)]="l.value.description"
+              ></textarea>
+            </label>
+          } @else if (l.kind === 'principles') {
+            <label
+              >Uitspraak
+              <textarea name="labelStatement" rows="2" [(ngModel)]="l.value.statement"></textarea>
+            </label>
           }
-        </div>
-        <button type="button" class="primary" (click)="saveLabel()">Opslaan</button>
-        <button type="button" (click)="label.set(null)">Annuleren</button>
+          <div class="actions">
+            <button type="button" class="primary" (click)="saveLabel()">Opslaan</button>
+            @if (!l.create) {
+              <button type="button" class="danger" (click)="deleteLabel(l.kind, l.value.name)">
+                Verwijderen
+              </button>
+            }
+            <button type="button" (click)="label.set(null)">Annuleren</button>
+          </div>
+          @if (!l.create && l.kind === 'gates' && gateLegacy(l.value.name)) {
+            <div class="remark" role="note" aria-label="Gate van vóór F10">
+              Deze gate is een gate van een mens van vóór F10: hij heeft een goedkeurder of staat
+              vóór stappen. Een gate is nu een groep policies; wie checkt, staat op de policy
+              (handmatig). Omzetten maakt zijn policies handmatig, met zijn goedkeurder.
+              <div class="actions">
+                <button type="button" (click)="convertGate(l.value.name)">Omzetten</button>
+              </div>
+            </div>
+          }
+          @if (!l.create) {
+            @let users = usersOf(l.kind, l.value.name);
+            <h3>Policies ({{ users.length }})</h3>
+            @if (users.length === 0) {
+              <p class="muted">Geen policy gebruikt dit {{ lk.one }}.</p>
+            } @else {
+              <ul class="plain">
+                @for (p of users; track p.name) {
+                  <li>
+                    <button type="button" class="link" (click)="openPolicy(p)">
+                      {{ p.title ?? p.name }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        } @else {
+          <p class="muted">
+            Kies links een {{ labelKind(labelTab()).one }}, of maak een nieuwe. Perspectieven en
+            principles zijn de labels van een policy; de gate is waar een policy getoetst wordt.
+            Verwijder je er een, dan laat de controle zien welke policies het missen; het houdt je
+            niet tegen.
+          </p>
+        }
       </section>
-    }
+    </div>
   }
 
   <!-- ============================================================ Controle (S2) -->
@@ -551,10 +685,15 @@
         @for (r of findingsByRule(); track r.rule) {
           <li
             [class.good]="r.findings.length === 0"
-            [class.bad]="r.findings.length > 0"
+            [class.bad]="blockingOf(r.findings).length > 0"
+            [class.note]="r.findings.length > 0 && blockingOf(r.findings).length === 0"
             [attr.data-rule]="r.rule"
           >
-            <strong>{{ r.findings.length === 0 ? '✓' : '✗ ' + r.findings.length }}</strong>
+            <strong>{{
+              r.findings.length === 0
+                ? '✓'
+                : (blockingOf(r.findings).length ? '✗ ' : '! ') + r.findings.length
+            }}</strong>
             {{ r.text }}
             @if (r.findings.length) {
               <ul>
@@ -577,15 +716,35 @@
     </section>
   }
 
-  <!-- ============================================================ Genereren (S3, S9) -->
+  <!-- ============================================================ Overzichtsplaat (S3, S9) -->
   @if (tab() === 'generate') {
+    <section class="panel plate">
+      <div class="panel-head">
+        <h2>Overzichtsplaat</h2>
+        <span class="muted">
+          @if (changes()?.check?.ok) {
+            de stand van het concept: alles klopt
+          } @else {
+            de stand van het concept, met wat nog niet klopt
+          }
+          · <a [href]="previewUrl()" target="_blank" rel="noopener">openen als SVG</a>
+        </span>
+      </div>
+      <img [src]="previewUrl()" alt="Overzichtsplaat" />
+    </section>
+
     <section class="panel">
-      <h2>Genereren</h2>
+      <h2>Vastleggen</h2>
       @if (changes(); as c) {
-        <p>
-          Vorige versie: <strong>{{ c.currentVersion ?? 'nog geen' }}</strong
-          >. Wat verandert er per policy?
-        </p>
+        <dl class="facts">
+          <dt>Vorige versie</dt>
+          <dd>{{ c.currentVersion ?? 'nog geen' }}</dd>
+          <dt>Bestand</dt>
+          <dd>
+            <code>{{ s.file }}</code>
+          </dd>
+        </dl>
+        <h3>Wat verandert er per policy?</h3>
         @if (c.policies.length === 0 && c.other.length === 0) {
           <p class="muted">Geen wijzigingen ten opzichte van de vorige versie.</p>
         }
@@ -624,43 +783,62 @@
           <p class="muted">Verder: {{ c.other.join('; ') }}</p>
         }
         <div class="row version">
-          <label>Nieuwe versie <input name="version" [(ngModel)]="version" /></label>
-          <button type="button" (click)="setVersion('same')">gelijk</button>
-          <button type="button" (click)="setVersion('patch')">patch</button>
-          <button type="button" (click)="setVersion('minor')">minor</button>
-          <button type="button" (click)="setVersion('major')">major</button>
+          <fieldset
+            class="segmented choice"
+            title="Jij bent de eigenaar: jij bepaalt of de versie omhoog gaat, en hoeveel. Gelijk laten mag ook."
+          >
+            <legend>Nieuwe versie <span class="info" aria-hidden="true">ⓘ</span></legend>
+            @for (part of VERSION_PARTS; track part) {
+              <label [class.on]="versionPart() === part">
+                <input
+                  type="radio"
+                  name="versionPart"
+                  [value]="part"
+                  [checked]="versionPart() === part"
+                  (change)="setVersion(part)"
+                />
+                {{ VERSION_LABEL[part] }} <span class="muted">{{ bumped(part) }}</span>
+              </label>
+            }
+          </fieldset>
+          <label class="own-version"
+            >of zelf <input name="version" [(ngModel)]="version" placeholder="x.y.z"
+          /></label>
+          <button
+            type="button"
+            class="primary"
+            [disabled]="!c.check.ok || !version.trim()"
+            (click)="generate()"
+          >
+            Vastleggen als versie {{ version.trim() || '…' }}
+          </button>
         </div>
-        <p class="muted">
-          Jij bent de eigenaar: jij bepaalt of de versie omhoog gaat, en hoeveel. Gelijk laten mag
-          ook.
-        </p>
         @if (!c.check.ok) {
           <p class="bad">
-            FCD-studio genereert niet: {{ c.check.findings.length }} bevinding(en). Zie Controle.
+            Vastleggen kan pas als alles klopt: nog {{ blocking(c.check).length }} bevinding(en).
+            Zie Controle.
           </p>
         }
-        <button type="button" class="primary" [disabled]="!c.check.ok" (click)="generate()">
-          Genereer {{ s.file }} en de platen
-        </button>
       }
       @if (generated(); as g) {
-        <p class="good">Gegenereerd: versie {{ g.version }}, {{ g.files.join(', ') }}.</p>
+        <p class="good">Vastgelegd: versie {{ g.version }}, {{ g.files.join(', ') }}.</p>
+      }
+      <div class="remark" role="note" aria-label="Git">
+        <strong>FCD-studio commit en pusht niet.</strong> Vastleggen schrijft {{ s.file }} en de
+        platen; daarna commit en push je zelf, in de repository van deze FCD:
+        <pre>{{ gitCommands() }}</pre>
+      </div>
+      @if (s.plates.length) {
+        <h3>Vastgelegde platen</h3>
+        <ul class="plain">
+          @for (p of s.plates; track p) {
+            <li>
+              <a [href]="plateUrl(p)" target="_blank" rel="noopener">{{ p }}</a>
+            </li>
+          }
+        </ul>
       }
     </section>
-    @if (s.plates.length) {
-      <section class="panel">
-        <h2>Platen</h2>
-        @for (p of s.plates; track p) {
-          <figure>
-            <figcaption>
-              <a [href]="plateUrl(p)" target="_blank" rel="noopener">{{ p }}</a> (openen als SVG:
-              daar klap je "niet van toepassing" in en uit)
-            </figcaption>
-            <img [src]="plateUrl(p)" [alt]="p" />
-          </figure>
-        }
-      </section>
-    }
   }
 
   <!-- ============================================================ Import en export (S4, S11) -->

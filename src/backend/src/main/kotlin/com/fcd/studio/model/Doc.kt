@@ -33,6 +33,8 @@ val FIELD_ORDER: Map<Kind, List<String>> =
                 "principles",
                 "perspectives",
                 "nonNegotiable",
+                "manual",
+                "approver",
                 "compliance",
                 "replaces",
                 "decisions",
@@ -43,7 +45,7 @@ val FIELD_ORDER: Map<Kind, List<String>> =
                 "open",
             ),
         Kind.QualityGate to listOf("policies", "beforeSteps", "decidedBy", "approver", "afterSteps"),
-        Kind.Pipeline to listOf("steps", "backlog"),
+        Kind.Pipeline to listOf("gates", "steps", "backlog"),
         Kind.Step to listOf("level", "policy", "gate", "status", "after"),
         Kind.Explanation to listOf("policy", "reason", "decidedBy", "until"),
     )

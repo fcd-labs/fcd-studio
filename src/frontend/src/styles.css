@@ -203,10 +203,24 @@ legend {
   gap: 12px;
   align-items: flex-end;
   flex-wrap: wrap;
+  margin: 10px 0;
 }
 .row > label {
   flex: 1;
   min-width: 160px;
+  margin: 0;
+}
+.row > label > input:not([type='checkbox'], [type='radio']),
+.row > label > select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.row > button,
+.row > label > input:not([type='checkbox'], [type='radio']),
+.row > label > select {
+  box-sizing: border-box;
+  height: 34px;
 }
 .row.sub {
   padding: 0 12px;
@@ -219,6 +233,56 @@ legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.segmented button {
+  flex: 1;
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.segmented button.on {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+  font-weight: 600;
+}
+.list .new {
+  margin-bottom: 8px;
+}
+.list .item .sub {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.count {
+  min-width: 24px;
+  text-align: center;
+  font-size: 12px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+}
+ul.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.plain li {
+  padding: 2px 0;
+}
+ul.plain .link {
+  text-align: left;
 }
 
 .summary {
@@ -436,4 +500,143 @@ pre {
   overflow: auto;
   max-height: 60vh;
   font-size: 13px;
+}
+
+.panel img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.panel-head h2 {
+  margin: 0 0 10px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.info {
+  color: var(--muted);
+  cursor: help;
+}
+.row.version {
+  cursor: default;
+}
+
+.remark {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: 6px;
+}
+.remark pre {
+  margin: 8px 0 0;
+}
+
+fieldset.segmented {
+  border: none;
+  margin: 0;
+  position: relative;
+  padding: 3px;
+}
+fieldset.segmented legend {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  padding: 0;
+}
+.row.version {
+  margin-top: 30px;
+}
+.segmented.choice label {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.segmented.choice label.on {
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+  font-weight: 600;
+}
+.segmented.choice label {
+  position: relative;
+}
+.segmented.choice input[type='radio'] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segmented.choice label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+.row > label.own-version {
+  flex: 0 0 150px;
+}
+
+.list li:has(.move) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.list li:has(.move) > .item {
+  flex: 1;
+  min-width: 0;
+}
+.move {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.move button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 6px;
+  line-height: 1.1;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.move button:hover:not(:disabled) {
+  background: var(--bg);
+  color: var(--accent);
+}
+.move button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.move button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.tag.manual {
+  background: #1d5fa815;
+  color: #1d5fa8;
+}
+.rules li.note > strong {
+  color: #c56a00;
 }

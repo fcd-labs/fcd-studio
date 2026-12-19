@@ -1,8 +1,10 @@
 package com.fcd.studio.generate
 
+import com.fcd.studio.check.Finding
 import com.fcd.studio.generate.Svg.Companion.BG
 import com.fcd.studio.generate.Svg.Companion.C_EXPLAIN
 import com.fcd.studio.generate.Svg.Companion.C_GAP
+import com.fcd.studio.generate.Svg.Companion.C_MANUAL
 import com.fcd.studio.generate.Svg.Companion.C_NORM
 import com.fcd.studio.generate.Svg.Companion.INK
 import com.fcd.studio.generate.Svg.Companion.MUTED
@@ -17,7 +19,9 @@ import com.fcd.studio.model.Compliance
 import com.fcd.studio.model.Doc
 import com.fcd.studio.model.Fcd
 import com.fcd.studio.model.Kind
+import com.fcd.studio.model.Order
 import com.fcd.studio.model.PolicyView
+import com.fcd.studio.model.newDoc
 
 /**
  * The canvas of the Overzichtsplaat: one canvas for FCD-basis and every FCD-‹naam›, with other content.
@@ -30,6 +34,8 @@ class OverviewPlate(
     private val heading: String,
     private val source: String,
     private val owned: Boolean,
+    /** A preview from the concept: drawn even when it is not right and complete, with what is wrong. Not written. */
+    private val findings: List<Finding>? = null,
 ) {
     private val w = 3840
     private val ax = 60.0
@@ -60,6 +66,7 @@ class OverviewPlate(
         y = perspectives(y + 40)
         y = pipeline(y + 40)
         y = policies(y + 40)
+        y = findingsBlock(y)
         val closed = y
         y = notApplicable(y + 40)
         val open = if (notApplicable.isEmpty()) closed + 50 else y + 50
@@ -76,7 +83,13 @@ class OverviewPlate(
 
     private fun header(): Double {
         svg.text(ax, 112.0, heading, 68, true)
-        svg.text(ax + 2, 162.0, source, 28, false, MUTED)
+        svg.text(ax + 2, 162.0, source, 28, false, if (findings != null) C_NORM else MUTED)
+        if (findings != null) {
+            val badge = "VOORBEELD  ·  ${findings.size} bevindingen  ·  niet gegenereerd"
+            val bw = tw(badge, 30, true) + 48
+            svg.add(rectString(ax + aw - bw, 64.0, bw, 64.0, C_NORM, 14))
+            svg.text(ax + aw - bw / 2, 107.0, badge, 30, true, "#FFFFFF", "middle")
+        }
         var x = ax
         val counts =
             mutableListOf(
@@ -251,9 +264,14 @@ class OverviewPlate(
             if (draw) bx += svg.chip(bx, yy - 22, "NORM", C_NORM, 16, solid = true) + 8 else bx += tw("NORM", 16, true) + 36
         }
         if (owned && p.compliance == Compliance.EXPLAIN.wire) {
-            if (draw) svg.chip(bx, yy - 22, "EXPLAIN", C_EXPLAIN, 16, solid = true)
+            if (draw) bx += svg.chip(bx, yy - 22, "EXPLAIN", C_EXPLAIN, 16, solid = true) + 8 else bx += tw("EXPLAIN", 16, true) + 36
         }
-        if (p.nonNegotiable || (owned && p.compliance == Compliance.EXPLAIN.wire)) yy += 40
+        // F10: a human checks this policy; the pipeline waits.
+        if (p.manual) {
+            val label = "HANDMATIG" + (p.approver?.let { " · $it" } ?: "")
+            if (draw) svg.chip(bx, yy - 22, label, C_MANUAL, 16)
+        }
+        if (p.nonNegotiable || p.manual || (owned && p.compliance == Compliance.EXPLAIN.wire)) yy += 40
         val tl = wrap(p.title ?: p.name, tfs, true, iw)
         if (draw) tl.forEachIndexed { k, l -> svg.text(x + pad, yy + k * tlh, l, tfs, true) }
         yy += tl.size * tlh + 6
@@ -316,18 +334,18 @@ class OverviewPlate(
         val label = "Policies (${applicable.size})"
         svg.text(ax + 36, top + 62, label, 36, true)
         val sub =
-            "per gate, gesorteerd op stap  ·  P: het principle (het waarom)  ·  " +
+            "per gate, in de volgorde van de pipeline  ·  P: het principle (het waarom)  ·  " +
                 "gekleurd: de perspectieven  ·  NORM: de policy is een norm" +
                 if (owned) "  ·  met de explains" else ""
         svg.text(ax + 36 + tw(label, 36, true) + 24, top + 60, sub, 24, false, MUTED)
-        val first = mutableMapOf<String?, Int>()
-        order.forEachIndexed { i, n -> first.putIfAbsent(stepsByName.getValue(n).text("gate"), i) }
-        val gord = gates.sortedBy { first[it.name] ?: order.size }
+        // The gates and their policies in the order of FCD-studio (F9): set by the owner, or derived from the steps.
         val cols =
-            gord
+            Order
+                .gates(fcd)
                 .map { g ->
-                    g to applicable.filter { it.gate == g.name }.sortedBy { stepIndex(it) }
-                }.filter { it.second.isNotEmpty() }
+                    val rank = Order.policies(fcd, g).withIndex().associate { (i, n) -> n to i }
+                    g to applicable.filter { it.gate == g.name }.sortedBy { rank[it.name] ?: Int.MAX_VALUE }
+                }.filter { it.second.isNotEmpty() } + withoutGate()
         val nc = cols.size.coerceAtLeast(1)
         val cg = 28.0
         val cw = (aw - 72 - cg * (nc - 1)) / nc
@@ -340,7 +358,7 @@ class OverviewPlate(
             svg.diamond(x + 26, y + 40)
             svg.text(x + 50, y + 49, g.label, 30, true)
             svg.text(x + cw - 20, y + 48, "${ps.size}", 30, true, MUTED, "end")
-            (g.text("decidedBy") ?: g.text("approver"))?.let { svg.text(x + 20, y + 84, "besloten door: $it", 20, false, MUTED) }
+            g.text("approver")?.let { svg.text(x + 20, y + 84, "goedkeurder (van vóór F10): $it", 20, false, MUTED) }
             y += 104
             ps.forEach { p -> y += card(p, x + 12, y, cw - 24, true) + 18 }
             svg.set(hdr, rectString(x, ctop, cw, y - ctop, BG, 18))
@@ -349,6 +367,47 @@ class OverviewPlate(
         val h = maxy - top + 36
         svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
         return top + h
+    }
+
+    /** Only in a preview: the policies without a (known) gate, a finding, in a column of their own. */
+    private fun withoutGate(): List<Pair<Doc, List<PolicyView>>> {
+        if (findings == null) return emptyList()
+        val known = gates.map { it.name }.toSet()
+        val ps = applicable.filter { it.gate == null || it.gate !in known }.sortedBy { stepIndex(it) }
+        return if (ps.isEmpty()) emptyList() else listOf(newDoc(Kind.QualityGate, "zonder-gate", "Zonder gate (bevinding)") to ps)
+    }
+
+    /** Only in a preview: what is wrong, per rule, so the plate shows why it cannot be generated yet. */
+    private fun findingsBlock(top: Double): Double {
+        if (findings.isNullOrEmpty()) return top
+        val y0 = top + 40
+        val bg = svg.mark()
+        val label = "Bevindingen (${findings.size})"
+        svg.text(ax + 36, y0 + 62, label, 36, true, C_NORM)
+        svg.text(
+            ax + 36 + tw(label, 36, true) + 24,
+            y0 + 60,
+            "wat niet klopt (S2); pas als alles klopt, genereert FCD-studio",
+            24,
+            false,
+            MUTED,
+        )
+        val nc = 3
+        val cg = 28.0
+        val cw = (aw - 72 - cg * (nc - 1)) / nc
+        val ys = DoubleArray(nc) { y0 + 110 }
+        findings.forEachIndexed { i, fd ->
+            val c = i % nc
+            val x = ax + 36 + c * (cw + cg)
+            wrap("✗ ${fd.message}", 22, false, cw - 20).forEach { line ->
+                ys[c] += 30
+                svg.text(x, ys[c], line, 22, false, INK)
+            }
+            ys[c] += 8
+        }
+        val h = ys.max() - y0 + 30
+        svg.set(bg, rectString(ax, y0, aw, h, "#FFFFFF", 24, C_NORM, 2.0))
+        return y0 + h
     }
 
     /** The policies that are not applicable, with their explain; they fold in and out in the plate itself. */

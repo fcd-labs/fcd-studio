@@ -139,6 +139,8 @@ object Exchange {
                     step = step,
                     gate = gate,
                     nonNegotiable = view.nonNegotiable,
+                    manual = view.manual,
+                    approver = view.approver,
                     compliance = existing?.compliance ?: Compliance.COMPLY.wire,
                     explanation = existing?.explanation,
                     replaces = existing?.replaces,

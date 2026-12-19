@@ -20,6 +20,9 @@ FCD-demo is bevroren en houdt zijn oude bestanden. Daarom moet het oude formaat 
 | P8 | Lees de versies van een subproduct ook uit `versie.env` (fcd-studio), of spreek één naam af. Nu leest FCD-pipeline alleen `versions.env`; daarom draait `fcd ci .` nog niet op fcd-studio (explain E10). | Eigen pipeline van fcd-studio. |
 | P9 | Toon of log `Factory.spec.version` en `Factory.spec.basisVersion` (de versie van de FCD en van FCD-basis waarop hij gebaseerd is). | Bestanden. |
 | P10 | `QualityGate.spec.afterSteps` blijft afgeleid (FCD-studio schrijft het); `beforeSteps` blijft voor de gate van een mens. Een stap zonder policy bestaat niet meer. | Stamgegevens. |
+| P11 | **Een run doorlaten ondanks een rode check** (finding F11): alleen met wie en waarom, verplicht; alleen voor die ene run; in de log van de run. Licht houden: het is een showcase, geen auditsysteem. Zonder IAM is "wie" opgegeven, niet bewezen. | `explain-en-audit.md` |
+| P12 | `Pipeline.spec.gates` (de volgorde van de gates, finding F9) mag in het bestand staan. FCD-pipeline leest `steps` zoals nu; `steps` is dan afgeleid door FCD-studio. Negeren mag; gebruiken voor de volgorde van de gates op het dashboard ook. | `volgorde.md` |
+| P13 | **Handmatige policy** (finding F10): wacht bij `Policy.spec.manual: true` op een mens met de rol `approver`, en ga door als die akkoord geeft. Bij een explain gaat de pipeline door, zonder te wachten. Lees `QualityGate.spec.beforeSteps` en `approver` alleen nog voor bestanden van vóór F10. | `gate-is-groep-policies.md` |
 
 ## FCD-dashboard
 
@@ -31,3 +34,5 @@ FCD-demo is bevroren en houdt zijn oude bestanden. Daarom moet het oude formaat 
 | D4 | Sla een policy met `compliance: not-applicable` over. | Outputcontract. |
 | D5 | Toon welke policies een norm zijn (`nonNegotiable`), zodat een explain op een norm opvalt. | S8. |
 | D6 | Toon `Factory.spec.version` en `Factory.spec.basisVersion`. | Bestanden. |
+| D7 | Toon een run die is doorgelaten ondanks een rode check als zodanig, niet als groen: "doorgelaten door ‹wie›: ‹reden›". Toon ook een explain na zijn einddatum, zodat hij opvalt. | `explain-en-audit.md` |
+| D8 | Toon een handmatige policy die wacht als "wacht op ‹rol›", en daarna wie akkoord gaf. | `gate-is-groep-policies.md` |

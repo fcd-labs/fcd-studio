@@ -50,17 +50,17 @@ WORKSPACE_DIR=.. docker compose --env-file versie.env up -d --build --wait
 
 Bovenaan kies je de FCD: FCD-basis of een FCD-‹naam›. Daaronder staan de aantallen en de controle.
 
-- **Policies** (S1, S6, S7, S8): de view is de policy. Per policy zie en wijzig je de uitspraak, de principles, de perspectieven, de stap, de gate en de norm. Bij een FCD-‹naam› kies je ook comply, explain of niet van toepassing, met de explain: de reden, besloten door en de einddatum (verplicht bij explain). Bij niet van toepassing kan direct een eigen policy in de plaats komen. Wat niet klopt, zie je meteen; het houdt je niet tegen.
-- **Perspectieven en principles** (S1): toevoegen, wijzigen, verwijderen.
+- **Policies** (S1, S6, S7, S8): de view is de policy. Per policy zie en wijzig je de uitspraak, de principles, de perspectieven, de stap, de gate en de norm. Bij een FCD-‹naam› kies je ook comply, explain of niet van toepassing, met de explain: de reden, besloten door en de einddatum (verplicht bij explain). Bij niet van toepassing kan direct een eigen policy in de plaats komen. Wat niet klopt, zie je meteen; het houdt je niet tegen. Met Handmatig zeg je dat een mens de policy checkt, en wie (een rol). Met ↑ en ↓ zet je een policy binnen zijn gate in volgorde: de pipeline volgt de volgorde van de gates en hun policies.
+- **Gegevens** (S1): perspectieven, principles en gates toevoegen, wijzigen en verwijderen, en de gates met ↑ en ↓ in volgorde zetten. Links de lijst, met per item het aantal policies; rechts het formulier en de policies die het item gebruiken.
 - **Controle** (S2): per regel of hij klopt, met de bevindingen.
-- **Genereren** (S3, S9): per policy wat er verandert ten opzichte van de vorige versie (toegevoegd, gewijzigd, verwijderd), de huidige versie, en de nieuwe versie die jij kiest. FCD-studio genereert alleen als de policies juist en volledig zijn: `fcd/fcd-‹naam›.fcd.yaml`, zo nodig de bestanden van FCD-pipeline en FCD-dashboard, en de platen.
+- **Overzichtsplaat** (S3, S9): bovenaan de Overzichtsplaat uit het concept, ook als er nog bevindingen zijn: niet weggeschreven, met wat niet klopt op de plaat. Daaronder **Vastleggen**: per policy wat er verandert ten opzichte van de vorige versie, de huidige versie, en de nieuwe versie die jij kiest. Vastleggen (het genereren van de intent) kan alleen als de policies juist en volledig zijn: dan schrijft FCD-studio `fcd/fcd-‹naam›.fcd.yaml`, zo nodig de bestanden van FCD-pipeline en FCD-dashboard, en de platen.
 - **Import en export** (S4, S11): de eigenaar exporteert alleen het verschil met FCD-basis; sim007 importeert het in FCD-basis. De eigenaar importeert een nieuwe FCD-basis. Steeds per policy het verschil, en jij kiest wat je overneemt.
 - **Nieuwe FCD-‹naam›** (S5): de start van de eigen repo fcd-‹naam›, vanuit FCD-basis. git en GitHub doe je daarna zelf (de README in de nieuwe map zegt hoe).
 - **Bestanden**: het concept en de bestanden van FCD-pipeline en FCD-dashboard.
 
-Een wijziging gaat eerst naar het concept (`.studio/` in de map van de FCD). Pas bij genereren schrijft FCD-studio het bestand in `fcd/`. Daarna commit en push je zelf: FCD-studio doet niets met git.
+Een wijziging gaat eerst naar het concept (`.studio/` in de map van de FCD). Pas bij vastleggen schrijft FCD-studio het bestand in `fcd/`. Daarna commit en push je zelf: FCD-studio doet niets met git.
 
-**De startinhoud van FCD-basis** komt uit fcd-policy (`basis/fcd.fcd.yaml`), ongewijzigd. Die past nog niet bij het model van de intent, bijvoorbeeld stappen zonder policy en policies zonder gate. De controle (S2) laat dat zien, en zolang het niet klopt, genereert FCD-studio niet. sim007 brengt de inhoud zelf op orde.
+**De startinhoud van FCD-basis** komt uit fcd-policy (`basis/fcd.fcd.yaml`), ongewijzigd. Die past nog niet bij het model van de intent, bijvoorbeeld stappen zonder policy en policies zonder gate. De controle (S2) laat dat zien, en zolang het niet klopt, genereert FCD-studio niet. De tab Overzichtsplaat laat wel al zien hoe de plaat wordt, met de bevindingen erop. sim007 brengt de inhoud zelf op orde.
 
 ## Platen
 

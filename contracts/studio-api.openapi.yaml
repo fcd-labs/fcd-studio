@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FCD-studio API
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     Contract first: the API between studio-frontend and studio-backend. The frontend reaches it under /api
     (nginx passes /api/v1/... to /v1/... of the backend). No login (no IAM): only on 127.0.0.1.
@@ -162,6 +162,50 @@ paths:
       operationId: deletePrinciple
       responses:
         '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/gates:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S1, a new quality gate (Gegevens)
+      operationId: createGate
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/gates/{name}:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    put:
+      summary: S1, the title of a quality gate
+      operationId: putGate
+      requestBody: { $ref: '#/components/requestBodies/Label' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+    delete:
+      summary: S1, remove a quality gate; its policies then have no gate (a finding, S2)
+      operationId: deleteGate
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/gates/{name}/move:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    post:
+      summary: F9, a gate one place earlier (up) or later (down); the steps of the pipeline follow
+      operationId: moveGate
+      requestBody: { $ref: '#/components/requestBodies/Move' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/gates/{name}/convert:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    post:
+      summary: F10, converts a gate of a human (beforeSteps, approver) into manual policies with that approver
+      operationId: convertGate
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/policies/{name}/move:
+    parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
+    post:
+      summary: F9, a policy one place earlier (up) or later (down) within its gate; the steps of the pipeline follow
+      operationId: movePolicy
+      requestBody: { $ref: '#/components/requestBodies/Move' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
   /v1/fcds/{id}/changes:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     get:
@@ -208,6 +252,16 @@ paths:
     get:
       summary: A generated plate
       operationId: getPlate
+      responses:
+        '200':
+          description: The SVG
+          content: { image/svg+xml: { schema: { type: string } } }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/fcds/{id}/preview/overview:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      summary: S3 and S9, a preview of the Overzichtsplaat from the concept, also with findings; not written
+      operationId: previewOverview
       responses:
         '200':
           description: The SVG
@@ -272,6 +326,16 @@ components:
       required: true
       schema: { $ref: '#/components/schemas/Name' }
   requestBodies:
+    Move:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [direction]
+            additionalProperties: false
+            properties:
+              direction: { type: string, enum: [up, down] }
     Label:
       required: true
       content:
@@ -349,6 +413,8 @@ components:
             name: { $ref: '#/components/schemas/Name' }
             title: { type: [string, 'null'] }
         nonNegotiable: { type: boolean, description: The norm (S8) }
+        manual: { type: boolean, description: 'F10: a human checks; the pipeline waits' }
+        approver: { type: [string, 'null'], description: 'F10: who checks a manual policy (a role)' }
         compliance: { enum: [comply, explain, not-applicable, null], description: Only in a FCD-‹naam› }
         explanation: { oneOf: [{ $ref: '#/components/schemas/Explain' }, { type: 'null' }] }
         replaces: { type: [string, 'null'], description: An own policy in the place of a policy that is not applicable }
@@ -392,7 +458,11 @@ components:
         hasConcept: { type: boolean }
         perspectives: { type: array, items: { type: object } }
         principles: { type: array, items: { type: object } }
-        gates: { type: array, items: { type: object } }
+        gates:
+          type: array
+          description: The gates in their order (F9), each with its policies in their order
+          items: { type: object }
+        orderSet: { type: boolean, description: 'F9: someone set the order; the steps of the pipeline follow from it' }
         steps: { type: array, items: { type: object } }
         policies: { type: array, items: { $ref: '#/components/schemas/PolicyState' } }
         counts: { type: object, additionalProperties: { type: integer } }

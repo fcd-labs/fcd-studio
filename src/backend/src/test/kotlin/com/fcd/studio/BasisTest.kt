@@ -8,8 +8,10 @@ import com.fcd.studio.edit.Edits
 import com.fcd.studio.edit.NewGate
 import com.fcd.studio.edit.NewStep
 import com.fcd.studio.edit.PolicyEdit
+import com.fcd.studio.generate.OverviewPlate
 import com.fcd.studio.model.FcdYaml
 import com.fcd.studio.model.Kind
+import com.fcd.studio.model.Order
 import com.fcd.studio.model.PolicyView
 import java.nio.file.Files
 import kotlin.test.Test
@@ -89,6 +91,108 @@ class BasisTest {
     }
 
     @Test
+    fun `S1 Gegevens, a gate is added, renamed and removed, and its policies then have no gate`() {
+        var fcd = TestKit.fixtureBasis()
+        fcd = Edits.putGate(fcd, "run", "Draaigate", create = true)
+        assertEquals(emptyList(), fcd.find(Kind.QualityGate, "run")!!.list("policies"))
+        assertTrue(checker.check(fcd, false).ok, checker.check(fcd, false).findings.toString())
+        assertFailsWith<EditError> { Edits.putGate(fcd, "run", "x", create = true) }
+        assertFailsWith<EditError> { Edits.putGate(fcd, "nope", "x", create = false) }
+
+        fcd = Edits.putGate(fcd, "code", "Codegate (lint en unit)", create = false)
+        val code = fcd.find(Kind.QualityGate, "code")!!
+        assertEquals("Codegate (lint en unit)", code.title)
+        assertTrue(code.list("policies").contains("unit-testing"))
+
+        fcd = Edits.deleteGate(fcd, "code")
+        assertNull(fcd.find(Kind.QualityGate, "code"))
+        assertTrue(fcd.of(Kind.Step).none { it.text("gate") == "code" })
+        val findings = checker.check(fcd, false).findings
+        assertTrue(findings.any { it.rule == Rules.POLICY_GATE && it.policy == "unit-testing" }, findings.toString())
+        assertTrue(findings.none { it.rule == Rules.REFERENCE }, findings.toString())
+    }
+
+    @Test
+    fun `F10 a manual policy says who checks, and a gate is a group of policies`() {
+        var fcd = TestKit.fixtureBasis()
+
+        fun written(f: com.fcd.studio.model.Fcd) = FcdYaml.parse(FcdYaml.write(f, "fcd-basis.fcd.yaml")).fcd
+
+        fun manual(
+            f: com.fcd.studio.model.Fcd,
+            approver: String?,
+        ): com.fcd.studio.model.Fcd {
+            val v = PolicyView.of(f, f.find(Kind.Policy, "unit-testing")!!)
+            val edit =
+                PolicyEdit(v.title, v.principles, v.perspectives, v.step, gate = v.gate, manual = true, approver = approver)
+            return written(Edits.putPolicy(f, "unit-testing", edit, create = false, owned = false))
+        }
+
+        // Manual without a role: a finding that blocks. With a role: right and complete.
+        var check = checker.check(manual(fcd, null), false)
+        assertFalse(check.ok)
+        assertTrue(check.findings.any { it.rule == Rules.POLICY_MANUAL && it.policy == "unit-testing" })
+        fcd = manual(fcd, "tester")
+        assertTrue(checker.check(fcd, false).ok)
+        val p = fcd.find(Kind.Policy, "unit-testing")!!
+        assertTrue(p.bool("manual"))
+        assertEquals("tester", p.text("approver"))
+        assertTrue(OverviewPlate(fcd, "FCD-basis", "test", false).render().contains("HANDMATIG · tester"))
+
+        // A gate without policies: a finding that does not block.
+        fcd = written(Edits.putGate(fcd, "empty", "Lege gate", create = true))
+        check = checker.check(fcd, false)
+        assertTrue(check.ok)
+        assertTrue(check.findings.any { it.rule == Rules.GATE && !it.blocking && it.where == "QualityGate/empty" })
+
+        // A gate of a human from before F10: reported, not blocking; converting moves the role to its policies.
+        val deploy = fcd.find(Kind.QualityGate, "deploy")!!
+        fcd = written(fcd.put(deploy.with("approver", "product owner")))
+        check = checker.check(fcd, false)
+        assertTrue(check.ok)
+        assertTrue(check.findings.any { it.rule == Rules.GATE && it.where == "QualityGate/deploy" })
+        fcd = written(Edits.convertGate(fcd, "deploy"))
+        assertNull(fcd.find(Kind.QualityGate, "deploy")!!.text("approver"))
+        fcd.find(Kind.QualityGate, "deploy")!!.list("policies").forEach {
+            assertEquals("product owner", fcd.find(Kind.Policy, it)!!.text("approver"))
+            assertTrue(fcd.find(Kind.Policy, it)!!.bool("manual"))
+        }
+        assertFalse(checker.check(fcd, false).findings.any { it.where == "QualityGate/deploy" })
+    }
+
+    @Test
+    fun `F9 the order of gates and policies is set, and the pipeline follows`() {
+        var fcd = TestKit.fixtureBasis()
+
+        fun written(f: com.fcd.studio.model.Fcd) = FcdYaml.parse(FcdYaml.write(f, "fcd-basis.fcd.yaml")).fcd
+
+        // Derived as long as nobody set an order: gates by their first step, policies by their step.
+        assertFalse(Order.explicit(fcd))
+        assertEquals(listOf("code", "deploy"), Order.gates(fcd).map { it.name })
+        assertEquals(listOf("unit-testing", "database-postgresql"), Order.policies(fcd, fcd.find(Kind.QualityGate, "code")!!))
+
+        fcd = written(Edits.moveGate(fcd, "deploy", up = true))
+        assertTrue(Order.explicit(fcd))
+        assertEquals(listOf("deploy", "code"), fcd.pipeline!!.list("gates"))
+        assertEquals(listOf("secrets", "end-to-end-tests", "unit-tests", "schema-check"), fcd.pipeline!!.list("steps"))
+
+        fcd = written(Edits.movePolicy(fcd, "end-to-end-playwright", up = true))
+        assertEquals(listOf("end-to-end-playwright", "no-secrets"), fcd.find(Kind.QualityGate, "deploy")!!.list("policies"))
+        assertEquals(listOf("end-to-end-tests", "secrets", "unit-tests", "schema-check"), fcd.pipeline!!.list("steps"))
+        assertEquals(listOf("end-to-end-tests", "secrets"), fcd.find(Kind.QualityGate, "deploy")!!.list("afterSteps"))
+
+        // The first stays first, the last stays last.
+        assertEquals(fcd.pipeline!!.list("gates"), written(Edits.moveGate(fcd, "deploy", up = true)).pipeline!!.list("gates"))
+        assertEquals(fcd.pipeline!!.list("gates"), written(Edits.moveGate(fcd, "code", up = false)).pipeline!!.list("gates"))
+        assertTrue(checker.check(fcd, false).ok, checker.check(fcd, false).findings.toString())
+
+        // A removed gate drops out of the order; a new one comes last.
+        fcd = written(Edits.putGate(Edits.deleteGate(fcd, "code"), "run", "Draaigate", create = true))
+        assertEquals(listOf("deploy", "run"), fcd.pipeline!!.list("gates"))
+        assertFailsWith<EditError> { Edits.movePolicy(fcd, "unit-testing", up = true) }
+    }
+
+    @Test
     fun `S2 the fixture is right and complete, and every rule finds what is wrong`() {
         val fcd = TestKit.fixtureBasis()
         assertTrue(checker.check(fcd, false).ok)
@@ -123,6 +227,22 @@ class BasisTest {
         assertTrue(Rules.POLICY_GATE in rules, "policies zonder gate")
         assertTrue(Rules.STEP_POLICY in rules, "stappen zonder policy")
         assertTrue(findings.any { it.where == "Step/build" })
+    }
+
+    @Test
+    fun `S3 a preview of the Overzichtsplaat, also with findings, shows what is wrong and writes nothing`() {
+        val kit = TestKit()
+        val f = kit.service.folder("basis")
+        f.saveConcept(TestKit.startContent())
+        val check = kit.service.check(f)
+        assertFalse(check.ok)
+        assertTrue(check.findings.none { it.rule == Rules.VERSION }, "the version is set when generating")
+        val svg = kit.service.preview("basis")
+        assertTrue(svg.startsWith("<svg"))
+        assertTrue(svg.contains("VOORBEELD  ·  ${check.findings.size} bevindingen"))
+        assertTrue(svg.contains("Zonder gate (bevinding)"))
+        assertTrue(svg.contains("Bevindingen (${check.findings.size})"))
+        assertFalse(Files.exists(kit.basisDir.resolve("platen/overzichtsplaat-fcd-basis.svg")))
     }
 
     @Test

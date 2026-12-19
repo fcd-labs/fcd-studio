@@ -25,10 +25,22 @@ export interface PolicyState {
   steps: string[];
   gates: string[];
   nonNegotiable: boolean;
+  /** F10: a human checks; the pipeline waits. */
+  manual: boolean;
+  approver: string | null;
   compliance: Compliance;
   explanation: Explain | null;
   replaces: string | null;
   own: boolean;
+}
+
+/** The Gegevens: perspectives, principles and quality gates. */
+export type LabelKind = 'perspectives' | 'principles' | 'gates';
+
+export interface Gate extends Label {
+  policies: string[];
+  /** F10: a gate of a human from before F10 (beforeSteps, approver); can be converted. */
+  legacy: boolean;
 }
 
 export interface Label {
@@ -51,6 +63,8 @@ export interface Finding {
   where: string;
   message: string;
   policy?: string;
+  /** False: shown, but generating can go on (F10). */
+  blocking?: boolean;
 }
 
 export interface Check {
@@ -85,7 +99,10 @@ export interface State {
   hasConcept: boolean;
   perspectives: Label[];
   principles: Label[];
-  gates: Label[];
+  /** The gates in their order (F9), each with its policies in their order. */
+  gates: Gate[];
+  /** F9: someone set the order; the steps of the pipeline follow from it. */
+  orderSet: boolean;
   steps: StepState[];
   policies: PolicyState[];
   counts: Counts;
@@ -103,6 +120,9 @@ export interface PolicyEdit {
   gate: string | null;
   newGate: { name: string; title: string | null } | null;
   nonNegotiable: boolean;
+  /** F10: a human checks; the pipeline waits. */
+  manual: boolean;
+  approver: string | null;
   compliance: Compliance;
   explanation: Explain | null;
   replaces: string | null;

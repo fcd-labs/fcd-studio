@@ -121,6 +121,7 @@ class Svg {
         const val C_NORM = "#B42318"
         const val C_EXPLAIN = "#C56A00"
         const val C_OK = "#239B45"
+        const val C_MANUAL = "#1D5FA8"
 
         /** One color per perspective, in the order of the file (as in the basisplaat). */
         val PCOLORS =
