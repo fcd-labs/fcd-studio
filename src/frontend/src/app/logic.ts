@@ -184,6 +184,18 @@ export function bump(version: string | null, part: 'major' | 'minor' | 'patch' |
   return `${a}.${b}.${c}`;
 }
 
+/**
+ * The git commands to commit and push yourself (F7): with the name of the folder (kebab-case, as FCD-studio makes it)
+ * and a version x.y.z.
+ */
+export function gitCommands(fcd: { id: string; owned: boolean }, version: string): string {
+  const isName = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(fcd.id);
+  const name = !fcd.owned ? 'FCD-basis' : isName ? `fcd-${fcd.id}` : 'FCD';
+  const xyz = /^\d+\.\d+\.\d+$/.test(version) ? version : 'x.y.z';
+  const paths = fcd.owned ? 'fcd platen' : 'fcd-basis/fcd fcd-basis/platen';
+  return `git add ${paths}\ngit commit -m "${name} ${xyz}"\ngit push`;
+}
+
 export const CHANGE_LABEL: Record<string, string> = {
   added: 'toegevoegd',
   changed: 'gewijzigd',

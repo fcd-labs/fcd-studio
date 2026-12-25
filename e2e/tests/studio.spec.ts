@@ -31,6 +31,29 @@ async function generate(page: Page, part: 'gelijk' | 'patch' | 'minor' | 'major'
   await expect(page.getByText(/^Vastgelegd: versie/)).toBeVisible();
 }
 
+test('Hostnamen: FCD-studio antwoordt op zijn eigen naam en origin', async ({
+  request,
+  baseURL,
+}) => {
+  const create = (headers: Record<string, string>) =>
+    request.post('/api/v1/fcds', {
+      headers: { 'Content-Type': 'text/plain', ...headers },
+      data: '{"id":"ander","title":"Ander"}',
+    });
+  for (const origin of ['http://other.example', 'null', 'http://127.0.0.1:1']) {
+    expect((await create({ Origin: origin })).status(), origin).toBe(403);
+  }
+  for (const path of ['/', '/api/v1/fcds', '/api/v1/fcds/basis/yaml']) {
+    const headers = { Host: 'other.example:8080', Origin: 'http://other.example:8080' };
+    expect((await request.get(path, { headers })).status(), path).toBe(421);
+  }
+  expect((await create({ Host: 'other.example' })).status()).toBe(421);
+  const own = await request.get('/api/v1/fcds', { headers: { Origin: new URL(baseURL!).origin } });
+  expect(own.status()).toBe(200);
+  const list = await (await request.get('/api/v1/fcds')).json();
+  expect(list.map((f: { id: string }) => f.id)).toEqual(['basis']);
+});
+
 test('S1 Aanpassen: per policy in één view de perspectieven, principles, stap, gate en norm; perspectief toevoegen', async ({
   page,
 }) => {

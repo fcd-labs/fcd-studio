@@ -5,6 +5,7 @@ import {
   draftFindings,
   draftOf,
   emptyDraft,
+  gitCommands,
   replacementDraft,
   toEdit,
 } from './logic';
@@ -108,6 +109,22 @@ describe('logic of the policy view', () => {
     expect(bump('1.2.3', 'major')).toBe('2.0.0');
     expect(bump('1.2.3', 'same')).toBe('1.2.3');
     expect(bump(null, 'patch')).toBe('0.1.0');
+  });
+
+  it('F7: the git commands have the name of the folder and the version', () => {
+    expect(gitCommands({ id: 'basis', owned: false }, '1.1.0')).toBe(
+      'git add fcd-basis/fcd fcd-basis/platen\ngit commit -m "FCD-basis 1.1.0"\ngit push',
+    );
+    expect(gitCommands({ id: 'startup', owned: true }, '0.2.0')).toBe(
+      'git add fcd platen\ngit commit -m "fcd-startup 0.2.0"\ngit push',
+    );
+  });
+
+  it('F7: another name or version than the format gives the general text', () => {
+    expect(gitCommands({ id: 'Mijn $ "FCD"', owned: true }, '1.0.0 "beta"')).toBe(
+      'git add fcd platen\ngit commit -m "FCD x.y.z"\ngit push',
+    );
+    expect(gitCommands({ id: 'startup', owned: true }, '')).toContain('"fcd-startup x.y.z"');
   });
 
   it('F9: the policies per gate, in the order FCD-studio gives', () => {

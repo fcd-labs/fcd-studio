@@ -10,6 +10,8 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ### Gewijzigd
 - `doc/makingOf.md`: hoe FCD-studio gemaakt is met Claude Code (tijden en tokens per werkblok).
+- nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost en studio-frontend; anders 421) en de eigen origin (anders 403).
+- De git-commando's onder Vastleggen gebruiken de naam van de map (`fcd-‹naam›`) in plaats van de titel, met een versie x.y.z.
 - `.gitignore`: het concept (`fcd-basis/.studio/`) en backups (`*.bak`) gaan niet in git.
 - Security: nginx 1.30.9; gnupg en sqlite-libs uit de backend-image; css-what 8.1.0 in de build. busybox wacht op Alpine (zie SECURITY.md).
 - De pagina beweegt niet meer mee bij scrollen met een trackpad (geen verend meebewegen, niet opzij), en staat op een breed scherm vast (F22).

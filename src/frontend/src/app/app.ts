@@ -13,6 +13,7 @@ import {
   draftOf,
   emptyDraft,
   findingsOf,
+  gitCommands,
   replacementDraft,
   toEdit,
 } from './logic';
@@ -526,10 +527,7 @@ export class App implements OnInit {
   gitCommands(): string {
     const s = this.state();
     if (!s) return '';
-    const version = this.generated()?.version ?? (this.version.trim() || 'x.y.z');
-    const name = s.owned ? (s.factory?.title ?? `fcd-${s.id}`) : 'FCD-basis';
-    const paths = s.owned ? 'fcd platen' : 'fcd-basis/fcd fcd-basis/platen';
-    return `git add ${paths}\ngit commit -m "${name} ${version}"\ngit push`;
+    return gitCommands(s, this.generated()?.version ?? this.version.trim());
   }
 
   /** The preview of the Overzichtsplaat from the concept, also with findings (not written). */
