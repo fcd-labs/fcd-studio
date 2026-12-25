@@ -10,6 +10,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ### Gewijzigd
 - `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md` (proef).
+- `doc/changes/policy-schrijven.md`: de besluiten over stap, policy en gate, en een checklist om een policy te schrijven, met voorbeelden.
 - `doc/makingOf.md`: hoe FCD-studio gemaakt is met Claude Code (tijden en tokens per werkblok).
 - nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost en studio-frontend; anders 421) en de eigen origin (anders 403).
 - De git-commando's onder Vastleggen gebruiken de naam van de map (`fcd-‹naam›`) in plaats van de titel, met een versie x.y.z.
