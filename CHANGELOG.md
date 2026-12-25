@@ -9,7 +9,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 
 ### Gewijzigd
-- `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md` (proef).
+- `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md`.
 - `doc/changes/policy-schrijven.md`: de besluiten over stap, policy en gate, en een checklist om een policy te schrijven, met voorbeelden.
 - `doc/makingOf.md`: hoe FCD-studio gemaakt is met Claude Code (tijden en tokens per werkblok).
 - nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost en studio-frontend; anders 421) en de eigen origin (anders 403).

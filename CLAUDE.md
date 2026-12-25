@@ -2,7 +2,9 @@
 
 @../fcd/CLAUDE.md
 
-Het subproduct FCD-studio van Product FCD, opvolger van FCD-policy. Hiermee onderhoudt sim007 FCD-basis, en maakt en onderhoudt een eigenaar zijn FCD-‹naam›. Hieronder staat alleen wat voor fcd-studio geldt; de gezamenlijke regels komen uit `fcd`.
+Hierboven horen de gezamenlijke regels van fcd-labs te staan. Zie je ze niet, haal dan eerst `fcd` op naast deze repository (`git clone https://github.com/fcd-labs/fcd.git ../fcd`) en lees `../fcd/CLAUDE.md` voordat je iets wijzigt.
+
+Het subproduct FCD-studio van Product FCD, opvolger van FCD-policy. Hiermee onderhoudt sim007 FCD-basis, en maakt en onderhoudt een eigenaar zijn FCD-‹naam›.
 
 - **De intent is de bron**: `doc/intent.md`. Bouw wat daar staat, niet meer. Een wijziging staat eerst in `doc/changes/`, wordt na oplevering verwerkt in `doc/intent.md` en gaat dan met datum naar `doc/changes/archive/` (zie `doc/changes/README.md`).
 - **Ontbreekt er iets in de intent of klopt iets niet**: niet zelf invullen, maar een wijziging voorstellen in `doc/changes/`.
