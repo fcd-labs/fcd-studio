@@ -1,0 +1,137 @@
+package com.fcd.studio
+
+import com.fcd.studio.edit.Edits
+import com.fcd.studio.edit.NewGate
+import com.fcd.studio.edit.NewStep
+import com.fcd.studio.edit.PolicyEdit
+import com.fcd.studio.generate.OverviewPlate
+import com.fcd.studio.generate.Svg
+import com.fcd.studio.model.Fcd
+import com.fcd.studio.model.Kind
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/** The pipeline and the policies on the Overzichtsplaat, also with many gates and policies and with long names. */
+class PlateTest {
+    private data class Text(
+        val x: Double,
+        val y: Double,
+        val size: Int,
+        val bold: Boolean,
+        val anchor: String,
+        val s: String,
+    ) {
+        private val w = Svg.tw(s, size, bold)
+        val left = if (anchor == "end") x - w else if (anchor == "middle") x - w / 2 else x
+        val right = left + w
+    }
+
+    private val pattern =
+        Regex(
+            "<text x=\"([\\d.-]+)\" y=\"([\\d.-]+)\" .*?font-size=\"(\\d+)\" font-weight=\"(\\d+)\" " +
+                ".*?text-anchor=\"(\\w+)\".*?>(.*?)</text>",
+        )
+
+    private fun texts(svg: String) =
+        pattern
+            .findAll(svg)
+            .map { it.groupValues }
+            .map { Text(it[1].toDouble(), it[2].toDouble(), it[3].toInt(), it[4] == "700", it[5], it[6]) }
+            .toList()
+
+    private fun plate(fcd: Fcd): String = OverviewPlate(fcd, "FCD-basis", "test", false).render()
+
+    /** The fixture with extra gates; each new gate has [policies] policies, each with its own step. */
+    private fun withGates(
+        gates: Int,
+        policies: (Int) -> Int = { 2 },
+        long: Boolean = false,
+    ): Fcd {
+        var fcd = TestKit.fixtureBasis()
+        val stepTitle = if (long) "Stap${"heellangwoord".repeat(6)} en nog een heel lange naam erachter" else "Stapnaam"
+        val gateTitle = if (long) "Gate met een heel lange naam die niet op één regel past" else "Gatenaam"
+        val extra = gates - fcd.of(Kind.QualityGate).size
+        (1..extra).forEach { g ->
+            (1..policies(g)).forEach { p ->
+                fcd =
+                    Edits.putPolicy(
+                        fcd,
+                        "policy-$g-$p",
+                        PolicyEdit(
+                            title = "Uitspraak $p van gate $g is waar",
+                            principles = listOf("secure-by-default"),
+                            perspectives = listOf("security"),
+                            newStep =
+                                NewStep(
+                                    "step-$g-$p",
+                                    "$stepTitle $g-$p",
+                                    "container",
+                                ),
+                            gate = if (p == 1) null else "gate-$g",
+                            newGate =
+                                if (p == 1) {
+                                    NewGate("gate-$g", "$gateTitle $g")
+                                } else {
+                                    null
+                                },
+                        ),
+                        create = true,
+                        owned = false,
+                    )
+            }
+        }
+        assertEquals(gates, fcd.of(Kind.QualityGate).size)
+        return fcd
+    }
+
+    private fun assertReadable(svg: String) {
+        val all = texts(svg)
+        assertTrue(all.size > 20)
+        all.forEach { assertTrue(it.left >= 60 && it.right <= 3780, "outside the plate: $it") }
+        all.groupBy { it.y }.values.forEach { line ->
+            line.sortedBy { it.left }.zipWithNext { a, b -> assertTrue(a.right <= b.left, "'${a.s}' runs into '${b.s}'") }
+        }
+    }
+
+    /** The title of a gate in the pipeline: it ends at its stop. */
+    private fun stops(svg: String) = texts(svg).filter { it.size == 30 && it.anchor == "end" && !it.s.all(Char::isDigit) }
+
+    @Test
+    fun `five, seven and twelve gates are at most six next to each other and nothing overlaps`() {
+        listOf(listOf(2), listOf(5), listOf(6), listOf(4, 3), listOf(6, 6), listOf(5, 4, 4)).forEach { rows ->
+            val n = rows.sum()
+            val svg = plate(withGates(n))
+            assertReadable(svg)
+            assertEquals(rows, stops(svg).groupBy { it.y }.toSortedMap().values.map { it.size }, "$n gates")
+        }
+    }
+
+    @Test
+    fun `twenty policies in one gate, and long names of steps and gates, stay in their column`() {
+        val twenty = plate(withGates(5, { if (it == 1) 20 else 1 }))
+        assertReadable(twenty)
+        assertTrue(texts(twenty).any { it.s == "Stapnaam 1-20" })
+        assertReadable(plate(withGates(8, long = true)))
+    }
+
+    @Test
+    fun `every step is once in the pipeline and once at the top of its policy, the backlog only at its policy`() {
+        var fcd = withGates(5)
+        fcd = Edits.putStep(fcd, "step-1-2", "Later", "container", backlog = true, create = false)
+        val svg = plate(fcd)
+        val all = texts(svg).map { it.s }
+        fcd.pipeline!!.list("steps").forEachIndexed { i, n ->
+            val label = fcd.find(Kind.Step, n)!!.label
+            assertEquals(1, all.count { it == label }, label)
+            assertEquals(1, all.count { it.startsWith("Stap ${i + 1}. $label") }, label)
+        }
+        assertEquals(0, all.count { it == "Later" })
+        assertEquals(1, all.count { it.startsWith("Stap in de backlog: Later") })
+        assertTrue(all.any { it == "Stap 5. Stapnaam 1-1 · per container" }, all.filter { it.startsWith("Stap ") }.toString())
+        // The statement is only on the card of the policy.
+        assertEquals(1, all.count { it == "Uitspraak 1 van gate 1 is waar" })
+        assertFalse(all.contains("BACKLOG"))
+    }
+}

@@ -144,6 +144,7 @@ class Svg {
         const val C_EXPLAIN = "#C56A00"
         const val C_OK = "#239B45"
         const val C_MANUAL = "#1D5FA8"
+        const val C_STEP = "#1E4A86"
 
         /** One color per perspective, in the order of the file (as in the basisplaat). */
         val PCOLORS =
@@ -204,7 +205,7 @@ class Svg {
         ): List<String> {
             val lines = mutableListOf<String>()
             var cur = ""
-            for (w in s.split(" ")) {
+            for (w in s.split(" ").flatMap { breakWord(it, size, bold, maxw) }) {
                 val t = "$cur $w".trim()
                 if (cur.isNotEmpty() && tw(t, size, bold) > maxw) {
                     lines += cur
@@ -214,6 +215,25 @@ class Svg {
                 }
             }
             return lines + cur
+        }
+
+        /** A word that is wider than the line, in parts; so no text runs out of its box. */
+        private fun breakWord(
+            word: String,
+            size: Int,
+            bold: Boolean,
+            maxw: Double,
+        ): List<String> {
+            val parts = mutableListOf<String>()
+            var cur = ""
+            for (c in word) {
+                if (cur.isNotEmpty() && tw(cur + c, size, bold) > maxw) {
+                    parts += cur
+                    cur = ""
+                }
+                cur += c
+            }
+            return parts + cur
         }
     }
 }

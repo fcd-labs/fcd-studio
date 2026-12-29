@@ -6,6 +6,7 @@ import com.fcd.studio.generate.Svg.Companion.C_EXPLAIN
 import com.fcd.studio.generate.Svg.Companion.C_GAP
 import com.fcd.studio.generate.Svg.Companion.C_MANUAL
 import com.fcd.studio.generate.Svg.Companion.C_NORM
+import com.fcd.studio.generate.Svg.Companion.C_STEP
 import com.fcd.studio.generate.Svg.Companion.INK
 import com.fcd.studio.generate.Svg.Companion.MUTED
 import com.fcd.studio.generate.Svg.Companion.PCOLORS
@@ -21,11 +22,10 @@ import com.fcd.studio.model.Fcd
 import com.fcd.studio.model.Kind
 import com.fcd.studio.model.Order
 import com.fcd.studio.model.PolicyView
-import com.fcd.studio.model.newDoc
 
 /**
  * The canvas of the Overzichtsplaat: one canvas for FCD-basis and every FCD-‹naam›, with other content.
- * A changed version of the basisplaat: the pipeline gets more room; the policies are sorted by step and gate,
+ * A changed version of the basisplaat: the pipeline is a line with the gates as stops; the policies are sorted by step and gate,
  * with their explains; then the policies that are not applicable, which fold in and out in the plate itself.
  * Gone, as follows from the model: the column "Zonder quality gate", the separate labels "keuze" and steps without a policy.
  */
@@ -52,7 +52,6 @@ class OverviewPlate(
             ?.list("steps")
             .orEmpty()
             .filter { stepsByName[it] != null && stepsByName[it]?.text("status") != "backlog" && stepsByName[it]?.text("policy") != null }
-    private val backlog = fcd.stepsInOrder().filter { it.text("status") == "backlog" && it.text("policy") != null }
     private val num = order.withIndex().associate { (i, n) -> n to i + 1 }
     private val pcol =
         pers.filterNot { it.bool("placeholder") }.withIndex().associate { (i, p) -> p.name to PCOLORS[i % PCOLORS.size] }
@@ -148,100 +147,118 @@ class OverviewPlate(
         return top + h
     }
 
-    private fun pipeline(top: Double): Double {
-        val sfs = 24
-        val pfs = 18
-        val gap = 16.0
-        // Items in order: a gate of a human before its steps, then the step.
-        val items = mutableListOf<Pair<String, String>>()
-        order.forEach { n ->
-            gates.forEach { g ->
-                if (n in g.list("beforeSteps") && stepsByName[n]?.text("gate") != g.name) items += "gate" to g.name
-            }
-            items += "step" to n
-        }
+    /**
+     * A column of the plate: a gate with its steps in the pipeline and its policies. The pipeline and the policies have the
+     * same columns, so the policies of a gate are found below its stop. Without a gate: only in a preview, as a finding.
+     */
+    private data class Column(
+        val gate: Doc?,
+        val label: String,
+        val steps: List<String>,
+        val policies: List<PolicyView>,
+    )
 
-        fun iw(it: Pair<String, String>): Double =
-            if (it.first == "gate") {
-                tw(gateTitle.getValue(it.second), sfs, true) + 60
-            } else {
-                maxOf(tw("${num[it.second]}. ${stepsByName.getValue(it.second).label}", sfs, true) + 32, 220.0)
-            }
-        val tot = items.sumOf { iw(it) } + gap * (items.size - 1).coerceAtLeast(0)
-        val scale = if (tot > 0) (aw - 72) / tot else 1.0
-        // Room for the titles of the policies under the steps.
-        val lines =
-            items.filter { it.first == "step" }.maxOfOrNull { (_, n) ->
-                val p = stepsByName.getValue(n).text("policy")
-                wrap(policyTitle[p] ?: "", pfs, false, iw("step" to n) * scale - 16).size.coerceAtMost(4)
-            } ?: 0
-        val sh = 300.0 + lines * 24 + (if (backlog.isNotEmpty()) 90 else 0)
-        svg.rect(ax, top, aw, sh, "#FFFFFF", 24)
+    private val columns: List<Column> by lazy {
+        // The gates and their policies in the order of FCD-studio (F9): set by the owner, or derived from the steps.
+        val perGate =
+            Order
+                .gates(fcd)
+                .map { g ->
+                    val rank = Order.policies(fcd, g).withIndex().associate { (i, n) -> n to i }
+                    Column(
+                        g,
+                        g.label,
+                        order.filter { stepsByName.getValue(it).text("gate") == g.name },
+                        applicable.filter { it.gate == g.name }.sortedBy { rank[it.name] ?: Int.MAX_VALUE },
+                    )
+                }
+        val loose = order.filter { stepsByName.getValue(it).text("gate") !in gateTitle }
+        val rest = Column(null, "Zonder gate (bevinding)", loose, withoutGate())
+        (perGate + rest).filter { it.steps.isNotEmpty() || it.policies.isNotEmpty() }
+    }
+
+    /** At most [MAX_COLUMNS] gates next to each other, divided as evenly as possible: 7 gates become 4 and 3. */
+    private val columnRows: List<List<Column>> by lazy {
+        val rows = (columns.size + MAX_COLUMNS - 1) / MAX_COLUMNS
+        var from = 0
+        (0 until rows).map { r ->
+            val n = columns.size / rows + (if (r < columns.size % rows) 1 else 0)
+            columns.subList(from, from + n).also { from += n }
+        }
+    }
+    private val cg = 28.0
+    private val cw: Double by lazy {
+        val nc = columnRows.firstOrNull()?.size ?: 1
+        (aw - 72 - cg * (nc - 1)) / nc
+    }
+
+    private fun columnX(i: Int) = ax + 36 + i * (cw + cg)
+
+    /** The pipeline as a line from left to right; each gate is a stop at the end of its steps. */
+    private fun pipeline(top: Double): Double {
+        val bg = svg.mark()
         svg.text(ax + 36, top + 62, "Pipeline", 36, true)
         svg.text(
             ax + 36 + tw("Pipeline", 36, true) + 24,
             top + 60,
-            "de stappen in volgorde; elke stap hoort bij precies één policy, elke policy bij precies één gate",
+            "de stappen in volgorde; bij elke gate ga je pas verder als alles ervoor groen is",
             24,
             false,
             MUTED,
         )
-        var x = ax + 36
-        val by0 = top + 140
-        val pos = mutableMapOf<String, Pair<Double, Double>>()
-        var lvl: String? = null
-        items.forEach { it ->
-            val wi = iw(it) * scale
-            if (it.first == "gate") {
-                svg.diamond(x + 20, by0 + 32)
-                svg.text(x + 42, by0 + 40, gateTitle.getValue(it.second), sfs, true)
-            } else {
-                val st = stepsByName.getValue(it.second)
-                val l = st.text("level") ?: "subProduct"
-                if (l != lvl) {
-                    svg.text(x + 2, by0 - 16, if (l == "container") "PER CONTAINER" else "HET SUBPRODUCT", 17, true, MUTED, ls = 2)
-                    lvl = l
-                }
-                svg.rect(x, by0, wi, 64.0, "#FFFFFF", 12, INK, 2.0)
-                svg.text(x + wi / 2, by0 + 41, "${num[it.second]}. ${st.label}", sfs, true, INK, "middle")
-                val p = st.text("policy")
-                wrap(policyTitle[p] ?: "", pfs, false, wi - 16).take(4).forEachIndexed { k, line ->
-                    svg.text(x + wi / 2, by0 + 92 + k * 24, line, pfs, false, MUTED, "middle")
-                }
-                pos[it.second] = x to wi
+        var y = top + 100
+        columnRows.forEachIndexed { r, row ->
+            if (r > 0) y += 50
+            y = pipelineRow(row, y, first = r == 0)
+        }
+        val h = y - top + 40
+        svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
+        return top + h
+    }
+
+    private fun pipelineRow(
+        row: List<Column>,
+        top: Double,
+        first: Boolean,
+    ): Double {
+        val fs = 26
+        val lh = 34
+        val titles = row.map { wrap(it.label, 30, true, cw - 24) }
+        val line = top + titles.maxOf { it.size } * 36 + 30
+        val end = columnX(row.lastIndex) + cw
+        svg.rect(columnX(0), line - 3, end - columnX(0), 6.0, LINE)
+        if (!first) svg.add("<path d=\"M${f(columnX(0) - 4)},${f(line - 15)} l20,15 l-20,15 z\" fill=\"$INK\"/>")
+        var bottom = line + 60
+        row.forEachIndexed { i, c ->
+            val x = columnX(i)
+            val right = x + cw
+            titles[i].forEachIndexed { k, t ->
+                svg.text(right, line - 38 - (titles[i].size - 1 - k) * 36, t, 30, true, if (c.gate == null) C_NORM else INK, "end")
             }
-            x += wi + gap * scale
-        }
-        // A brace per quality gate under the steps (from spec.gate of the step).
-        val groups = mutableListOf<Pair<String?, MutableList<String>>>()
-        order.forEach { n ->
-            val g = stepsByName.getValue(n).text("gate")
-            if (groups.isNotEmpty() && groups.last().first == g) groups.last().second += n else groups += g to mutableListOf(n)
-        }
-        val yb = by0 + 104 + lines * 24
-        groups.forEach { (g, ns) ->
-            if (g == null || g !in gateTitle) return@forEach
-            val x1 = pos.getValue(ns.first()).first
-            val x2 = pos.getValue(ns.last()).let { it.first + it.second }
-            svg.add("<path d=\"M${f(x1 + 4)},${f(yb)} v10 H${f(x2 - 4)} v-10\" fill=\"none\" stroke=\"$MUTED\" stroke-width=\"2.5\"/>")
-            val lw = tw(gateTitle.getValue(g), 21, true) + 34
-            svg.diamond((x1 + x2) / 2 - lw / 2 + 10, yb + 36, 10)
-            svg.text((x1 + x2) / 2 - lw / 2 + 28, yb + 44, gateTitle.getValue(g), 21, true)
-        }
-        if (backlog.isNotEmpty()) {
-            var bx = ax + 36
-            val y = top + sh - 90
-            svg.text(bx, y + 30, "BACKLOG", 18, true, C_GAP, ls = 2)
-            bx += tw("BACKLOG", 18, true) + 40
-            backlog.forEach { st ->
-                val s = st.label + (st.text("gate")?.let { g -> gateTitle[g]?.let { "  ·  $it" } } ?: "")
-                val wi = tw(s, 22) + 32
-                svg.rect(bx, y, wi, 46.0, "#FFFFFF", 12, C_GAP, 2.5, "8 6")
-                svg.text(bx + wi / 2, y + 31, s, 22, false, C_GAP, "middle")
-                bx += wi + 18
+            var y = line + 60
+            c.steps.forEach { n ->
+                val st = stepsByName.getValue(n)
+                val off = notApplicable.any { it.name == st.text("policy") }
+                svg.text(x + 44, y, "${num[n]}", fs, true, MUTED, "end")
+                wrap(st.label + (if (off) " (niet van toepassing)" else ""), fs, false, cw - 90).forEach { l ->
+                    svg.text(x + 60, y, l, fs, false, if (off) MUTED else INK)
+                    y += lh
+                }
+                y += 8
             }
+            if (c.steps.isEmpty()) {
+                svg.text(x + 14, y, "stappen in de backlog", 22, false, C_GAP)
+                y += lh
+            }
+            bottom = maxOf(bottom, y - 20)
         }
-        return top + sh
+        row.forEachIndexed { i, c ->
+            if (c.gate == null) return@forEachIndexed
+            val right = columnX(i) + cw
+            svg.rect(right - 3, line, 6.0, bottom - line, INK)
+            svg.diamond(right, line, 22)
+        }
+        return bottom
     }
 
     private val tfs = 25
@@ -259,7 +276,20 @@ class OverviewPlate(
         val iw = cw - 2 * pad
         val start = svg.size
         var yy = y + pad + 24
+        // The step first: its number leads from the pipeline to this policy.
+        p.steps.forEach { n ->
+            val st: Doc = stepsByName.getValue(n)
+            val level = if (st.text("level") == "container") " · per container" else ""
+            val s = (if (n in num) "Stap ${num[n]}. ${st.label}" else "Stap in de backlog: ${st.label}") + level
+            wrap(s, 22, true, iw).forEach { l ->
+                if (draw) svg.text(x + pad, yy, l, 22, true, if (n in num) C_STEP else C_GAP)
+                yy += 28
+            }
+            yy += 10
+        }
         // Badges: norm and explain, so an explain on a norm stands out.
+        val badges = p.nonNegotiable || p.manual || (owned && p.compliance == Compliance.EXPLAIN.wire)
+        if (badges) yy += 4
         var bx = x + pad
         if (p.nonNegotiable) {
             if (draw) bx += svg.chip(bx, yy - 22, "NORM", C_NORM, 16, solid = true) + 8 else bx += tw("NORM", 16, true) + 36
@@ -272,7 +302,7 @@ class OverviewPlate(
             val label = "HANDMATIG" + (p.approver?.let { " · $it" } ?: "")
             if (draw) svg.chip(bx, yy - 22, label, C_MANUAL, 16)
         }
-        if (p.nonNegotiable || p.manual || (owned && p.compliance == Compliance.EXPLAIN.wire)) yy += 40
+        if (badges) yy += 44
         val tl = wrap(p.title ?: p.name, tfs, true, iw)
         if (draw) tl.forEachIndexed { k, l -> svg.text(x + pad, yy + k * tlh, l, tfs, true) }
         yy += tl.size * tlh + 6
@@ -302,12 +332,6 @@ class OverviewPlate(
             xx += cwid + 8
         }
         yy += 40
-        p.steps.forEach { n ->
-            val st: Doc = stepsByName.getValue(n)
-            val s = if (n in num) "Stap ${num[n]}. ${st.label}" else "Stap in de backlog: ${st.label}"
-            if (draw) svg.text(x + pad, yy + 22, s, 20, true, if (n in num) MUTED else C_GAP)
-            yy += 32
-        }
         val e = p.explanation
         if (owned && e != null && p.compliance == Compliance.EXPLAIN.wire) {
             val ls = wrap(e.reason ?: "", 20, false, iw - 28)
@@ -339,43 +363,44 @@ class OverviewPlate(
                 "gekleurd: de perspectieven  ·  NORM: de policy is een norm" +
                 if (owned) "  ·  met de explains" else ""
         svg.text(ax + 36 + tw(label, 36, true) + 24, top + 60, sub, 24, false, MUTED)
-        // The gates and their policies in the order of FCD-studio (F9): set by the owner, or derived from the steps.
-        val cols =
-            Order
-                .gates(fcd)
-                .map { g ->
-                    val rank = Order.policies(fcd, g).withIndex().associate { (i, n) -> n to i }
-                    g to applicable.filter { it.gate == g.name }.sortedBy { rank[it.name] ?: Int.MAX_VALUE }
-                }.filter { it.second.isNotEmpty() } + withoutGate()
-        val nc = cols.size.coerceAtLeast(1)
-        val cg = 28.0
-        val cw = (aw - 72 - cg * (nc - 1)) / nc
-        val ctop = top + 120
-        var maxy = ctop
-        cols.forEachIndexed { i, (g, ps) ->
-            val x = ax + 36 + i * (cw + cg)
-            var y = ctop
-            val hdr = svg.mark()
-            svg.diamond(x + 26, y + 40)
-            svg.text(x + 50, y + 49, g.label, 30, true)
-            svg.text(x + cw - 20, y + 48, "${ps.size}", 30, true, MUTED, "end")
-            g.text("approver")?.let { svg.text(x + 20, y + 84, "goedkeurder (van vóór F10): $it", 20, false, MUTED) }
-            y += 104
-            ps.forEach { p -> y += card(p, x + 12, y, cw - 24, true) + 18 }
-            svg.set(hdr, rectString(x, ctop, cw, y - ctop, BG, 18))
-            maxy = maxOf(maxy, y)
+        var y = top + 120
+        columnRows.forEachIndexed { r, row ->
+            if (r > 0) y += cg
+            y = policyRow(row, y)
         }
-        val h = maxy - top + 36
+        val h = y - top + 36
         svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
         return top + h
     }
 
+    private fun policyRow(
+        row: List<Column>,
+        top: Double,
+    ): Double {
+        var bottom = top
+        row.forEachIndexed { i, c ->
+            val x = columnX(i)
+            var y = top
+            val hdr = svg.mark()
+            svg.diamond(x + 26, y + 40)
+            val title = wrap(c.label, 30, true, cw - 130)
+            title.forEachIndexed { k, l -> svg.text(x + 50, y + 49 + k * 36, l, 30, true) }
+            svg.text(x + cw - 20, y + 48, "${c.policies.size}", 30, true, MUTED, "end")
+            y += (title.size - 1) * 36
+            c.gate?.text("approver")?.let { svg.text(x + 20, y + 84, "goedkeurder (van vóór F10): $it", 20, false, MUTED) }
+            y += 104
+            c.policies.forEach { p -> y += card(p, x + 12, y, cw - 24, true) + 18 }
+            svg.set(hdr, rectString(x, top, cw, y - top, BG, 18))
+            bottom = maxOf(bottom, y)
+        }
+        return bottom
+    }
+
     /** Only in a preview: the policies without a (known) gate, a finding, in a column of their own. */
-    private fun withoutGate(): List<Pair<Doc, List<PolicyView>>> {
+    private fun withoutGate(): List<PolicyView> {
         if (findings == null) return emptyList()
         val known = gates.map { it.name }.toSet()
-        val ps = applicable.filter { it.gate == null || it.gate !in known }.sortedBy { stepIndex(it) }
-        return if (ps.isEmpty()) emptyList() else listOf(newDoc(Kind.QualityGate, "zonder-gate", "Zonder gate (bevinding)") to ps)
+        return applicable.filter { it.gate == null || it.gate !in known }.sortedBy { stepIndex(it) }
     }
 
     /** Only in a preview: what is wrong, per rule, so the plate shows why it cannot be generated yet. */
@@ -476,6 +501,10 @@ class OverviewPlate(
     }
 
     companion object {
+        /** More gates next to each other make the cards too narrow to read. */
+        const val MAX_COLUMNS = 6
+        private const val LINE = "#9AA3B0"
+
         /** Folds the policies that are not applicable in and out, when the plate is opened as SVG (not as an image). */
         const val SCRIPT =
             "<script><![CDATA[(function(){var s=document.documentElement,g=document.getElementById('nvt')," +
