@@ -5,6 +5,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 ## [Unreleased]
 
 ### Toegevoegd
+- Versietag: verandert de versie op `main`, dan zet een GitHub Action de tag `v<versie>` (`.github/workflows/tag.yml`, gedeeld vanuit `fcd`).
 - **Stappen in Gegevens** (finding F14): toevoegen, wijzigen, hernoemen en verwijderen, met niveau en backlog; de pipeline gaat mee. **Een policy hernoemen** (F12): stap, gate, explain en "in de plaats van" gaan mee; in een FCD-‹naam› alleen een eigen policy (wijziging `doc/changes/stappen-en-namen.md`).
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 

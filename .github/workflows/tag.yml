@@ -1,0 +1,16 @@
+# Sets the tag v<version> when the version on main changes. Shared workflow: .github/workflows/tag.yml in fcd.
+name: Versie taggen
+on:
+  push:
+    branches: [main]
+    paths: [versie.env]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tag:
+    permissions:
+      contents: write
+    uses: fcd-labs/fcd/.github/workflows/tag.yml@main
+    with:
+      version-file: versie.env
