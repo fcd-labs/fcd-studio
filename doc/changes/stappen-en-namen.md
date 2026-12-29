@@ -19,7 +19,7 @@ Intent 0.1.0 → 0.2.0 · FCD-studio, nog niet uitgebracht · 2026-12-19 · besl
 
 - **Gegevens, Stappen**: de stappen in de volgorde van de pipeline, met de backlog. In de lijst "backlog" en "zonder policy". In de editor: naam, titel, niveau (deelproduct of container) en "in de backlog". Toevoegen, wijzigen, hernoemen en verwijderen. Onder de editor de policy die de stap gebruikt.
 - **Hernoemen van een stap**: de pipeline (stappen en backlog) en de stappen die erna komen, gaan mee.
-- **Verwijderen van een stap**: de stap gaat uit de pipeline; zijn policy heeft dan geen stap, een bevinding (S2).
+- **Verwijderen van een stap**: de stap gaat uit de pipeline; zijn policy heeft dan geen stap, een bevinding (S2). Vervallen: wat in gebruik is, kan niet meer weg (`meerdere-verwijderen.md`).
 - **Een policy hernoemen**: in de view van de policy is de naam te wijzigen. Zijn stap, gate, explain en "in de plaats van" gaan mee.
 - **In de policy** kies je de stap uit de lijst. Kies je een stap die bij een andere policy hoort, dan gaat die stap over (zoals al in 0.1.0): één stap, één policy.
 - Contract: `/v1/fcds/{id}/steps`, `/steps/{name}`, `/steps/{name}/rename` en `/policies/{name}/rename`.

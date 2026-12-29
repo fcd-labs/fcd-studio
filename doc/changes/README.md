@@ -17,5 +17,6 @@ Nu in `doc/changes/`:
 - [volgorde.md](volgorde.md): gates en policies in volgorde zetten; de pipeline volgt (FCD-studio 0.2.0).
 - [gate-is-groep-policies.md](gate-is-groep-policies.md): handmatig op de policy; een gate is een groep policies (FCD-studio 0.2.0).
 - [stappen-en-namen.md](stappen-en-namen.md): stappen als stamdata in Gegevens; een policy en een stap hernoemen.
+- [meerdere-verwijderen.md](meerdere-verwijderen.md): meerdere policies of andere stamdata tegelijk verwijderen; wat in gebruik is, kan niet weg.
 - [policy-schrijven.md](policy-schrijven.md): stap, policy en gate (besluiten van sim007) en een checklist om een policy te schrijven, met voorbeelden.
 - [wijzigingen-pipeline-en-dashboard.md](wijzigingen-pipeline-en-dashboard.md): wat het outputcontract `fcd/v0` vraagt van FCD-pipeline en FCD-dashboard. Voorgesteld, niet uitgevoerd.

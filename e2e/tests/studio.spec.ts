@@ -31,6 +31,11 @@ async function generate(page: Page, part: 'gelijk' | 'patch' | 'minor' | 'major'
   await expect(page.getByText(/^Vastgelegd: versie/)).toBeVisible();
 }
 
+async function confirmRemove(page: Page) {
+  await page.getByRole('dialog').getByRole('button', { name: 'Verwijderen' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+}
+
 test('Hostnamen: FCD-studio antwoordt op zijn eigen naam en origin', async ({
   request,
   baseURL,
@@ -103,10 +108,113 @@ test('S1 Gegevens: een gate toevoegen, wijzigen en verwijderen', async ({ page }
   await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
   await expect(run).toContainText('Draai- en beheergate');
 
-  page.once('dialog', (d) => d.accept());
   await editor.getByRole('button', { name: 'Verwijderen' }).click();
+  await confirmRemove(page);
   await expect(run).toHaveCount(0);
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
+});
+
+test('S1 Meerdere verwijderen: selecteren, bevestigen, en wat in gebruik is blijft', async ({
+  page,
+  request,
+}) => {
+  await openFcd(page, 'basis');
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  for (const [name, title] of [
+    ['free-one', 'Vrij een'],
+    ['free-two', '<b>Vrij twee</b>'],
+  ]) {
+    await page.getByRole('button', { name: 'Nieuw perspectief' }).click();
+    await page.locator('input[name=labelName]').fill(name);
+    await page.locator('input[name=labelTitle]').fill(title);
+    await page.getByRole('button', { name: 'Opslaan', exact: true }).click();
+    await expect(page.locator(`[data-label="perspectives/${name}"]`)).toBeVisible();
+  }
+  const one = page.locator('[data-pick="perspectives/free-one"]');
+  const two = page.locator('[data-pick="perspectives/free-two"]');
+  const dialog = page.getByRole('dialog');
+
+  // In use: cannot be ticked, and says why; also not from the form.
+  await expect(page.locator('[data-pick="perspectives/testing"]')).toBeDisabled();
+  await expect(page.locator('[data-label="perspectives/testing"]')).toContainText(
+    'in gebruik door 2 policies',
+  );
+  await page.locator('[data-label="perspectives/testing"]').click();
+  const editor = page.getByRole('region', { name: 'Gegevens bewerken' });
+  await expect(editor.getByRole('button', { name: 'Verwijderen' })).toBeDisabled();
+  await expect(editor).toContainText('Verwijderen kan niet: in gebruik door 2 policies');
+
+  // Everything that can go; another list empties the selection.
+  await page.getByRole('button', { name: 'Alles wat weg kan (2)' }).click();
+  await expect(one).toBeChecked();
+  await expect(two).toBeChecked();
+  await page.getByRole('button', { name: /^Principles/ }).click();
+  await page.getByRole('button', { name: /^Perspectieven/ }).click();
+  await expect(one).not.toBeChecked();
+
+  // With the keyboard only. Cancel has the focus and changes nothing; so does Escape.
+  await one.focus();
+  await page.keyboard.press('Space');
+  await two.focus();
+  await page.keyboard.press('Space');
+  const remove = page.getByRole('button', { name: 'Verwijderen (2)' });
+  await remove.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toContainText('Vrij een');
+  // A title is text, never HTML.
+  await expect(dialog).toContainText('<b>Vrij twee</b>');
+  await expect(dialog.getByRole('button', { name: 'Annuleren' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(one).toBeChecked();
+  await remove.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  let yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).toContain('name: free-one');
+  expect(yaml).toContain('name: free-two');
+
+  await remove.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: 'Verwijderen' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(one).toHaveCount(0);
+  await expect(two).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('Verwijderd uit het concept');
+  yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  expect(yaml).not.toContain('free-');
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+});
+
+test('S1 Meerdere verwijderen: de backend beslist, ook buiten het scherm om', async ({
+  page,
+  request,
+}) => {
+  const url = '/api/v1/fcds/basis/delete';
+  const inUse = await request.post(url, { data: { kind: 'gates', names: ['code'] } });
+  expect(inUse.status()).toBe(422);
+  expect((await inUse.json()).blocked.code).toContain('in gebruik door');
+  const wrong = await request.post(url, { data: { kind: 'gates', names: [] } });
+  expect(wrong.status()).toBe(400);
+  const other = await request.post(url, {
+    headers: { Origin: 'http://other.example' },
+    data: { kind: 'gates', names: ['code'] },
+  });
+  expect(other.status()).toBe(403);
+
+  // Changed since the screen was loaded: nothing goes, and the screen shows how it is now.
+  const base = '/api/v1/fcds/basis/perspectives';
+  await request.post(base, { data: { name: 'late', title: 'Laat' } });
+  await openFcd(page, 'basis');
+  await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page.locator('[data-pick="perspectives/late"]').check();
+  await request.delete(`${base}/late`);
+  await page.getByRole('button', { name: 'Verwijderen (1)' }).click();
+  await confirmRemove(page);
+  await expect(page.getByRole('alert')).toContainText('niets verwijderd');
+  await expect(page.locator('[data-pick="perspectives/late"]')).toHaveCount(0);
 });
 
 test('F9 Volgorde: gates en policies in volgorde zetten, de pipeline volgt', async ({
@@ -174,7 +282,6 @@ test('F10 Handmatig: een mens checkt, met een rol', async ({ page, request }) =>
 });
 
 test('F14 Stappen in Gegevens, en F12 een policy hernoemen', async ({ page, request }) => {
-  page.on('dialog', (d) => d.accept());
   await openFcd(page, 'basis');
   await page.getByRole('tab', { name: 'Gegevens' }).click();
   await page.getByRole('button', { name: /^Stappen/ }).click();
@@ -194,6 +301,7 @@ test('F14 Stappen in Gegevens, en F12 een policy hernoemen', async ({ page, requ
   expect(yaml).toContain('- rook-test');
   expect(yaml).not.toContain('smoke-test');
   await editor.getByRole('button', { name: 'Verwijderen' }).click();
+  await confirmRemove(page);
   await expect(page.locator('[data-label="steps/rook-test"]')).toHaveCount(0);
 
   // A policy gets another name; its step goes along.
@@ -313,6 +421,12 @@ test('S6 Policies bepalen: comply, explain of niet van toepassing, met een eigen
   await save(page);
   await expect(count(page, 'policies')).toHaveText('5');
   await expect(page.locator('[data-policy="data-in-files"]')).toContainText('eigen');
+  // A policy of FCD-basis stays; an own policy can go.
+  await expect(page.locator('[data-pick="policies/no-secrets"]')).toBeDisabled();
+  await expect(page.locator('[data-policy="no-secrets"]')).toContainText(
+    'kies niet van toepassing',
+  );
+  await expect(page.locator('[data-pick="policies/data-in-files"]')).toBeEnabled();
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
 });
 

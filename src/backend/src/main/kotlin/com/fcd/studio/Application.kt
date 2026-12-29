@@ -6,7 +6,11 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import com.fcd.studio.edit.EditError
 import com.fcd.studio.edit.Edits
+import com.fcd.studio.edit.InUse
 import com.fcd.studio.edit.PolicyEdit
+import com.fcd.studio.edit.Removal
+import com.fcd.studio.edit.isName
+import com.fcd.studio.model.Kind
 import com.fcd.studio.model.YamlError
 import com.fcd.studio.store.FcdVersions
 import io.ktor.http.ContentDisposition
@@ -128,6 +132,22 @@ data class MoveRequest(
         }
 }
 
+/** Removing one or more of one kind; anything that does not match the contract is refused (400). */
+data class DeleteRequest(
+    val kind: String?,
+    val names: List<String?>?,
+) {
+    fun kind(): Kind = Removal.KINDS[kind] ?: throw BadRequestException("kind is ${Removal.KINDS.keys.joinToString(", ")}")
+
+    fun names(): List<String> {
+        val list = names.orEmpty().map { it ?: throw BadRequestException("names bevat een lege naam") }
+        if (list.isEmpty() || list.size > Removal.MAX) throw BadRequestException("names heeft 1 tot en met ${Removal.MAX} namen")
+        if (list.toSet().size != list.size) throw BadRequestException("names bevat een dubbele naam")
+        if (!list.all { isName(it) }) throw BadRequestException("names bevat een naam die geen kebab-case is (a-z, 0-9 en -)")
+        return list
+    }
+}
+
 data class GenerateRequest(
     val version: String,
 )
@@ -160,6 +180,7 @@ fun Application.module(service: StudioService) {
     install(ContentNegotiation) { jackson() }
     install(StatusPages) {
         exception<NotFound> { call, e -> call.respond(HttpStatusCode.NotFound, problem(e.message)) }
+        exception<InUse> { call, e -> call.respond(HttpStatusCode.UnprocessableEntity, problem(e.message) + ("blocked" to e.blocked)) }
         exception<EditError> { call, e -> call.respond(HttpStatusCode.UnprocessableEntity, problem(e.message)) }
         exception<YamlError> { call, e -> call.respond(HttpStatusCode.UnprocessableEntity, problem(e.message)) }
         exception<CheckFails> { call, e ->
@@ -192,6 +213,14 @@ fun Application.module(service: StudioService) {
                         },
                     )
                 }
+                // One or more of one kind; what is in use stays (Removal).
+                post("/delete") {
+                    val b = call.body<DeleteRequest>()
+                    call.respond(service.remove(call.id(), b.kind(), b.names()))
+                }
+                Removal.KINDS.forEach { (path, kind) ->
+                    delete("/$path/{name}") { call.respond(service.remove(call.id(), kind, listOf(call.name()))) }
+                }
                 post("/policies") {
                     val b = call.body<NewPolicy>()
                     call.respond(service.edit(call.id()) { fcd, owned -> Edits.putPolicy(fcd, b.name, b.edit, true, owned) })
@@ -199,9 +228,6 @@ fun Application.module(service: StudioService) {
                 put("/policies/{name}") {
                     val b = call.body<PolicyEdit>()
                     call.respond(service.edit(call.id()) { fcd, owned -> Edits.putPolicy(fcd, call.name(), b, false, owned) })
-                }
-                delete("/policies/{name}") {
-                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deletePolicy(fcd, call.name()) })
                 }
                 post("/perspectives") {
                     val b = call.body<LabelEdit>()
@@ -214,9 +240,6 @@ fun Application.module(service: StudioService) {
                         service.edit(call.id()) { fcd, _ -> Edits.putPerspective(fcd, call.name(), b.title, b.description, false) },
                     )
                 }
-                delete("/perspectives/{name}") {
-                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deletePerspective(fcd, call.name()) })
-                }
                 post("/principles") {
                     val b = call.body<LabelEdit>()
                     val n = b.name ?: throw BadRequestException("name ontbreekt")
@@ -225,9 +248,6 @@ fun Application.module(service: StudioService) {
                 put("/principles/{name}") {
                     val b = call.body<LabelEdit>()
                     call.respond(service.edit(call.id()) { fcd, _ -> Edits.putPrinciple(fcd, call.name(), b.title, b.statement, false) })
-                }
-                delete("/principles/{name}") {
-                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deletePrinciple(fcd, call.name()) })
                 }
                 post("/gates") {
                     val b = call.body<LabelEdit>()
@@ -260,9 +280,6 @@ fun Application.module(service: StudioService) {
                         service.edit(call.id()) { fcd, _ -> Edits.putStep(fcd, call.name(), b.title, b.level, b.backlog, false) },
                     )
                 }
-                delete("/steps/{name}") {
-                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deleteStep(fcd, call.name()) })
-                }
                 post("/steps/{name}/rename") {
                     val b = call.body<RenameRequest>()
                     call.respond(service.edit(call.id()) { fcd, _ -> Edits.renameStep(fcd, call.name(), b.to) })
@@ -270,9 +287,6 @@ fun Application.module(service: StudioService) {
                 post("/policies/{name}/rename") {
                     val b = call.body<RenameRequest>()
                     call.respond(service.renamePolicy(call.id(), call.name(), b.to))
-                }
-                delete("/gates/{name}") {
-                    call.respond(service.edit(call.id()) { fcd, _ -> Edits.deleteGate(fcd, call.name()) })
                 }
                 get("/changes") { call.respond(service.changes(call.id())) }
                 post("/generate") {

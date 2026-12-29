@@ -133,6 +133,16 @@
             />
             <button type="button" (click)="newPolicy()">Nieuwe policy</button>
           </div>
+          <div class="picking">
+            <button
+              type="button"
+              class="link"
+              [disabled]="canGo().length === 0"
+              (click)="picks.set(canGo())"
+            >
+              Alles wat weg kan ({{ canGo().length }})
+            </button>
+          </div>
           @for (g of groups(); track g.gate) {
             <h3>
               {{ g.title }} <span class="muted">{{ g.policies.length }}</span>
@@ -140,6 +150,17 @@
             <ul>
               @for (p of g.policies; track p.name) {
                 <li>
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    [attr.data-pick]="'policies/' + p.name"
+                    [attr.aria-label]="'Selecteer ' + (p.title ?? p.name)"
+                    [attr.aria-describedby]="p.usedBy ? 'why-' + p.name : null"
+                    [attr.title]="p.usedBy"
+                    [disabled]="!!p.usedBy"
+                    [checked]="picks().includes(p.name)"
+                    (change)="pick(p.name, $any($event.target).checked)"
+                  />
                   <button
                     type="button"
                     class="item"
@@ -147,7 +168,14 @@
                     (click)="select(p)"
                     [attr.data-policy]="p.name"
                   >
-                    <span class="t">{{ p.title ?? p.name }}</span>
+                    <span class="t">
+                      {{ p.title ?? p.name }}
+                      @if (p.usedBy) {
+                        <span class="why" [id]="'why-' + p.name" [title]="p.usedBy">{{
+                          p.usedBy
+                        }}</span>
+                      }
+                    </span>
                     <span class="badges">
                       @if (p.nonNegotiable) {
                         <span class="tag norm">norm</span>
@@ -202,6 +230,14 @@
                 </li>
               }
             </ul>
+          }
+          @if (picks().length) {
+            <div class="picked" role="group" aria-label="Selectie">
+              <button type="button" class="danger" (click)="askRemovePicked()">
+                Verwijderen ({{ picks().length }})
+              </button>
+              <button type="button" class="link" (click)="picks.set([])">Selectie leegmaken</button>
+            </div>
           }
         </aside>
 
@@ -496,10 +532,20 @@
             <div class="actions">
               <button type="button" class="primary" (click)="save()">Opslaan</button>
               @if (!d.isNew) {
-                <button type="button" class="danger" (click)="remove()">Verwijderen</button>
+                <button
+                  type="button"
+                  class="danger"
+                  [disabled]="!!current()?.usedBy"
+                  (click)="askRemove('policies', [selected()!])"
+                >
+                  Verwijderen
+                </button>
               }
               <button type="button" (click)="draft.set(null); selected.set(null)">Sluiten</button>
             </div>
+            @if (!d.isNew && current()?.usedBy; as why) {
+              <p class="muted">Verwijderen kan niet: {{ why }}</p>
+            }
 
             @if (s.owned && !d.isNew && current(); as p) {
               <aside class="explainer" aria-label="Uitleg">
@@ -566,9 +612,30 @@
           <button type="button" class="new" (click)="editLabel(k.kind, null)">
             {{ k.kind === 'gates' || k.kind === 'steps' ? 'Nieuwe' : 'Nieuw' }} {{ k.one }}
           </button>
+          <div class="picking">
+            <button
+              type="button"
+              class="link"
+              [disabled]="canGo().length === 0"
+              (click)="picks.set(canGo())"
+            >
+              Alles wat weg kan ({{ canGo().length }})
+            </button>
+          </div>
           <ul>
             @for (l of labelsOf(k.kind); track l.name) {
               <li>
+                <input
+                  type="checkbox"
+                  class="pick"
+                  [attr.data-pick]="k.kind + '/' + l.name"
+                  [attr.aria-label]="'Selecteer ' + (l.title || l.name)"
+                  [attr.aria-describedby]="l.usedBy ? 'why-' + l.name : null"
+                  [attr.title]="l.usedBy"
+                  [disabled]="!!l.usedBy"
+                  [checked]="picks().includes(l.name)"
+                  (change)="pick(l.name, $any($event.target).checked)"
+                />
                 <button
                   type="button"
                   class="item"
@@ -579,6 +646,11 @@
                   <span class="t">
                     {{ l.title || l.name }}
                     <span class="sub">{{ l.name }}</span>
+                    @if (l.usedBy) {
+                      <span class="why" [id]="'why-' + l.name" [title]="l.usedBy">{{
+                        l.usedBy
+                      }}</span>
+                    }
                   </span>
                   <span class="badges">
                     @if (k.kind === 'steps') {
@@ -626,6 +698,14 @@
               </li>
             }
           </ul>
+          @if (picks().length) {
+            <div class="picked" role="group" aria-label="Selectie">
+              <button type="button" class="danger" (click)="askRemovePicked()">
+                Verwijderen ({{ picks().length }})
+              </button>
+              <button type="button" class="link" (click)="picks.set([])">Selectie leegmaken</button>
+            </div>
+          }
         </aside>
 
         <section class="editor" aria-label="Gegevens bewerken">
@@ -682,12 +762,20 @@
             <div class="actions">
               <button type="button" class="primary" (click)="saveLabel()">Opslaan</button>
               @if (!l.create) {
-                <button type="button" class="danger" (click)="deleteLabel(l.kind, l.value.name)">
+                <button
+                  type="button"
+                  class="danger"
+                  [disabled]="!!labelUsedBy(l.kind, l.original)"
+                  (click)="askRemove(l.kind, [l.original])"
+                >
                   Verwijderen
                 </button>
               }
               <button type="button" (click)="label.set(null)">Annuleren</button>
             </div>
+            @if (!l.create && labelUsedBy(l.kind, l.original); as why) {
+              <p class="muted">Verwijderen kan niet: {{ why }}</p>
+            }
             @if (!l.create && l.kind === 'gates' && gateLegacy(l.value.name)) {
               <div class="remark" role="note" aria-label="Gate van vóór F10">
                 Deze gate is een gate van een mens van vóór F10: hij heeft een goedkeurder of staat
@@ -722,8 +810,7 @@
             <p class="muted">
               Kies links een {{ labelKind(labelTab()).one }}, of maak een nieuwe. Perspectieven en
               principles zijn de labels van een policy; de gate is waar een policy getoetst wordt.
-              Verwijder je er een, dan laat de controle zien welke policies het missen; het houdt je
-              niet tegen.
+              Wat nog in gebruik is, kan niet weg; links staat waardoor.
             </p>
           }
         </section>
@@ -825,8 +912,8 @@
                       @for (x of p.properties; track x.property) {
                         @if (x.before || x.after) {
                           <div>
-                            <strong>{{ x.property }}</strong
-                            >: <del>{{ x.before }}</del> → <ins>{{ x.after }}</ins>
+                            <strong>{{ x.property }}</strong>: <del>{{ x.before }}</del> →
+                            <ins>{{ x.after }}</ins>
                           </div>
                         }
                       }
@@ -969,8 +1056,8 @@
                     @for (x of c.properties; track x.property) {
                       @if (x.before || x.after) {
                         <div>
-                          <strong>{{ x.property }}</strong
-                          >: <del>{{ x.before }}</del> → <ins>{{ x.after }}</ins>
+                          <strong>{{ x.property }}</strong>: <del>{{ x.before }}</del> →
+                          <ins>{{ x.after }}</ins>
                         </div>
                       }
                     }
@@ -1004,3 +1091,26 @@
 } @else {
   <p class="panel muted">FCD-studio laadt…</p>
 }
+
+<!-- One or many: always asked first. The browser keeps the focus inside, and Escape cancels. -->
+<dialog #removeDialog class="confirm" aria-labelledby="remove-title" (close)="removal.set(null)">
+  @if (removal(); as r) {
+    <h2 id="remove-title">
+      {{ r.items.length === 1 ? 'Verwijderen' : r.items.length + ' verwijderen' }} uit het concept?
+    </h2>
+    <ul>
+      @for (i of r.items; track i.name) {
+        <li>
+          {{ i.title }} <code>{{ i.name }}</code>
+          @for (a of i.along; track a) {
+            <span class="muted">{{ a }}</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+  <div class="actions">
+    <button #removeCancel type="button" (click)="cancelRemove()">Annuleren</button>
+    <button type="button" class="danger" (click)="confirmRemove()">Verwijderen</button>
+  </div>
+</dialog>

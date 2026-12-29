@@ -9,7 +9,7 @@ import com.fcd.studio.model.Order
 import com.fcd.studio.model.newDoc
 
 /** An edit that cannot be done (422): the check never stops an edit, this is about the request itself. */
-class EditError(
+open class EditError(
     message: String,
 ) : Exception(message)
 
@@ -45,16 +45,19 @@ data class PolicyEdit(
 
 private val NAME = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
 
+fun isName(name: String): Boolean = name.length <= 80 && NAME.matches(name)
+
 fun requireName(
     name: String,
     what: String,
 ) {
-    if (name.length > 80 || !NAME.matches(name)) throw EditError("$what '$name' is geen naam in kebab-case (a-z, 0-9 en -)")
+    if (!isName(name)) throw EditError("$what '$name' is geen naam in kebab-case (a-z, 0-9 en -)")
 }
 
 /**
  * The edits of FCD-studio. Each one returns a new Fcd; the check (S2) runs afterwards and never stops an edit.
  * [owned]: a FCD-‹naam›; only there comply, explain or not applicable is kept.
+ * The delete functions here only remove and clean up; whether something may go is decided in [Removal].
  */
 object Edits {
     fun putPolicy(

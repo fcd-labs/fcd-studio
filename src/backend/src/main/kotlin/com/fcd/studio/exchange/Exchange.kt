@@ -147,6 +147,8 @@ object Exchange {
                 )
             out = Edits.putPolicy(out, n, edit, create = existing == null, owned = owned)
         }
+        // Only what is gone from FCD-basis; a policy that is still in it is not removed this way either.
+        remove.firstOrNull { source.find(Kind.Policy, it) != null }?.let { throw EditError("policy '$it' staat nog in FCD-basis") }
         remove.forEach { n ->
             val policy = out.find(Kind.Policy, n) ?: return@forEach
             val steps = PolicyView.of(out, policy).steps

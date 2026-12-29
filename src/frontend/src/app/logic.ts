@@ -70,6 +70,7 @@ export function emptyDraft(): Draft {
       explanation: null,
       replaces: null,
       own: false,
+      usedBy: null,
     }),
     isNew: true,
   };
@@ -207,3 +208,28 @@ export const COMPLIANCE_LABEL: Record<Compliance, string> = {
   explain: 'explain',
   'not-applicable': 'niet van toepassing',
 };
+
+/** The most the API removes at once. */
+export const MAX_REMOVE = 100;
+
+export interface Removable {
+  name: string;
+  title: string | null;
+  usedBy?: string | null;
+}
+
+/** What can go from what the list shows now. */
+export function removable(list: Removable[]): string[] {
+  return list
+    .filter((x) => !x.usedBy)
+    .slice(0, MAX_REMOVE)
+    .map((x) => x.name);
+}
+
+/** What happens to the rest when this policy goes, for the confirmation. */
+export function goesAlong(p: PolicyState, stepTitle: (name: string) => string): string[] {
+  return [
+    ...(p.explanation ? ['de explain gaat mee weg'] : []),
+    ...p.steps.map((s) => `de stap "${stepTitle(s)}" blijft staan, zonder policy`),
+  ];
+}

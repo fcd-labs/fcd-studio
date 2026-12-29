@@ -6,6 +6,8 @@ import {
   draftOf,
   emptyDraft,
   gitCommands,
+  goesAlong,
+  removable,
   replacementDraft,
   toEdit,
 } from './logic';
@@ -25,7 +27,30 @@ const policy = (over: Partial<PolicyState> = {}): PolicyState => ({
   explanation: null,
   replaces: null,
   own: false,
+  usedBy: null,
   ...over,
+});
+
+describe('removing many at once', () => {
+  it('only what is not in use can go, at most 100 at once', () => {
+    expect(
+      removable([
+        { name: 'free', title: null, usedBy: null },
+        { name: 'used', title: null, usedBy: 'in gebruik door 1 policy' },
+      ]),
+    ).toEqual(['free']);
+    const many = Array.from({ length: 120 }, (_, i) => ({ name: `n${i}`, title: null }));
+    expect(removable(many)).toHaveLength(100);
+  });
+
+  it('the confirmation says what goes along: the explain goes, the step stays', () => {
+    const p = policy({ explanation: { reason: 'r', decidedBy: 'd', until: null } });
+    expect(goesAlong(p, () => 'Unittests')).toEqual([
+      'de explain gaat mee weg',
+      'de stap "Unittests" blijft staan, zonder policy',
+    ]);
+    expect(goesAlong(policy({ steps: [] }), (s) => s)).toEqual([]);
+  });
 });
 
 describe('logic of the policy view', () => {

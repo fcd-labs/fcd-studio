@@ -5,12 +5,14 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 ## [Unreleased]
 
 ### Toegevoegd
+- **Meerdere tegelijk verwijderen**: policies, perspectieven, principles, gates of stappen selecteren en na een bevestiging in één keer verwijderen; alles of niets, en bij wat niet weg kan staat waardoor (wijziging `doc/changes/meerdere-verwijderen.md`). Contract studio-api 0.3.0: `/v1/fcds/{id}/delete`, en `usedBy` per policy en gegeven.
 - Versietag: verandert de versie op `main`, dan zet een GitHub Action de tag `v<versie>` (`.github/workflows/tag.yml`, gedeeld vanuit `fcd`).
 - **Stappen in Gegevens** (finding F14): toevoegen, wijzigen, hernoemen en verwijderen, met niveau en backlog; de pipeline gaat mee. **Een policy hernoemen** (F12): stap, gate, explain en "in de plaats van" gaan mee; in een FCD-‹naam› alleen een eigen policy (wijziging `doc/changes/stappen-en-namen.md`).
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 
 ### Gewijzigd
 - `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md`.
+- Wat nog in gebruik is, kan niet meer weg, ook niet één voor één; een policy uit FCD-basis kan in een FCD-‹naam› niet weg, ook niet via een import.
 - `doc/changes/policy-schrijven.md`: de besluiten over stap, policy en gate, en een checklist om een policy te schrijven, met voorbeelden.
 - `doc/makingOf.md`: hoe FCD-studio gemaakt is met Claude Code (tijden en tokens per werkblok).
 - nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost en studio-frontend; anders 421) en de eigen origin (anders 403).

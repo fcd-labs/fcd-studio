@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FCD-studio API
-  version: 0.2.0
+  version: 0.3.0
   description: >-
     Contract first: the API between studio-frontend and studio-backend. The frontend reaches it under /api
     (nginx passes /api/v1/... to /v1/... of the backend). No login (no IAM): only on 127.0.0.1.
@@ -85,6 +85,31 @@ paths:
                 owner: { type: [string, 'null'] }
       responses:
         '200': { $ref: '#/components/responses/State' }
+  /v1/fcds/{id}/delete:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    post:
+      summary: S1, remove one or more of one kind; all of them, or nothing when one is still in use
+      operationId: deleteMany
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, names]
+              additionalProperties: false
+              properties:
+                kind: { enum: [policies, perspectives, principles, gates, steps] }
+                names:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  uniqueItems: true
+                  items: { $ref: '#/components/schemas/Name' }
+      responses:
+        '200': { $ref: '#/components/responses/State' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/policies:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     post:
@@ -120,10 +145,11 @@ paths:
         '400': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
     delete:
-      summary: S1, remove a policy (its step stays, without a policy)
+      summary: S1, remove a policy (its step stays, without a policy; its explain goes); refused when it is in use
       operationId: deletePolicy
       responses:
         '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/perspectives:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     post:
@@ -143,6 +169,7 @@ paths:
       operationId: deletePerspective
       responses:
         '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/principles:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     post:
@@ -162,6 +189,7 @@ paths:
       operationId: deletePrinciple
       responses:
         '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/gates:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     post:
@@ -179,10 +207,11 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/State' }
     delete:
-      summary: S1, remove a quality gate; its policies then have no gate (a finding, S2)
+      summary: S1, remove a quality gate; refused when a policy belongs to it
       operationId: deleteGate
       responses:
         '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/steps:
     parameters: [{ $ref: '#/components/parameters/Id' }]
     post:
@@ -200,10 +229,11 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/State' }
     delete:
-      summary: F14, removes a step from the pipeline; its policy then has no step (a finding)
+      summary: F14, removes a step from the pipeline; refused when it belongs to a policy
       operationId: deleteStep
       responses:
         '200': { $ref: '#/components/responses/State' }
+        '422': { $ref: '#/components/responses/Problem' }
   /v1/fcds/{id}/steps/{name}/rename:
     parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
     post:
@@ -427,6 +457,10 @@ components:
       properties:
         message: { type: string }
         check: { $ref: '#/components/schemas/Check' }
+        blocked:
+          type: object
+          description: When removing, per name why it cannot go
+          additionalProperties: { type: string }
     FcdSummary:
       type: object
       properties:
@@ -505,6 +539,15 @@ components:
         explanation: { oneOf: [{ $ref: '#/components/schemas/Explain' }, { type: 'null' }] }
         replaces: { type: [string, 'null'] }
         own: { type: boolean, description: Not in the FCD-basis this FCD-‹naam› is based on }
+        usedBy: { type: [string, 'null'], description: Why it cannot be removed; null when it can }
+    Item:
+      type: object
+      description: A perspective, principle, gate or step, with its own fields
+      required: [name]
+      properties:
+        name: { type: string }
+        title: { type: [string, 'null'] }
+        usedBy: { type: [string, 'null'], description: Why it cannot be removed; null when it can }
     State:
       type: object
       properties:
@@ -515,14 +558,14 @@ components:
         factory: { type: [object, 'null'] }
         publishedVersion: { type: [string, 'null'] }
         hasConcept: { type: boolean }
-        perspectives: { type: array, items: { type: object } }
-        principles: { type: array, items: { type: object } }
+        perspectives: { type: array, items: { $ref: '#/components/schemas/Item' } }
+        principles: { type: array, items: { $ref: '#/components/schemas/Item' } }
         gates:
           type: array
           description: The gates in their order (F9), each with its policies in their order
-          items: { type: object }
+          items: { $ref: '#/components/schemas/Item' }
         orderSet: { type: boolean, description: 'F9: someone set the order; the steps of the pipeline follow from it' }
-        steps: { type: array, items: { type: object } }
+        steps: { type: array, items: { $ref: '#/components/schemas/Item' } }
         policies: { type: array, items: { $ref: '#/components/schemas/PolicyState' } }
         counts: { type: object, additionalProperties: { type: integer } }
         check: { $ref: '#/components/schemas/Check' }

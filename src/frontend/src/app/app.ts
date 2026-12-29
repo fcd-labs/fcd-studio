@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import {
@@ -7,6 +7,7 @@ import {
   COMPLIANCE_LABEL,
   Draft,
   NEW,
+  Removable,
   bump,
   byGate,
   draftFindings,
@@ -14,6 +15,8 @@ import {
   emptyDraft,
   findingsOf,
   gitCommands,
+  goesAlong,
+  removable,
   replacementDraft,
   toEdit,
 } from './logic';
@@ -28,11 +31,17 @@ import {
   LabelKind,
   PolicyState,
   Practical,
+  RemoveKind,
   State,
 } from './model';
 import { StudioApi } from './studio-api';
 
 type VersionPart = 'major' | 'minor' | 'patch' | 'same';
+interface Removal {
+  kind: RemoveKind;
+  items: { name: string; title: string; along: string[] }[];
+}
+
 type Tab = 'policies' | 'labels' | 'check' | 'generate' | 'exchange' | 'files';
 
 @Component({
@@ -122,7 +131,7 @@ export class App implements OnInit {
 
   // ---------------------------------------------------------------- common
 
-  private run<T>(obs: Observable<T>, ok: (v: T) => void): void {
+  private run<T>(obs: Observable<T>, ok: (v: T) => void, failed?: () => void): void {
     this.error.set(null);
     obs.subscribe({
       next: ok,
@@ -138,6 +147,7 @@ export class App implements OnInit {
           }
         }
         this.error.set(msg);
+        failed?.();
       },
     });
   }
@@ -150,6 +160,10 @@ export class App implements OnInit {
       this.selected.set(null);
       this.draft.set(null);
     }
+    // What is gone or in use by now is no longer ticked.
+    const kind = this.listKind();
+    const free = (kind === 'policies' ? s.policies : this.labelsOf(kind)).filter((x) => !x.usedBy);
+    this.picks.set(this.picks().filter((n) => free.some((x) => x.name === n)));
   }
 
   /** [notice]: shown once the FCD is open (open clears the previous one). */
@@ -162,6 +176,7 @@ export class App implements OnInit {
   }
 
   open(id: string, notice?: string): void {
+    this.picks.set([]);
     this.selected.set(null);
     this.draft.set(null);
     this.changes.set(null);
@@ -177,6 +192,7 @@ export class App implements OnInit {
   }
 
   showTab(t: Tab): void {
+    this.picks.set([]);
     this.tab.set(t);
     const s = this.state();
     if (!s) return;
@@ -282,16 +298,75 @@ export class App implements OnInit {
     else store();
   }
 
-  remove(): void {
+  // ---------------------------------------------------------------- removing one or many (S1)
+
+  /** What is ticked, in the list that shows now; another list empties it. */
+  picks = signal<string[]>([]);
+  /** What the confirmation asks about. */
+  removal = signal<Removal | null>(null);
+  private dialog = viewChild<ElementRef<HTMLDialogElement>>('removeDialog');
+  private cancelButton = viewChild<ElementRef<HTMLButtonElement>>('removeCancel');
+
+  /** What can go from what the list shows now (with a search: only the result). */
+  canGo = computed(() => {
+    if (this.tab() === 'policies') return removable(this.groups().flatMap((g) => g.policies));
+    return removable(this.labelsOf(this.labelTab()));
+  });
+
+  private listKind(): RemoveKind {
+    return this.tab() === 'policies' ? 'policies' : this.labelTab();
+  }
+
+  pick(name: string, on: boolean): void {
+    const rest = this.picks().filter((n) => n !== name);
+    this.picks.set(on ? [...rest, name] : rest);
+  }
+
+  askRemovePicked(): void {
+    this.askRemove(this.listKind(), this.picks());
+  }
+
+  askRemove(kind: RemoveKind, names: string[]): void {
     const s = this.state();
-    const d = this.draft();
-    if (!s || !d || d.isNew) return;
-    if (!confirm(`Policy "${d.title || d.name}" verwijderen uit het concept?`)) return;
-    this.run(this.api.deletePolicy(s.id, d.name), (next) => {
-      this.selected.set(null);
-      this.draft.set(null);
-      this.setState(next);
-    });
+    if (!s || !names.length) return;
+    const list: Removable[] = kind === 'policies' ? s.policies : this.labelsOf(kind);
+    const items = list
+      .filter((x) => names.includes(x.name))
+      .map((x) => {
+        const p = kind === 'policies' ? s.policies.find((q) => q.name === x.name) : undefined;
+        return {
+          name: x.name,
+          title: x.title || x.name,
+          along: p ? goesAlong(p, (n) => this.stepTitle(n)) : [],
+        };
+      });
+    this.removal.set({ kind, items });
+    this.dialog()?.nativeElement.showModal();
+    this.cancelButton()?.nativeElement.focus();
+  }
+
+  cancelRemove(): void {
+    this.dialog()?.nativeElement.close();
+  }
+
+  confirmRemove(): void {
+    const s = this.state();
+    const r = this.removal();
+    this.dialog()?.nativeElement.close();
+    if (!s || !r) return;
+    const names = r.items.map((i) => i.name);
+    this.run(
+      this.api.remove(s.id, r.kind, names),
+      (next) => {
+        const l = this.label();
+        if (l && l.kind === r.kind && names.includes(l.original)) this.label.set(null);
+        this.setState(next);
+        const what = r.items.length === 1 ? r.items[0].title : `${r.items.length} tegelijk`;
+        this.notice.set(`Verwijderd uit het concept: ${what}`);
+      },
+      // Something changed in the meantime: nothing is removed; show how it is now.
+      () => this.api.state(s.id).subscribe({ next: (now) => this.setState(now), error: () => {} }),
+    );
   }
 
   /** F12: in a FCD-‹naam› only an own policy gets another name. */
@@ -326,6 +401,7 @@ export class App implements OnInit {
         level: x.level,
         backlog: x.backlog,
         policy: x.policy,
+        usedBy: x.usedBy,
       }));
     return s[kind];
   }
@@ -383,8 +459,13 @@ export class App implements OnInit {
   labelTab = signal<LabelKind>('perspectives');
 
   showLabels(kind: LabelKind): void {
+    this.picks.set([]);
     this.labelTab.set(kind);
     this.label.set(null);
+  }
+
+  labelUsedBy(kind: LabelKind, name: string): string | null {
+    return this.labelsOf(kind).find((x) => x.name === name)?.usedBy ?? null;
   }
 
   /** The policies that use this perspective, principle or gate. */
@@ -432,21 +513,6 @@ export class App implements OnInit {
     if (l.kind === 'steps' && !l.create && l.value.name !== l.original)
       this.run(this.api.rename(s.id, 'steps', l.original, l.value.name.trim()), () => put());
     else put();
-  }
-
-  deleteLabel(kind: LabelKind, name: string): void {
-    const s = this.state();
-    if (!s) return;
-    if (
-      !confirm(
-        `"${name}" verwijderen? Policies verliezen dit; de controle laat zien wat dan niet klopt.`,
-      )
-    )
-      return;
-    this.run(this.api.deleteLabel(s.id, kind, name), (next) => {
-      this.label.set(null);
-      this.setState(next);
-    });
   }
 
   usage(kind: LabelKind, name: string): number {

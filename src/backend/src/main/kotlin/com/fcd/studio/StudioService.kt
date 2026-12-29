@@ -8,10 +8,12 @@ import com.fcd.studio.diff.FcdDiff
 import com.fcd.studio.diff.PolicyDiff
 import com.fcd.studio.edit.EditError
 import com.fcd.studio.edit.Edits
+import com.fcd.studio.edit.Removal
 import com.fcd.studio.exchange.Exchange
 import com.fcd.studio.generate.CheckPlate
 import com.fcd.studio.generate.OverviewPlate
 import com.fcd.studio.model.Compliance
+import com.fcd.studio.model.Doc
 import com.fcd.studio.model.Fcd
 import com.fcd.studio.model.FcdYaml
 import com.fcd.studio.model.Kind
@@ -129,6 +131,9 @@ class StudioService(
         val basis = if (f.owned) f.basisCopyFcd() else null
         val basisNames = basis?.names(Kind.Policy)
         val views = PolicyView.all(fcd)
+        val may = mayRemovePolicy(f)
+
+        fun usedBy(d: Doc) = Removal.blocked(fcd, d, may)
         return linkedMapOf(
             "id" to f.id,
             "name" to f.fcdName,
@@ -147,9 +152,13 @@ class StudioService(
             "publishedVersion" to f.publishedFcd()?.fcd?.version,
             "hasConcept" to f.hasConcept(),
             "perspectives" to
-                fcd.of(Kind.Perspective).map { mapOf("name" to it.name, "title" to it.title, "description" to it.text("description")) },
+                fcd.of(Kind.Perspective).map {
+                    mapOf("name" to it.name, "title" to it.title, "description" to it.text("description"), "usedBy" to usedBy(it))
+                },
             "principles" to
-                fcd.of(Kind.Principle).map { mapOf("name" to it.name, "title" to it.title, "statement" to it.text("statement")) },
+                fcd.of(Kind.Principle).map {
+                    mapOf("name" to it.name, "title" to it.title, "statement" to it.text("statement"), "usedBy" to usedBy(it))
+                },
             "gates" to
                 Order.gates(fcd).map {
                     mapOf(
@@ -157,6 +166,7 @@ class StudioService(
                         "title" to it.title,
                         "policies" to Order.policies(fcd, it),
                         "legacy" to (it.list("beforeSteps").isNotEmpty() || it.text("approver") != null),
+                        "usedBy" to usedBy(it),
                     )
                 },
             "orderSet" to Order.explicit(fcd),
@@ -169,6 +179,7 @@ class StudioService(
                         "gate" to it.text("gate"),
                         "backlog" to (it.text("status") == "backlog"),
                         "level" to it.text("level"),
+                        "usedBy" to usedBy(it),
                     )
                 },
             "policies" to
@@ -187,6 +198,7 @@ class StudioService(
                         "explanation" to v.explanation,
                         "replaces" to v.replaces,
                         "own" to (basisNames != null && v.name !in basisNames),
+                        "usedBy" to fcd.find(Kind.Policy, v.name)?.let { usedBy(it) },
                     )
                 },
             "counts" to counts(views),
@@ -215,6 +227,24 @@ class StudioService(
             val f = folder(id)
             f.saveConcept(change(f.conceptFcd().fcd, f.owned))
             state(id)
+        }
+
+    /** Which policies may be removed: in a FCD-‹naam› only own ones. Without the copy of FCD-basis that is unknown: none. */
+    private fun mayRemovePolicy(f: FcdFolder): (String) -> Boolean {
+        if (!f.owned) return { true }
+        val basis = f.basisCopyFcd()?.names(Kind.Policy) ?: return { false }
+        return { it !in basis }
+    }
+
+    /** Removes one or more of one kind: all of them, or nothing when one is still in use. Checked and written in one lock. */
+    fun remove(
+        id: String,
+        kind: Kind,
+        names: List<String>,
+    ): Map<String, Any?> =
+        synchronized(lock) {
+            val may = mayRemovePolicy(folder(id))
+            edit(id) { fcd, _ -> Removal.remove(fcd, kind, names, may) }
         }
 
     /** F12: in a FCD-‹naam› only an own policy gets another name; a policy of FCD-basis keeps its name (S4, S11). */

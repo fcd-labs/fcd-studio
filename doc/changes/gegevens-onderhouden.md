@@ -19,7 +19,7 @@ Dat geldt ook voor de eigenaar in zijn FCD-‹naam› (S6, S10): "de perspectiev
 - De tab **Perspectieven en principles** heet nu **Gegevens**, opgezet als de tab Policies: links de lijst, rechts het formulier.
 - Bovenaan de lijst kies je perspectieven, principles of gates. Elk item toont de titel, de naam (code) en het aantal policies.
 - Rechts wijzig je de titel en de beschrijving of uitspraak, of verwijder je het item. Daaronder staan de policies die het gebruiken; een klik opent de policy.
-- **Gate**: een naam en een titel. Verwijder je een gate, dan hebben zijn policies geen gate meer. De controle (S2) laat dat zien en houdt niets tegen, net als bij een perspectief of principle.
+- **Gate**: een naam en een titel. Verwijder je een gate, dan hebben zijn policies geen gate meer. De controle (S2) laat dat zien en houdt niets tegen, net als bij een perspectief of principle. Vervallen: wat in gebruik is, kan niet meer weg (`meerdere-verwijderen.md`).
 - Een gate vanuit de view van een policy maken (Nieuwe gate…) blijft ook kunnen.
 
 ## Eigen invullingen van de bouwer (ter beoordeling)

@@ -10,6 +10,7 @@ import {
   LabelKind,
   PolicyEdit,
   Practical,
+  RemoveKind,
   State,
 } from './model';
 
@@ -51,8 +52,9 @@ export class StudioApi {
     return this.http.put<State>(`${this.base}/${id}/policies/${name}`, edit);
   }
 
-  deletePolicy(id: string, name: string): Observable<State> {
-    return this.http.delete<State>(`${this.base}/${id}/policies/${name}`);
+  /** One or more of one kind: all of them, or nothing (422) when one is still in use. */
+  remove(id: string, kind: RemoveKind, names: string[]): Observable<State> {
+    return this.http.post<State>(`${this.base}/${id}/delete`, { kind, names });
   }
 
   putLabel(id: string, kind: LabelKind, label: Label, create: boolean): Observable<State> {
@@ -67,10 +69,6 @@ export class StudioApi {
     return create
       ? this.http.post<State>(`${this.base}/${id}/${kind}`, { name: label.name, ...body })
       : this.http.put<State>(`${this.base}/${id}/${kind}/${label.name}`, body);
-  }
-
-  deleteLabel(id: string, kind: LabelKind, name: string): Observable<State> {
-    return this.http.delete<State>(`${this.base}/${id}/${kind}/${name}`);
   }
 
   changes(id: string): Observable<Changes> {

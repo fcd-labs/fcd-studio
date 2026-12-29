@@ -32,10 +32,15 @@ export interface PolicyState {
   explanation: Explain | null;
   replaces: string | null;
   own: boolean;
+  /** Why it cannot be removed; null when it can. The backend decides. */
+  usedBy: string | null;
 }
 
 /** The Gegevens: perspectives, principles and quality gates. */
 export type LabelKind = 'perspectives' | 'principles' | 'gates' | 'steps';
+
+/** What can be removed: one kind at a time. */
+export type RemoveKind = 'policies' | LabelKind;
 
 export interface Gate extends Label {
   policies: string[];
@@ -52,6 +57,8 @@ export interface Label {
   level?: string | null;
   backlog?: boolean;
   policy?: string | null;
+  /** Why it cannot be removed; null when it can. The backend decides. */
+  usedBy?: string | null;
 }
 
 export interface StepState {
@@ -61,6 +68,7 @@ export interface StepState {
   gate: string | null;
   backlog: boolean;
   level: string | null;
+  usedBy: string | null;
 }
 
 export interface Finding {
