@@ -257,9 +257,6 @@ legend {
   box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
   font-weight: 600;
 }
-.list .new {
-  margin-bottom: 8px;
-}
 .list .item .sub {
   display: block;
   font-family: ui-monospace, monospace;
@@ -278,16 +275,17 @@ legend {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.picking {
-  margin: 4px 0 8px;
-}
-.picked {
+/* What you do with the list stays in view while the list scrolls. */
+.list-head {
   position: sticky;
-  bottom: -12px;
-  margin: 8px -12px -12px;
-  padding: 10px 12px;
+  z-index: 1;
+  top: -12px;
+  margin: -12px -12px 0;
+  padding: 12px 12px 1px;
   background: var(--surface);
-  border-top: 1px solid var(--border);
+}
+.list-head > .row:first-child {
+  margin-top: 0;
 }
 dialog.confirm {
   width: min(560px, calc(100vw - 32px));
@@ -644,12 +642,12 @@ fieldset.segmented legend {
   flex: 0 0 150px;
 }
 
-.list li:has(.pick) {
+.list li {
   display: flex;
   align-items: center;
   gap: 4px;
 }
-.list li:has(.pick) > .item {
+.list li > .item {
   flex: 1;
   min-width: 0;
 }
@@ -742,22 +740,18 @@ app-root > .content {
   overflow: auto;
   box-sizing: border-box;
 }
-.split > .list > .segmented {
+.list-head > .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  position: sticky;
-  z-index: 1;
-  top: -12px;
-  box-shadow: 0 -12px 0 var(--surface);
 }
 
 /* F16: the selection goes round the whole row, also round the arrows of the order. */
-.list li:has(.pick):has(> .item.on) {
+.list li:has(> .item.on) {
   outline: 2px solid var(--accent);
   border-radius: 6px;
   background: var(--bg);
 }
-.list li:has(.pick) > .item.on {
+.list li > .item.on {
   outline: none;
   background: transparent;
 }

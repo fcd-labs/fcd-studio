@@ -176,7 +176,7 @@ export class App implements OnInit {
   }
 
   open(id: string, notice?: string): void {
-    this.picks.set([]);
+    this.stopPicking();
     this.selected.set(null);
     this.draft.set(null);
     this.changes.set(null);
@@ -192,7 +192,7 @@ export class App implements OnInit {
   }
 
   showTab(t: Tab): void {
-    this.picks.set([]);
+    this.stopPicking();
     this.tab.set(t);
     const s = this.state();
     if (!s) return;
@@ -300,6 +300,8 @@ export class App implements OnInit {
 
   // ---------------------------------------------------------------- removing one or many (S1)
 
+  /** Removing is an exception: the list shows the boxes and the reasons only after Verwijderen. */
+  picking = signal(false);
   /** What is ticked, in the list that shows now; another list empties it. */
   picks = signal<string[]>([]);
   /** What the confirmation asks about. */
@@ -315,6 +317,28 @@ export class App implements OnInit {
 
   private listKind(): RemoveKind {
     return this.tab() === 'policies' ? 'policies' : this.labelTab();
+  }
+
+  startPicking(): void {
+    this.picks.set([]);
+    this.picking.set(true);
+    this.focusAfter('.list input.pick:not(:disabled)', '.list .stop-picking');
+  }
+
+  stopPicking(focus = false): void {
+    this.picks.set([]);
+    this.picking.set(false);
+    if (focus) this.focusAfter('.list .start-picking');
+  }
+
+  /** The button that was used is gone from the screen: the focus goes to the first of these that is there. */
+  private focusAfter(...selectors: string[]): void {
+    setTimeout(() =>
+      selectors
+        .map((s) => document.querySelector<HTMLElement>(s))
+        .find((el) => el)
+        ?.focus(),
+    );
   }
 
   pick(name: string, on: boolean): void {
@@ -361,6 +385,7 @@ export class App implements OnInit {
         const l = this.label();
         if (l && l.kind === r.kind && names.includes(l.original)) this.label.set(null);
         this.setState(next);
+        this.stopPicking(true);
         const what = r.items.length === 1 ? r.items[0].title : `${r.items.length} tegelijk`;
         this.notice.set(`Verwijderd uit het concept: ${what}`);
       },
@@ -459,7 +484,7 @@ export class App implements OnInit {
   labelTab = signal<LabelKind>('perspectives');
 
   showLabels(kind: LabelKind): void {
-    this.picks.set([]);
+    this.stopPicking();
     this.labelTab.set(kind);
     this.label.set(null);
   }

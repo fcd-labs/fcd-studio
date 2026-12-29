@@ -39,7 +39,8 @@ sim007 wil meerdere policies en andere stamdata met een selectie kunnen weggooie
 
 ## Hoe FCD-studio het doet
 
-- **Selecteren**: in de lijst bij Policies en bij Gegevens heeft elke regel een vakje. Je selecteert binnen één lijst. Van lijst wisselen maakt de selectie leeg.
+- **Verwijderen is een uitzondering** en valt niet op: bij Policies en bij Gegevens staat één knop **Verwijderen**, naast Nieuwe policy (of Nieuw perspectief en zo), in dezelfde stijl. Pas na een klik verschijnen de vakjes, de redenen, Alles wat weg kan en Annuleren.
+- **Selecteren**: elke regel heeft dan een vakje. Je selecteert binnen één lijst. Van lijst wisselen maakt de selectie leeg.
 - **Wat niet weg kan**, is niet aan te vinken. De reden staat erbij, zoals "in gebruik door 3 policies".
 - **Alles wat weg kan** is in één keer te selecteren, alleen uit wat de lijst op dat moment toont. Bij zoeken dus alleen het zoekresultaat.
 - **Verwijderen (n)** opent een bevestiging met de titel en de naam van alles wat weggaat, en wat er meegaat, zoals een explain. De knop Annuleren heeft de focus.

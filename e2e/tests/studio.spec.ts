@@ -134,6 +134,17 @@ test('S1 Meerdere verwijderen: selecteren, bevestigen, en wat in gebruik is blij
   const two = page.locator('[data-pick="perspectives/free-two"]');
   const dialog = page.getByRole('dialog');
 
+  // Removing is an exception: the list shows nothing of it until you choose it.
+  const start = page.getByRole('complementary', { name: 'Gegevens' }).getByRole('button', {
+    name: 'Verwijderen',
+    exact: true,
+  });
+  await expect(one).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Alles wat weg kan/ })).toHaveCount(0);
+  await expect(page.locator('[data-label="perspectives/testing"]')).not.toContainText('in gebruik');
+  await start.click();
+  await expect(one).toBeVisible();
+
   // In use: cannot be ticked, and says why; also not from the form.
   await expect(page.locator('[data-pick="perspectives/testing"]')).toBeDisabled();
   await expect(page.locator('[data-label="perspectives/testing"]')).toContainText(
@@ -150,9 +161,12 @@ test('S1 Meerdere verwijderen: selecteren, bevestigen, en wat in gebruik is blij
   await expect(two).toBeChecked();
   await page.getByRole('button', { name: /^Principles/ }).click();
   await page.getByRole('button', { name: /^Perspectieven/ }).click();
-  await expect(one).not.toBeChecked();
+  await expect(one).toHaveCount(0);
 
   // With the keyboard only. Cancel has the focus and changes nothing; so does Escape.
+  await start.focus();
+  await page.keyboard.press('Enter');
+  await expect(one).toBeFocused();
   await one.focus();
   await page.keyboard.press('Space');
   await two.focus();
@@ -183,6 +197,9 @@ test('S1 Meerdere verwijderen: selecteren, bevestigen, en wat in gebruik is blij
   await expect(one).toHaveCount(0);
   await expect(two).toHaveCount(0);
   await expect(page.getByRole('status')).toContainText('Verwijderd uit het concept');
+  // Done: the list is as it was, with the focus on the button.
+  await expect(start).toBeFocused();
+  await expect(page.locator('input.pick')).toHaveCount(0);
   yaml = await (await request.get('/api/v1/fcds/basis/yaml')).text();
   expect(yaml).not.toContain('free-');
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
@@ -209,6 +226,10 @@ test('S1 Meerdere verwijderen: de backend beslist, ook buiten het scherm om', as
   await request.post(base, { data: { name: 'late', title: 'Laat' } });
   await openFcd(page, 'basis');
   await page.getByRole('tab', { name: 'Gegevens' }).click();
+  await page
+    .getByRole('complementary', { name: 'Gegevens' })
+    .getByRole('button', { name: 'Verwijderen', exact: true })
+    .click();
   await page.locator('[data-pick="perspectives/late"]').check();
   await request.delete(`${base}/late`);
   await page.getByRole('button', { name: 'Verwijderen (1)' }).click();
@@ -422,6 +443,10 @@ test('S6 Policies bepalen: comply, explain of niet van toepassing, met een eigen
   await expect(count(page, 'policies')).toHaveText('5');
   await expect(page.locator('[data-policy="data-in-files"]')).toContainText('eigen');
   // A policy of FCD-basis stays; an own policy can go.
+  await page
+    .getByRole('complementary', { name: 'Policies' })
+    .getByRole('button', { name: 'Verwijderen', exact: true })
+    .click();
   await expect(page.locator('[data-pick="policies/no-secrets"]')).toBeDisabled();
   await expect(page.locator('[data-policy="no-secrets"]')).toContainText(
     'kies niet van toepassing',

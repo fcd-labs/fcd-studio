@@ -123,25 +123,37 @@
     @if (tab() === 'policies') {
       <div class="split">
         <aside class="list" aria-label="Policies">
-          <div class="row">
-            <input
-              type="search"
-              placeholder="Zoek een policy"
-              [ngModel]="filter()"
-              (ngModelChange)="filter.set($event)"
-              aria-label="Zoek"
-            />
-            <button type="button" (click)="newPolicy()">Nieuwe policy</button>
-          </div>
-          <div class="picking">
-            <button
-              type="button"
-              class="link"
-              [disabled]="canGo().length === 0"
-              (click)="picks.set(canGo())"
-            >
-              Alles wat weg kan ({{ canGo().length }})
-            </button>
+          <div class="list-head">
+            <div class="row">
+              <input
+                type="search"
+                placeholder="Zoek een policy"
+                [ngModel]="filter()"
+                (ngModelChange)="filter.set($event)"
+                aria-label="Zoek"
+              />
+              @if (!picking()) {
+                <button type="button" (click)="newPolicy()">Nieuwe policy</button>
+                <button type="button" class="start-picking" (click)="startPicking()">
+                  Verwijderen
+                </button>
+              } @else {
+                <button type="button" [disabled]="picks().length === 0" (click)="askRemovePicked()">
+                  Verwijderen ({{ picks().length }})
+                </button>
+                <button type="button" class="stop-picking" (click)="stopPicking(true)">
+                  Annuleren
+                </button>
+                <button
+                  type="button"
+                  class="link"
+                  [disabled]="canGo().length === 0"
+                  (click)="picks.set(canGo())"
+                >
+                  Alles wat weg kan ({{ canGo().length }})
+                </button>
+              }
+            </div>
           </div>
           @for (g of groups(); track g.gate) {
             <h3>
@@ -150,17 +162,19 @@
             <ul>
               @for (p of g.policies; track p.name) {
                 <li>
-                  <input
-                    type="checkbox"
-                    class="pick"
-                    [attr.data-pick]="'policies/' + p.name"
-                    [attr.aria-label]="'Selecteer ' + (p.title ?? p.name)"
-                    [attr.aria-describedby]="p.usedBy ? 'why-' + p.name : null"
-                    [attr.title]="p.usedBy"
-                    [disabled]="!!p.usedBy"
-                    [checked]="picks().includes(p.name)"
-                    (change)="pick(p.name, $any($event.target).checked)"
-                  />
+                  @if (picking()) {
+                    <input
+                      type="checkbox"
+                      class="pick"
+                      [attr.data-pick]="'policies/' + p.name"
+                      [attr.aria-label]="'Selecteer ' + (p.title ?? p.name)"
+                      [attr.aria-describedby]="p.usedBy ? 'why-' + p.name : null"
+                      [attr.title]="p.usedBy"
+                      [disabled]="!!p.usedBy"
+                      [checked]="picks().includes(p.name)"
+                      (change)="pick(p.name, $any($event.target).checked)"
+                    />
+                  }
                   <button
                     type="button"
                     class="item"
@@ -170,7 +184,7 @@
                   >
                     <span class="t">
                       {{ p.title ?? p.name }}
-                      @if (p.usedBy) {
+                      @if (picking() && p.usedBy) {
                         <span class="why" [id]="'why-' + p.name" [title]="p.usedBy">{{
                           p.usedBy
                         }}</span>
@@ -230,14 +244,6 @@
                 </li>
               }
             </ul>
-          }
-          @if (picks().length) {
-            <div class="picked" role="group" aria-label="Selectie">
-              <button type="button" class="danger" (click)="askRemovePicked()">
-                Verwijderen ({{ picks().length }})
-              </button>
-              <button type="button" class="link" (click)="picks.set([])">Selectie leegmaken</button>
-            </div>
           }
         </aside>
 
@@ -596,46 +602,62 @@
     @if (tab() === 'labels') {
       <div class="split">
         <aside class="list" aria-label="Gegevens">
-          <div class="segmented" role="group" aria-label="Soort gegevens">
-            @for (k of LABEL_KINDS; track k.kind) {
-              <button
-                type="button"
-                [class.on]="labelTab() === k.kind"
-                [attr.aria-pressed]="labelTab() === k.kind"
-                (click)="showLabels(k.kind)"
-              >
-                {{ k.title }} <span class="muted">{{ labelsOf(k.kind).length }}</span>
-              </button>
-            }
-          </div>
           @let k = labelKind(labelTab());
-          <button type="button" class="new" (click)="editLabel(k.kind, null)">
-            {{ k.kind === 'gates' || k.kind === 'steps' ? 'Nieuwe' : 'Nieuw' }} {{ k.one }}
-          </button>
-          <div class="picking">
-            <button
-              type="button"
-              class="link"
-              [disabled]="canGo().length === 0"
-              (click)="picks.set(canGo())"
-            >
-              Alles wat weg kan ({{ canGo().length }})
-            </button>
+          <div class="list-head">
+            <div class="segmented" role="group" aria-label="Soort gegevens">
+              @for (kind of LABEL_KINDS; track kind.kind) {
+                <button
+                  type="button"
+                  [class.on]="labelTab() === kind.kind"
+                  [attr.aria-pressed]="labelTab() === kind.kind"
+                  (click)="showLabels(kind.kind)"
+                >
+                  {{ kind.title }} <span class="muted">{{ labelsOf(kind.kind).length }}</span>
+                </button>
+              }
+            </div>
+            <div class="row">
+              @if (!picking()) {
+                <button type="button" (click)="editLabel(k.kind, null)">
+                  {{ k.kind === 'gates' || k.kind === 'steps' ? 'Nieuwe' : 'Nieuw' }} {{ k.one }}
+                </button>
+                <button type="button" class="start-picking" (click)="startPicking()">
+                  Verwijderen
+                </button>
+              } @else {
+                <button type="button" [disabled]="picks().length === 0" (click)="askRemovePicked()">
+                  Verwijderen ({{ picks().length }})
+                </button>
+                <button type="button" class="stop-picking" (click)="stopPicking(true)">
+                  Annuleren
+                </button>
+                <button
+                  type="button"
+                  class="link"
+                  [disabled]="canGo().length === 0"
+                  (click)="picks.set(canGo())"
+                >
+                  Alles wat weg kan ({{ canGo().length }})
+                </button>
+              }
+            </div>
           </div>
           <ul>
             @for (l of labelsOf(k.kind); track l.name) {
               <li>
-                <input
-                  type="checkbox"
-                  class="pick"
-                  [attr.data-pick]="k.kind + '/' + l.name"
-                  [attr.aria-label]="'Selecteer ' + (l.title || l.name)"
-                  [attr.aria-describedby]="l.usedBy ? 'why-' + l.name : null"
-                  [attr.title]="l.usedBy"
-                  [disabled]="!!l.usedBy"
-                  [checked]="picks().includes(l.name)"
-                  (change)="pick(l.name, $any($event.target).checked)"
-                />
+                @if (picking()) {
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    [attr.data-pick]="k.kind + '/' + l.name"
+                    [attr.aria-label]="'Selecteer ' + (l.title || l.name)"
+                    [attr.aria-describedby]="l.usedBy ? 'why-' + l.name : null"
+                    [attr.title]="l.usedBy"
+                    [disabled]="!!l.usedBy"
+                    [checked]="picks().includes(l.name)"
+                    (change)="pick(l.name, $any($event.target).checked)"
+                  />
+                }
                 <button
                   type="button"
                   class="item"
@@ -646,7 +668,7 @@
                   <span class="t">
                     {{ l.title || l.name }}
                     <span class="sub">{{ l.name }}</span>
-                    @if (l.usedBy) {
+                    @if (picking() && l.usedBy) {
                       <span class="why" [id]="'why-' + l.name" [title]="l.usedBy">{{
                         l.usedBy
                       }}</span>
@@ -698,14 +720,6 @@
               </li>
             }
           </ul>
-          @if (picks().length) {
-            <div class="picked" role="group" aria-label="Selectie">
-              <button type="button" class="danger" (click)="askRemovePicked()">
-                Verwijderen ({{ picks().length }})
-              </button>
-              <button type="button" class="link" (click)="picks.set([])">Selectie leegmaken</button>
-            </div>
-          }
         </aside>
 
         <section class="editor" aria-label="Gegevens bewerken">
@@ -810,7 +824,7 @@
             <p class="muted">
               Kies links een {{ labelKind(labelTab()).one }}, of maak een nieuwe. Perspectieven en
               principles zijn de labels van een policy; de gate is waar een policy getoetst wordt.
-              Wat nog in gebruik is, kan niet weg; links staat waardoor.
+              Wat nog in gebruik is, kan niet weg.
             </p>
           }
         </section>

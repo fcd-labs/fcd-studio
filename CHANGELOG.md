@@ -11,6 +11,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 
 ### Gewijzigd
+- Verwijderen valt niet op: één knop naast Nieuwe policy; de vakjes en de redenen verschijnen pas na een klik. De knoppen boven de lijst blijven in beeld bij scrollen.
 - `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md`.
 - Wat nog in gebruik is, kan niet meer weg, ook niet één voor één; een policy uit FCD-basis kan in een FCD-‹naam› niet weg, ook niet via een import.
 - `doc/changes/policy-schrijven.md`: de besluiten over stap, policy en gate, en een checklist om een policy te schrijven, met voorbeelden.
