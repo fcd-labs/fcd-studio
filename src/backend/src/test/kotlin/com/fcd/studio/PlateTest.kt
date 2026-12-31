@@ -98,6 +98,29 @@ class PlateTest {
     /** The title of a gate in the pipeline: it ends at its stop. */
     private fun stops(svg: String) = texts(svg).filter { it.size == 30 && it.anchor == "end" && !it.s.all(Char::isDigit) }
 
+    private fun balls(svg: String) = Regex("<circle class=\"step\".*?/>").findAll(svg).map { it.value }.toList()
+
+    @Test
+    fun `every gate has an arrow to its policies, and every row of gates has its policies right below it`() {
+        val svg = plate(withGates(7))
+        assertEquals(7, Regex("class=\"gate-link\"").findAll(svg).count())
+        val first = stops(svg).minOf { it.y }
+        val second = stops(svg).maxOf { it.y }
+        val headers = texts(svg).filter { "controleert" in it.s }.map { it.y }
+        assertEquals(4, headers.count { it > first && it < second })
+        assertEquals(3, headers.count { it > second })
+    }
+
+    @Test
+    fun `the balls of many steps before one gate do not touch each other`() {
+        val svg = plate(withGates(6, { if (it == 1) 20 else 1 }))
+        val circle = Regex("cx=\"([\\d.]+)\" cy=\"([\\d.]+)\" r=\"([\\d.]+)\"")
+        val all = balls(svg).map { b -> circle.find(b)!!.groupValues.drop(1).map { it.toDouble() } }
+        all.groupBy { it[1] }.values.forEach { line ->
+            line.sortedBy { it[0] }.zipWithNext { a, b -> assertTrue(a[0] + a[2] < b[0] - b[2], "$a touches $b") }
+        }
+    }
+
     @Test
     fun `five, seven and twelve gates are at most six next to each other and nothing overlaps`() {
         listOf(listOf(2), listOf(5), listOf(6), listOf(4, 3), listOf(6, 6), listOf(5, 4, 4)).forEach { rows ->
@@ -125,11 +148,15 @@ class PlateTest {
         fcd.pipeline!!.list("steps").forEachIndexed { i, n ->
             val label = fcd.find(Kind.Step, n)!!.label
             assertEquals(1, all.count { it == label }, label)
-            assertEquals(1, all.count { it.startsWith("Stap ${i + 1}. $label") }, label)
+            assertEquals(1, all.count { it.startsWith("Stap: $label") }, label)
+            // The number: on the line, at the name and on the policy (above that are the counts of the plate).
+            assertEquals(3, texts(svg).count { it.y > 300 && it.s == "${i + 1}" }, label)
         }
         assertEquals(0, all.count { it == "Later" })
         assertEquals(1, all.count { it.startsWith("Stap in de backlog: Later") })
-        assertTrue(all.any { it == "Stap 5. Stapnaam 1-1 · per container" }, all.filter { it.startsWith("Stap ") }.toString())
+        assertTrue(all.any { it == "Stap: Stapnaam 1-1 · per container" }, all.filter { it.startsWith("Stap ") }.toString())
+        // The ball of a step in the backlog is dashed and has no number.
+        assertEquals(1, balls(svg).count { "stroke-dasharray" in it })
         // The statement is only on the card of the policy.
         assertEquals(1, all.count { it == "Uitspraak 1 van gate 1 is waar" })
         assertFalse(all.contains("BACKLOG"))

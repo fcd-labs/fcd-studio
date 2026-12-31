@@ -25,8 +25,9 @@ import com.fcd.studio.model.PolicyView
 
 /**
  * The canvas of the Overzichtsplaat: one canvas for FCD-basis and every FCD-‹naam›, with other content.
- * A changed version of the basisplaat: the pipeline is a line with the gates as stops; the policies are sorted by step and gate,
- * with their explains; then the policies that are not applicable, which fold in and out in the plate itself.
+ * A changed version of the basisplaat: the pipeline is a line with the steps as numbered balls and the gates as stops. An arrow
+ * leads from each gate to its policies, with their explains; a policy has the ball of its step. Then the policies that are not
+ * applicable, which fold in and out in the plate itself.
  * Gone, as follows from the model: the column "Zonder quality gate", the separate labels "keuze" and steps without a policy.
  */
 class OverviewPlate(
@@ -63,8 +64,7 @@ class OverviewPlate(
     fun render(): String {
         var y = header()
         y = perspectives(y + 40)
-        y = pipeline(y + 40)
-        y = policies(y + 40)
+        y = pipelineAndPolicies(y + 40)
         y = findingsBlock(y)
         val closed = y
         y = notApplicable(y + 40)
@@ -149,7 +149,7 @@ class OverviewPlate(
 
     /**
      * A column of the plate: a gate with its steps in the pipeline and its policies. The pipeline and the policies have the
-     * same columns, so the policies of a gate are found below its stop. Without a gate: only in a preview, as a finding.
+     * same columns, so the arrow of a gate goes straight down to its policies. Without a gate: only in a preview, as a finding.
      */
     private data class Column(
         val gate: Doc?,
@@ -194,28 +194,76 @@ class OverviewPlate(
 
     private fun columnX(i: Int) = ax + 36 + i * (cw + cg)
 
-    /** The pipeline as a line from left to right; each gate is a stop at the end of its steps. */
-    private fun pipeline(top: Double): Double {
+    /** The pipeline and the policies in one block: each row of gates with its policies right below it. */
+    private fun pipelineAndPolicies(top: Double): Double {
         val bg = svg.mark()
-        svg.text(ax + 36, top + 62, "Pipeline", 36, true)
+        val label = "Pipeline en policies (${applicable.size})"
+        val x = ax + 36 + tw(label, 36, true) + 24
+        svg.text(ax + 36, top + 62, label, 36, true)
         svg.text(
-            ax + 36 + tw("Pipeline", 36, true) + 24,
+            x,
             top + 60,
-            "de stappen in volgorde; bij elke gate ga je pas verder als alles ervoor groen is",
+            "een bol op de lijn is een stap, met zijn nummer; op de policy staat de bol van zijn stap  ·  " +
+                "een ruit is een gate: je gaat pas verder als alles ervoor groen is",
             24,
             false,
             MUTED,
         )
-        var y = top + 100
+        svg.text(
+            x,
+            top + 96,
+            "P: het principle (het waarom)  ·  gekleurd: de perspectieven  ·  NORM: de policy is een norm  ·  " +
+                "gestippelde bol: de stap staat in de backlog" + if (owned) "  ·  met de explains" else "",
+            24,
+            false,
+            MUTED,
+        )
+        var y = top + 140
         columnRows.forEachIndexed { r, row ->
-            if (r > 0) y += 50
-            y = pipelineRow(row, y, first = r == 0)
+            if (r > 0) y += 60
+            y = policyRow(row, pipelineRow(row, y, first = r == 0))
         }
-        val h = y - top + 40
+        val h = y - top + 36
         svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
         return top + h
     }
 
+    /** The ball of a step, the same on the line and on the policy. Without a number: the step is in the backlog. */
+    private fun ball(
+        x: Double,
+        y: Double,
+        n: Int?,
+        r: Double = BALL,
+        off: Boolean = false,
+    ) {
+        val (fill, color) =
+            when {
+                n == null -> "#FFFFFF" to C_GAP
+                off -> "#FFFFFF" to MUTED
+                else -> STEP_FILL to C_STEP
+            }
+        val dash = if (n == null) " stroke-dasharray=\"6 5\"" else ""
+        svg.add(
+            "<circle class=\"step\" cx=\"${f(x)}\" cy=\"${f(y)}\" r=\"${f(r)}\" fill=\"$fill\" stroke=\"$color\" " +
+                "stroke-width=\"2.5\"$dash/>",
+        )
+        val size = minOf(24, r.toInt())
+        if (n != null) svg.text(x, y + size * 0.36, "$n", size, true, color, "middle")
+    }
+
+    /** Which steps are before a gate: "Stap 2 t/m 6", or only how many when they are spread over the pipeline. */
+    private fun range(steps: List<String>): String {
+        val n = steps.map { num.getValue(it) }
+        return when {
+            n.isEmpty() -> ""
+            n.size == 1 -> "Stap ${n.first()}"
+            n.last() - n.first() != n.size - 1 -> "${n.size} stappen"
+            n.size == 2 -> "Stap ${n.first()} en ${n.last()}"
+            else -> "Stap ${n.first()} t/m ${n.last()}"
+        }
+    }
+
+    /** The line with the steps and the gates; returns the top of the policies, where the arrows of the gates end. */
     private fun pipelineRow(
         row: List<Column>,
         top: Double,
@@ -223,24 +271,30 @@ class OverviewPlate(
     ): Double {
         val fs = 26
         val lh = 34
-        val titles = row.map { wrap(it.label, 30, true, cw - 24) }
-        val line = top + titles.maxOf { it.size } * 36 + 30
-        val end = columnX(row.lastIndex) + cw
+        val ranges = row.map { range(it.steps) }
+        val titles = row.mapIndexed { i, c -> wrap(c.label, 30, true, cw - tw(ranges[i], 24) - 40) }
+        val line = top + titles.maxOf { it.size } * 36 + 40
+        val end = columnX(row.lastIndex) + cw - GATE
         svg.rect(columnX(0), line - 3, end - columnX(0), 6.0, LINE)
-        if (!first) svg.add("<path d=\"M${f(columnX(0) - 4)},${f(line - 15)} l20,15 l-20,15 z\" fill=\"$INK\"/>")
-        var bottom = line + 60
+        if (!first) svg.add("<path d=\"M${f(columnX(0) - 14)},${f(line - 15)} l20,15 l-20,15 z\" fill=\"$INK\"/>")
+        var bottom = line + 80
         row.forEachIndexed { i, c ->
             val x = columnX(i)
             val right = x + cw
+            svg.text(x, line - 46, ranges[i], 24, false, MUTED)
             titles[i].forEachIndexed { k, t ->
-                svg.text(right, line - 38 - (titles[i].size - 1 - k) * 36, t, 30, true, if (c.gate == null) C_NORM else INK, "end")
+                svg.text(right, line - 46 - (titles[i].size - 1 - k) * 36, t, 30, true, if (c.gate == null) C_NORM else INK, "end")
             }
-            var y = line + 60
-            c.steps.forEach { n ->
+            // Many steps before one gate: the balls get closer and smaller, so they stay before the gate.
+            val gap = minOf(110.0, (cw - 2 * GATE - 60) / maxOf(1, c.steps.size))
+            val r = minOf(BALL, gap * 0.42)
+            var y = line + 80
+            c.steps.forEachIndexed { k, n ->
                 val st = stepsByName.getValue(n)
                 val off = notApplicable.any { it.name == st.text("policy") }
-                svg.text(x + 44, y, "${num[n]}", fs, true, MUTED, "end")
-                wrap(st.label + (if (off) " (niet van toepassing)" else ""), fs, false, cw - 90).forEach { l ->
+                ball(x + 36 + k * gap, line, num[n], r, off)
+                svg.text(x + 44, y, "${num[n]}", fs, true, if (off) MUTED else C_STEP, "end")
+                wrap(st.label + (if (off) " (niet van toepassing)" else ""), fs, false, cw - 120).forEach { l ->
                     svg.text(x + 60, y, l, fs, false, if (off) MUTED else INK)
                     y += lh
                 }
@@ -250,13 +304,15 @@ class OverviewPlate(
                 svg.text(x + 14, y, "stappen in de backlog", 22, false, C_GAP)
                 y += lh
             }
-            bottom = maxOf(bottom, y - 20)
+            bottom = maxOf(bottom, y)
         }
+        bottom += 20
         row.forEachIndexed { i, c ->
             if (c.gate == null) return@forEachIndexed
-            val right = columnX(i) + cw
-            svg.rect(right - 3, line, 6.0, bottom - line, INK)
-            svg.diamond(right, line, 22)
+            val gx = columnX(i) + cw - GATE
+            svg.rect(gx - 3, line, 6.0, bottom - 20 - line, INK)
+            svg.add("<path class=\"gate-link\" d=\"M${f(gx - 15)},${f(bottom - 24)} h30 l-15,22 z\" fill=\"$INK\"/>")
+            svg.diamond(gx, line, GATE.toInt())
         }
         return bottom
     }
@@ -276,16 +332,17 @@ class OverviewPlate(
         val iw = cw - 2 * pad
         val start = svg.size
         var yy = y + pad + 24
-        // The step first: its number leads from the pipeline to this policy.
+        // The step first: its ball leads from the pipeline to this policy.
         p.steps.forEach { n ->
             val st: Doc = stepsByName.getValue(n)
             val level = if (st.text("level") == "container") " · per container" else ""
-            val s = (if (n in num) "Stap ${num[n]}. ${st.label}" else "Stap in de backlog: ${st.label}") + level
-            wrap(s, 22, true, iw).forEach { l ->
-                if (draw) svg.text(x + pad, yy, l, 22, true, if (n in num) C_STEP else C_GAP)
-                yy += 28
+            val s = (if (n in num) "Stap: ${st.label}" else "Stap in de backlog: ${st.label}") + level
+            if (draw) ball(x + pad + BALL, yy + 2, num[n])
+            val ls = wrap(s, 22, true, iw - 2 * BALL - 14)
+            ls.forEachIndexed { k, l ->
+                if (draw) svg.text(x + pad + 2 * BALL + 14, yy + 10 + k * 28, l, 22, true, if (n in num) C_STEP else C_GAP)
             }
-            yy += 10
+            yy += ls.size * 28 + 34
         }
         // Badges: norm and explain, so an explain on a norm stands out.
         val badges = p.nonNegotiable || p.manual || (owned && p.compliance == Compliance.EXPLAIN.wire)
@@ -354,25 +411,6 @@ class OverviewPlate(
         return p.step?.let { all.indexOf(it) }?.takeIf { it >= 0 } ?: Int.MAX_VALUE
     }
 
-    private fun policies(top: Double): Double {
-        val bg = svg.mark()
-        val label = "Policies (${applicable.size})"
-        svg.text(ax + 36, top + 62, label, 36, true)
-        val sub =
-            "per gate, in de volgorde van de pipeline  ·  P: het principle (het waarom)  ·  " +
-                "gekleurd: de perspectieven  ·  NORM: de policy is een norm" +
-                if (owned) "  ·  met de explains" else ""
-        svg.text(ax + 36 + tw(label, 36, true) + 24, top + 60, sub, 24, false, MUTED)
-        var y = top + 120
-        columnRows.forEachIndexed { r, row ->
-            if (r > 0) y += cg
-            y = policyRow(row, y)
-        }
-        val h = y - top + 36
-        svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
-        return top + h
-    }
-
     private fun policyRow(
         row: List<Column>,
         top: Double,
@@ -383,9 +421,9 @@ class OverviewPlate(
             var y = top
             val hdr = svg.mark()
             svg.diamond(x + 26, y + 40)
-            val title = wrap(c.label, 30, true, cw - 130)
+            val count = if (c.policies.size == 1) "1 policy" else "${c.policies.size} policies"
+            val title = wrap(if (c.gate == null) "${c.label}: $count" else "${c.label} controleert $count", 30, true, cw - 70)
             title.forEachIndexed { k, l -> svg.text(x + 50, y + 49 + k * 36, l, 30, true) }
-            svg.text(x + cw - 20, y + 48, "${c.policies.size}", 30, true, MUTED, "end")
             y += (title.size - 1) * 36
             c.gate?.text("approver")?.let { svg.text(x + 20, y + 84, "goedkeurder (van vóór F10): $it", 20, false, MUTED) }
             y += 104
@@ -504,6 +542,11 @@ class OverviewPlate(
         /** More gates next to each other make the cards too narrow to read. */
         const val MAX_COLUMNS = 6
         private const val LINE = "#9AA3B0"
+        private const val STEP_FILL = "#DCE9F8"
+
+        /** The radius of the ball of a step, and of the stop of a gate. */
+        private const val BALL = 24.0
+        private const val GATE = 24.0
 
         /** Folds the policies that are not applicable in and out, when the plate is opened as SVG (not as an image). */
         const val SCRIPT =
