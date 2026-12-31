@@ -27,6 +27,10 @@ export interface Draft {
 }
 
 export const NEW = '__new__';
+/** The choice in the place of a gate: the policy holds in production, after the last gate. */
+export const PRODUCTION = '__production__';
+
+const gateOf = (p: PolicyState) => (p.production ? PRODUCTION : (p.gates[0] ?? ''));
 
 export function draftOf(p: PolicyState): Draft {
   return {
@@ -40,7 +44,7 @@ export function draftOf(p: PolicyState): Draft {
     newStepTitle: '',
     newStepLevel: 'subProduct',
     newStepAfter: '',
-    gate: p.gates[0] ?? '',
+    gate: gateOf(p),
     newGateName: '',
     newGateTitle: '',
     nonNegotiable: p.nonNegotiable,
@@ -63,6 +67,7 @@ export function emptyDraft(): Draft {
       perspectives: [],
       steps: [],
       gates: [],
+      production: false,
       nonNegotiable: false,
       manual: false,
       approver: null,
@@ -82,7 +87,7 @@ export function replacementDraft(p: PolicyState): Draft {
     ...emptyDraft(),
     principles: [...p.principles],
     perspectives: [...p.perspectives],
-    gate: p.gates[0] ?? '',
+    gate: gateOf(p),
     replaces: p.name,
   };
 }
@@ -105,7 +110,7 @@ export function toEdit(d: Draft, owned: boolean): PolicyEdit {
             after: d.newStepAfter || null,
           }
         : null,
-    gate: d.gate && d.gate !== NEW ? d.gate : null,
+    gate: d.gate && d.gate !== NEW && d.gate !== PRODUCTION ? d.gate : null,
     newGate:
       d.gate === NEW
         ? {
@@ -113,6 +118,7 @@ export function toEdit(d: Draft, owned: boolean): PolicyEdit {
             title: blank(d.newGateTitle) ? null : d.newGateTitle.trim(),
           }
         : null,
+    production: d.gate === PRODUCTION,
     nonNegotiable: d.nonNegotiable,
     manual: d.manual,
     approver: d.manual && !blank(d.approver) ? d.approver.trim() : null,
@@ -142,7 +148,7 @@ export function draftFindings(d: Draft, owned: boolean): string[] {
   if (!d.step) out.push('Precies één stap');
   if (d.step === NEW && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.newStepName))
     out.push('De nieuwe stap heeft een naam in kebab-case');
-  if (!d.gate) out.push('Precies één gate');
+  if (!d.gate) out.push('Precies één gate, of Productie');
   if (d.gate === NEW && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.newGateName))
     out.push('De nieuwe gate heeft een naam in kebab-case');
   if (owned && d.compliance !== 'comply') {
@@ -158,7 +164,7 @@ export function findingsOf(state: State, policy: string): Finding[] {
   return state.check.findings.filter((f) => f.policy === policy);
 }
 
-/** The policies per gate, in the order FCD-studio gives (F9: set by the owner, or derived); without a gate last. */
+/** The policies per gate, in the order FCD-studio gives (F9: set by the owner, or derived); then production, without a gate last. */
 export function byGate(state: State): { gate: string; title: string; policies: PolicyState[] }[] {
   const byName = new Map(state.policies.map((p) => [p.name, p]));
   const groups = state.gates.map((g) => ({
@@ -168,7 +174,14 @@ export function byGate(state: State): { gate: string; title: string; policies: P
       .map((n) => byName.get(n))
       .filter((p): p is PolicyState => !!p && p.gates.length === 1),
   }));
-  const rest = state.policies.filter((p) => p.gates.length !== 1);
+  groups.push({
+    gate: PRODUCTION,
+    title: 'Productie',
+    policies: state.production
+      .map((n) => byName.get(n))
+      .filter((p): p is PolicyState => !!p && p.gates.length === 0),
+  });
+  const rest = state.policies.filter((p) => p.gates.length !== (p.production ? 0 : 1));
   if (rest.length)
     groups.push({ gate: '', title: 'Zonder gate (of meer dan één)', policies: rest });
   return groups.filter((g) => g.policies.length > 0);

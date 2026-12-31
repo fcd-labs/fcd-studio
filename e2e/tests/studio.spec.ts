@@ -284,6 +284,30 @@ test('F9 Volgorde: gates en policies in volgorde zetten, de pipeline volgt', asy
   await expect(count(page, 'findings')).toHaveText('juist en volledig');
 });
 
+test('Productie: een policy geldt in productie, na de laatste gate', async ({ page, request }) => {
+  await openFcd(page, 'basis');
+  const before = await (await request.get('/api/v1/fcds/basis/yaml')).text();
+  await openPolicy(page, 'end-to-end-playwright');
+  await page.locator('select[name=gate]').selectOption({ label: 'Productie (geen gate)' });
+  await save(page);
+  await expect(count(page, 'findings')).toHaveText('juist en volledig');
+  const headings = page
+    .getByRole('complementary', { name: 'Policies' })
+    .getByRole('heading', { level: 3 });
+  await expect(headings.last()).toContainText('Productie');
+  expect(await (await request.get('/api/v1/fcds/basis/yaml')).text()).toMatch(
+    /production:\s+- end-to-end-playwright/,
+  );
+  const plate = await (await request.get('/api/v1/fcds/basis/preview/overview')).text();
+  expect(plate).toContain('In productie geldt 1 policy');
+
+  // And back to its gate, where it was the last one: the file as it was.
+  await page.locator('select[name=gate]').selectOption({ label: 'Uitrolgate' });
+  await save(page);
+  await expect(headings.last()).not.toContainText('Productie');
+  expect(await (await request.get('/api/v1/fcds/basis/yaml')).text()).toBe(before);
+});
+
 test('F10 Handmatig: een mens checkt, met een rol', async ({ page, request }) => {
   await openFcd(page, 'basis');
   await page.locator('[data-policy="unit-testing"]').click();

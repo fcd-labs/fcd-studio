@@ -140,6 +140,25 @@ class PlateTest {
     }
 
     @Test
+    fun `production is the last column, without a stop and without an arrow`() {
+        val before = withGates(5)
+        val name = "policy-1-2"
+        val step = "step-1-2"
+        val edit = TestKit.editOf(com.fcd.studio.model.PolicyView.of(before, before.find(Kind.Policy, name)!!))
+        val fcd = Edits.putPolicy(before, name, edit.copy(gate = null, production = true), create = false, owned = false)
+        val svg = plate(com.fcd.studio.model.Order.deriveSteps(fcd))
+        assertReadable(svg)
+        assertEquals("Productie", stops(svg).maxBy { it.right }.s)
+        assertEquals(5, Regex("class=\"gate-link\"").findAll(svg).count())
+        val all = texts(svg).map { it.s }
+        assertEquals(1, all.count { it == "In productie geldt 1 policy" })
+        assertEquals(1, all.count { it.startsWith("Stap: ${fcd.find(Kind.Step, step)!!.label}") })
+        assertFalse(all.any { "bevinding" in it })
+        // Without production the plate does not mention it.
+        assertFalse(plate(before).contains("Productie"))
+    }
+
+    @Test
     fun `every step is once in the pipeline and once at the top of its policy, the backlog only at its policy`() {
         var fcd = withGates(5)
         fcd = Edits.putStep(fcd, "step-1-2", "Later", "container", backlog = true, create = false)

@@ -42,7 +42,7 @@ object Exchange {
                 docs += g.with("policies", g.list("policies").filter { it in names })
             }
         }
-        fcd.pipeline?.let { docs += it }
+        fcd.pipeline?.let { p -> docs += p.with("production", fcd.production().filter { it in names }.ifEmpty { null }) }
         return Fcd(docs.distinctBy { it.key })
     }
 
@@ -138,6 +138,7 @@ object Exchange {
                     perspectives = view.perspectives,
                     step = step,
                     gate = gate,
+                    production = view.production,
                     nonNegotiable = view.nonNegotiable,
                     manual = view.manual,
                     approver = view.approver,

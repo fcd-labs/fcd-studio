@@ -79,6 +79,57 @@ class BasisTest {
         assertEquals(before + "database-postgresql", policies("deploy"))
     }
 
+    /** The policy holds in production, after the last gate; everything else stays as it is. */
+    private fun inProduction(
+        fcd: com.fcd.studio.model.Fcd,
+        name: String,
+    ) = Edits.putPolicy(
+        fcd,
+        name,
+        TestKit.editOf(view(fcd, name)).copy(gate = null, production = true),
+        create = false,
+        owned = false,
+    )
+
+    @Test
+    fun `a policy that holds in production has no gate, and its step comes after those of the last gate`() {
+        var fcd = inProduction(TestKit.fixtureBasis(), "unit-testing")
+        fcd = FcdYaml.parse(FcdYaml.write(fcd, "fcd-basis.fcd.yaml")).fcd
+        assertEquals(listOf("unit-testing"), fcd.production())
+        assertTrue(fcd.of(Kind.QualityGate).none { "unit-testing" in it.list("policies") })
+        assertNull(fcd.find(Kind.Step, "unit-tests")!!.text("gate"))
+        assertEquals("unit-tests", fcd.pipeline!!.list("steps").last())
+        assertTrue(checker.check(fcd, false).ok, checker.check(fcd, false).findings.toString())
+
+        // The order within production, also after saving; another name follows, and a removed policy is gone.
+        fcd = inProduction(fcd, "no-secrets")
+        fcd = Edits.movePolicy(fcd, "no-secrets", up = true)
+        assertEquals(listOf("no-secrets", "unit-testing"), inProduction(fcd, "no-secrets").production())
+        assertEquals(listOf("no-secrets", "units"), Edits.renamePolicy(fcd, "unit-testing", "units").production())
+        assertEquals(listOf("unit-testing"), Edits.deletePolicy(fcd, "no-secrets").production())
+
+        // Back to a gate: production is empty again, and not in the file.
+        fcd = Edits.deletePolicy(fcd, "no-secrets")
+        val back = TestKit.editOf(view(fcd, "unit-testing")).copy(gate = "code", production = false)
+        fcd = Edits.putPolicy(fcd, "unit-testing", back, create = false, owned = false)
+        assertEquals(listOf("code"), view(fcd, "unit-testing").gates)
+        assertFalse(FcdYaml.write(fcd, "fcd-basis.fcd.yaml").contains("production"))
+    }
+
+    @Test
+    fun `a policy has a gate or holds in production, not both and not neither`() {
+        val fcd = TestKit.fixtureBasis()
+        val both = TestKit.editOf(view(fcd, "unit-testing")).copy(production = true)
+        assertFailsWith<EditError> { Edits.putPolicy(fcd, "unit-testing", both, create = false, owned = false) }
+        val gateRule = { f: com.fcd.studio.model.Fcd -> checker.check(f, false).findings.filter { it.rule == Rules.POLICY_GATE } }
+        val written = fcd.put(fcd.pipeline!!.with("production", listOf("unit-testing")))
+        assertEquals(listOf("unit-testing"), gateRule(written).map { it.policy })
+        val neither = both.copy(gate = null, production = false)
+        assertEquals(1, gateRule(Edits.putPolicy(fcd, "unit-testing", neither, create = false, owned = false)).size)
+        val unknown = fcd.put(fcd.pipeline!!.with("production", listOf("nope")))
+        assertTrue(checker.check(unknown, false).findings.any { it.rule == Rules.REFERENCE })
+    }
+
     @Test
     fun `S1 a new policy with a new step and a new gate, and perspectives and principles added and removed`() {
         var fcd = TestKit.fixtureBasis()

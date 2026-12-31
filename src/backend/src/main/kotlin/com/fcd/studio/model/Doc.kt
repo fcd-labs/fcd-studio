@@ -45,7 +45,7 @@ val FIELD_ORDER: Map<Kind, List<String>> =
                 "open",
             ),
         Kind.QualityGate to listOf("policies", "beforeSteps", "decidedBy", "approver", "afterSteps"),
-        Kind.Pipeline to listOf("gates", "steps", "backlog"),
+        Kind.Pipeline to listOf("gates", "production", "steps", "backlog"),
         Kind.Step to listOf("level", "policy", "gate", "status", "after"),
         Kind.Explanation to listOf("policy", "reason", "decidedBy", "until"),
     )
@@ -152,6 +152,10 @@ data class Fcd(
 
     val factory: Doc? get() = of(Kind.Factory).firstOrNull()
     val pipeline: Doc? get() = of(Kind.Pipeline).firstOrNull()
+
+    /** The policies that hold in production, in their order: after the last gate, so without a gate. */
+    fun production(): List<String> = pipeline?.list("production").orEmpty()
+
     val version: String? get() = factory?.text("version")
     val basisVersion: String? get() = factory?.text("basisVersion")
 

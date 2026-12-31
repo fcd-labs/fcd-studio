@@ -149,13 +149,15 @@ class OverviewPlate(
 
     /**
      * A column of the plate: a gate with its steps in the pipeline and its policies. The pipeline and the policies have the
-     * same columns, so the arrow of a gate goes straight down to its policies. Without a gate: only in a preview, as a finding.
+     * same columns, so the arrow of a gate goes straight down to its policies. Production is the last column: no gate, since
+     * a gate decides whether you may go on. The other column without a gate is only in a preview, as a finding.
      */
     private data class Column(
         val gate: Doc?,
         val label: String,
         val steps: List<String>,
         val policies: List<PolicyView>,
+        val production: Boolean = false,
     )
 
     private val columns: List<Column> by lazy {
@@ -172,9 +174,14 @@ class OverviewPlate(
                         applicable.filter { it.gate == g.name }.sortedBy { rank[it.name] ?: Int.MAX_VALUE },
                     )
                 }
-        val loose = order.filter { stepsByName.getValue(it).text("gate") !in gateTitle }
+        val inProduction = fcd.production().mapNotNull { n -> applicable.find { it.name == n && it.gates.isEmpty() } }
+        val (last, loose) =
+            order
+                .filter { stepsByName.getValue(it).text("gate") !in gateTitle }
+                .partition { stepsByName.getValue(it).text("policy") in fcd.production() }
+        val production = Column(null, "Productie", last, inProduction, production = true)
         val rest = Column(null, "Zonder gate (bevinding)", loose, withoutGate())
-        (perGate + rest).filter { it.steps.isNotEmpty() || it.policies.isNotEmpty() }
+        (perGate + production + rest).filter { it.steps.isNotEmpty() || it.policies.isNotEmpty() }
     }
 
     /** At most [MAX_COLUMNS] gates next to each other, divided as evenly as possible: 7 gates become 4 and 3. */
@@ -204,7 +211,8 @@ class OverviewPlate(
             x,
             top + 60,
             "een bol op de lijn is een stap, met zijn nummer; op de policy staat de bol van zijn stap  ·  " +
-                "een ruit is een gate: je gaat pas verder als alles ervoor groen is",
+                "een ruit is een gate: je gaat pas verder als alles ervoor groen is" +
+                if (columns.any { it.production }) "  ·  Productie heeft geen gate: daar ben je al" else "",
             24,
             false,
             MUTED,
@@ -283,7 +291,7 @@ class OverviewPlate(
             val right = x + cw
             svg.text(x, line - 46, ranges[i], 24, false, MUTED)
             titles[i].forEachIndexed { k, t ->
-                svg.text(right, line - 46 - (titles[i].size - 1 - k) * 36, t, 30, true, if (c.gate == null) C_NORM else INK, "end")
+                svg.text(right, line - 46 - (titles[i].size - 1 - k) * 36, t, 30, true, if (c.gate == null && !c.production) C_NORM else INK, "end")
             }
             // Many steps before one gate: the balls get closer and smaller, so they stay before the gate.
             val gap = minOf(110.0, (cw - 2 * GATE - 60) / maxOf(1, c.steps.size))
@@ -420,10 +428,16 @@ class OverviewPlate(
             val x = columnX(i)
             var y = top
             val hdr = svg.mark()
-            svg.diamond(x + 26, y + 40)
+            if (!c.production) svg.diamond(x + 26, y + 40)
             val count = if (c.policies.size == 1) "1 policy" else "${c.policies.size} policies"
-            val title = wrap(if (c.gate == null) "${c.label}: $count" else "${c.label} controleert $count", 30, true, cw - 70)
-            title.forEachIndexed { k, l -> svg.text(x + 50, y + 49 + k * 36, l, 30, true) }
+            val header =
+                when {
+                    c.production -> "In productie ${if (c.policies.size == 1) "geldt" else "gelden"} $count"
+                    c.gate == null -> "${c.label}: $count"
+                    else -> "${c.label} controleert $count"
+                }
+            val title = wrap(header, 30, true, cw - 70)
+            title.forEachIndexed { k, l -> svg.text(x + if (c.production) 20 else 50, y + 49 + k * 36, l, 30, true) }
             y += (title.size - 1) * 36
             c.gate?.text("approver")?.let { svg.text(x + 20, y + 84, "goedkeurder (van vóór F10): $it", 20, false, MUTED) }
             y += 104
@@ -438,7 +452,7 @@ class OverviewPlate(
     private fun withoutGate(): List<PolicyView> {
         if (findings == null) return emptyList()
         val known = gates.map { it.name }.toSet()
-        return applicable.filter { it.gate == null || it.gate !in known }.sortedBy { stepIndex(it) }
+        return applicable.filter { !it.production && (it.gate == null || it.gate !in known) }.sortedBy { stepIndex(it) }
     }
 
     /** Only in a preview: what is wrong, per rule, so the plate shows why it cannot be generated yet. */

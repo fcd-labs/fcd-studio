@@ -57,6 +57,7 @@ class TestKit(
                 perspectives = v.perspectives,
                 step = v.step,
                 gate = v.gate,
+                production = v.production,
                 nonNegotiable = v.nonNegotiable,
                 compliance = v.compliance,
                 explanation = v.explanation,

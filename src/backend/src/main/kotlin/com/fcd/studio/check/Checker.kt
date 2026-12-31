@@ -68,7 +68,7 @@ object Rules {
             POLICY_PRINCIPLE to "Elke policy heeft minstens één principle",
             POLICY_PERSPECTIVE to "Elke policy heeft minstens één perspectief",
             POLICY_STEP to "Elke policy heeft precies één stap",
-            POLICY_GATE to "Elke policy heeft precies één gate",
+            POLICY_GATE to "Elke policy heeft precies één gate, of geldt in productie",
             STEP_POLICY to "Elke stap hoort bij precies één policy",
             REFERENCE to "Alles verwijst alleen naar wat bestaat",
             GATE to "Een gate is een groep policies, niet meer en niet minder (blokkeert niet)",
@@ -185,8 +185,13 @@ class Checker {
                 }
             }
             val inGates = gates.filter { p.name in it.list("policies") }
+            val production = p.name in fcd.production()
             when {
-                inGates.isEmpty() -> {
+                production && inGates.isNotEmpty() -> {
+                    f += Finding(Rules.POLICY_GATE, key, "${p.label}: geldt in productie en heeft ook een gate", p.name)
+                }
+
+                inGates.isEmpty() && !production -> {
                     f += Finding(Rules.POLICY_GATE, key, "${p.label}: geen gate", p.name)
                 }
 
@@ -265,6 +270,7 @@ class Checker {
         fcd.of(Kind.Pipeline).forEach { p ->
             ref(p, "steps", Kind.Step, p.list("steps"))
             ref(p, "backlog", Kind.Step, p.list("backlog"))
+            ref(p, "production", Kind.Policy, p.list("production"))
         }
         fcd.of(Kind.Explanation).forEach { e -> ref(e, "policy", Kind.Policy, listOfNotNull(e.text("policy")), e.text("policy")) }
     }

@@ -221,7 +221,9 @@
                     >
                       <button
                         type="button"
-                        title="Eerder in de gate"
+                        [title]="
+                          g.gate === PRODUCTION ? 'Eerder in Productie' : 'Eerder in de gate'
+                        "
                         aria-label="Eerder"
                         [attr.data-move]="'policies/' + p.name + '/up'"
                         [disabled]="$first"
@@ -231,7 +233,7 @@
                       </button>
                       <button
                         type="button"
-                        title="Later in de gate"
+                        [title]="g.gate === PRODUCTION ? 'Later in Productie' : 'Later in de gate'"
                         aria-label="Later"
                         [attr.data-move]="'policies/' + p.name + '/down'"
                         [disabled]="$last"
@@ -346,12 +348,13 @@
                 </select>
               </label>
               <label
-                >Gate (precies één)
+                >Gate (precies één, of Productie)
                 <select name="gate" [ngModel]="d.gate" (ngModelChange)="patch({ gate: $event })">
                   <option value="">— geen —</option>
                   @for (g of s.gates; track g.name) {
                     <option [value]="g.name">{{ g.title ?? g.name }}</option>
                   }
+                  <option [value]="PRODUCTION">Productie (geen gate)</option>
                   <option [value]="NEW">Nieuwe gate…</option>
                 </select>
               </label>
@@ -569,7 +572,14 @@
                 <p>
                   <strong>Stap</strong>, hoe het gebeurt:
                   {{ p.steps.length ? stepTitle(p.steps[0]) : '—' }}. <strong>Gate</strong>, waar
-                  het wel of niet door mag: {{ p.gates.length ? title(s.gates, p.gates[0]) : '—' }}.
+                  het wel of niet door mag:
+                  {{
+                    p.gates.length
+                      ? title(s.gates, p.gates[0])
+                      : p.production
+                        ? 'geen, deze policy geldt in productie'
+                        : '—'
+                  }}.
                 </p>
                 <p>
                   <strong>Norm</strong>:
@@ -926,7 +936,8 @@
                       @for (x of p.properties; track x.property) {
                         @if (x.before || x.after) {
                           <div>
-                            <strong>{{ x.property }}</strong>: <del>{{ x.before }}</del> →
+                            <strong>{{ x.property }}</strong
+                            >: <del>{{ x.before }}</del> →
                             <ins>{{ x.after }}</ins>
                           </div>
                         }
@@ -1070,7 +1081,8 @@
                     @for (x of c.properties; track x.property) {
                       @if (x.before || x.after) {
                         <div>
-                          <strong>{{ x.property }}</strong>: <del>{{ x.before }}</del> →
+                          <strong>{{ x.property }}</strong
+                          >: <del>{{ x.before }}</del> →
                           <ins>{{ x.after }}</ins>
                         </div>
                       }

@@ -169,6 +169,7 @@ class StudioService(
                         "usedBy" to usedBy(it),
                     )
                 },
+            "production" to fcd.production(),
             "orderSet" to Order.explicit(fcd),
             "steps" to
                 fcd.stepsInOrder().map {
@@ -191,6 +192,7 @@ class StudioService(
                         "perspectives" to v.perspectives,
                         "steps" to v.steps,
                         "gates" to v.gates,
+                        "production" to v.production,
                         "nonNegotiable" to v.nonNegotiable,
                         "manual" to v.manual,
                         "approver" to v.approver,

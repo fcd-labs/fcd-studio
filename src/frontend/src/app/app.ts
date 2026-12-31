@@ -7,6 +7,7 @@ import {
   COMPLIANCE_LABEL,
   Draft,
   NEW,
+  PRODUCTION,
   Removable,
   bump,
   byGate,
@@ -53,6 +54,7 @@ export class App implements OnInit {
   private api = inject(StudioApi);
 
   readonly NEW = NEW;
+  readonly PRODUCTION = PRODUCTION;
   readonly CHANGE_LABEL = CHANGE_LABEL;
   readonly COMPLIANCE_LABEL = COMPLIANCE_LABEL;
   readonly COMPLIANCES: Compliance[] = ['comply', 'explain', 'not-applicable'];

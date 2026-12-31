@@ -35,6 +35,8 @@ data class PolicyEdit(
     val newStep: NewStep? = null,
     val gate: String? = null,
     val newGate: NewGate? = null,
+    /** Holds in production, after the last gate: then without a gate. */
+    val production: Boolean = false,
     val nonNegotiable: Boolean = false,
     val manual: Boolean = false,
     val approver: String? = null,
@@ -73,7 +75,11 @@ object Edits {
         if (!create && existing == null) throw EditError("policy '$name' bestaat niet")
         val compliance =
             Compliance.of(edit.compliance) ?: throw EditError("onbekende keuze '${edit.compliance}' (comply, explain of not-applicable)")
-        var out = fcd
+        if (edit.production && (edit.gate != null || edit.newGate != null)) {
+            throw EditError("een policy heeft een gate of geldt in productie, niet allebei")
+        }
+        // The order becomes explicit, so the steps of production come after those of the last gate.
+        var out = if (edit.production) Order.materialize(fcd) else fcd
 
         var policy = (existing ?: newDoc(Kind.Policy, name, null)).copyWith(title = edit.title?.trim()?.takeIf { it.isNotEmpty() })
         policy = policy.with("principles", edit.principles.distinct()).with("perspectives", edit.perspectives.distinct())
@@ -110,6 +116,7 @@ object Edits {
                     else -> d.with("policies", policies + name)
                 }
             }
+        out = inProduction(out) { list -> if (!edit.production) list - name else if (name in list) list else list + name }
 
         val step = edit.newStep?.name ?: edit.step
         if (step != null && out.find(Kind.Step, step) == null) throw EditError("stap '$step' bestaat niet")
@@ -138,12 +145,22 @@ object Edits {
         return out
     }
 
+    /** Changes the policies that hold in production; an empty list is not written. */
+    private fun inProduction(
+        fcd: Fcd,
+        change: (List<String>) -> List<String>,
+    ): Fcd {
+        val pipeline = fcd.pipeline ?: return fcd
+        val list = change(fcd.production())
+        return if (list == fcd.production()) fcd else fcd.put(pipeline.with("production", list.ifEmpty { null }))
+    }
+
     fun deletePolicy(
         fcd: Fcd,
         name: String,
     ): Fcd {
         if (fcd.find(Kind.Policy, name) == null) throw EditError("policy '$name' bestaat niet")
-        return removeExplanations(fcd.remove(Kind.Policy, name), name).map { d ->
+        return removeExplanations(inProduction(fcd.remove(Kind.Policy, name)) { it - name }, name).map { d ->
             when (d.kind) {
                 Kind.Step -> if (d.text("policy") == name) d.with("policy", null) else d
                 Kind.QualityGate -> d.with("policies", d.list("policies").filterNot { it == name })
@@ -337,7 +354,7 @@ object Edits {
         if (fcd.find(Kind.Policy, from) == null) throw EditError("policy '$from' bestaat niet")
         if (from == to) return fcd
         if (fcd.find(Kind.Policy, to) != null) throw EditError("policy '$to' bestaat al")
-        return fcd.map { d ->
+        return inProduction(fcd) { list -> list.map { if (it == from) to else it } }.map { d ->
             when {
                 d.kind == Kind.Policy && d.name == from -> {
                     renamed(d, to)
@@ -387,7 +404,7 @@ object Edits {
         return out.put(out.pipeline!!.with("gates", order))
     }
 
-    /** F9: a policy one place earlier ([up]) or later within its gate; the pipeline follows. */
+    /** F9: a policy one place earlier ([up]) or later within its gate, or within production; the pipeline follows. */
     fun movePolicy(
         fcd: Fcd,
         name: String,
@@ -395,15 +412,23 @@ object Edits {
     ): Fcd {
         if (fcd.find(Kind.Policy, name) == null) throw EditError("policy '$name' bestaat niet")
         val out = Order.materialize(fcd)
+        if (name in out.production()) return inProduction(out) { moved(it, name, up) }
         val gate =
             out.of(Kind.QualityGate).singleOrNull { name in it.list("policies") }
                 ?: throw EditError("policy '$name' heeft geen gate: zet hem eerst in een gate")
-        val order = gate.list("policies").toMutableList()
+        return out.put(gate.with("policies", moved(gate.list("policies"), name, up)))
+    }
+
+    private fun moved(
+        list: List<String>,
+        name: String,
+        up: Boolean,
+    ): List<String> {
+        val order = list.toMutableList()
         val i = order.indexOf(name)
         val j = if (up) i - 1 else i + 1
-        if (j !in order.indices) return out
-        order[i] = order[j].also { order[j] = order[i] }
-        return out.put(gate.with("policies", order))
+        if (j in order.indices) order[i] = order[j].also { order[j] = order[i] }
+        return order
     }
 
     /** The Factory: what the FCD is, with its version (and the version of FCD-basis it is based on). */

@@ -2,6 +2,100 @@
 
 Analyses en overwegingen bij FCD-basis. Recente eerst. Een analyse is nog geen besluit; dat staat er apart bij.
 
+## 2026-12-31: juistheid van de policies, en twee omgevingen
+
+Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.
+
+Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daarom zijn de policies naast de code van FCD-pipeline gelegd.
+
+**Juistheid**
+
+1. Bouwen stond na de Integratietests, terwijl die de gebouwde images gebruiken. Bouwen staat nu eerst.
+2. "De integratietests draaien tegen PostgreSQL" is nu "Alle integratietests slagen": een falende test draait ook, en `sk-bestellen` gebruikt geen PostgreSQL.
+3. De Contracttest controleert of een contract verandert zonder te breken, niet of de provider zich eraan houdt. Hij heeft nu een eigen policy; de provider-policy heeft een eigen stap in de Bouwgate.
+4. FCD-pipeline slaat kwetsbaarheden zonder oplossing over. Dat staat nu in de policy.
+5. Stappen die FCD-pipeline niet als stap kent, staan in de backlog.
+
+**Omgevingen**
+
+- FCD-basis heeft er twee, zoals een startup: Test/Acceptatie en Productie.
+- **Een gate staat vóór wat komt** (sim007): hij beslist of je verder mag. De Acceptatiegate zegt of het werkt op Test/Acceptatie, de Releasegate of het naar productie mag.
+- In productie gelden ook policies, maar daar staat geen gate: je bent er al. Is er een niet waar, dan herstel je of zet je de vorige versie terug.
+- Een enterprise voegt per extra omgeving een gate toe, met eigen policies.
+- Dezelfde controle op twee omgevingen zijn twee policies, zoals het FCD-model zegt. De gezondheidscontrole staat er dus twee keer in.
+- "Met docker-compose" is vervallen: dat is een keuze van de omgeving.
+
+**Nog open**
+
+- FCD-pipeline kent één omgeving. Releasen zet een versietag en brengt nog niets naar productie. Bouwen, Deployen en Releasen controleren hun policy nog niet.
+- "95% binnen 1 seconde" zegt niet bij welke drukte.
+
+| Gate | Stap | Policy | Perspectieven |
+|---|---|---|---|
+| Goedkeuring | Scopecontrole (backlog) | Elke wijziging verwijst naar de intent of doc/changes/ | Kwaliteit, Domein |
+| Codegate | Unittests | Alle unittests slagen | Testen |
+| Codegate | Testdekking (backlog) | De testdekking is minstens 80% | Testen, Kwaliteit |
+| Codegate | Statische controle | De statische controle vindt geen lintfouten | Kwaliteit |
+| Codegate | ESLint (backlog) | De frontendcode voldoet aan de ESLint-regels | Kwaliteit |
+| Codegate | Contracttest | Een contract breekt alleen met een nieuwe major-versie | Architectuur, Testen |
+| Codegate | Consumer-contracttest (backlog) | De consumer gebruikt de API zoals het OpenAPI-contract zegt | Architectuur, Testen |
+| Codegate | Versiecontrole (backlog) | Elke versie volgt semantic versioning en staat alleen in versions.env | Continuous Delivery |
+| Bouwgate | Bouwen | Elk image is herleidbaar tot de commit waaruit het is gebouwd | Continuous Delivery, Operations |
+| Bouwgate | Integratietests | Alle integratietests slagen | Testen, Architectuur |
+| Bouwgate | Provider-contracttest (backlog) | De provider voldoet aan het OpenAPI-contract | Architectuur, Testen |
+| Securitygate | Kwetsbaarheden | De images en libraries bevatten geen kritieke of hoge kwetsbaarheden waarvoor een oplossing bestaat | Security |
+| Securitygate | Geheimen | De code bevat geen geheimen | Security |
+| Securitygate | Configuratie | De configuratie bevat geen kritieke of hoge bevindingen | Security, Operations |
+| Securitygate | Versheid | Elke library loopt hoogstens één major-versie achter | Security, Kwaliteit |
+| Securitygate | SBOM en licenties | Elke library in de SBOM heeft een toegestane licentie | Security |
+| Acceptatiegate | Deployen | Elk image op Test/Acceptatie is hetzelfde als het image dat is gebouwd en gescand | Continuous Delivery, Security |
+| Acceptatiegate | Gezondheidscontrole (backlog) | Het hele subproduct is gezond op Test/Acceptatie | Architectuur, Operations |
+| Acceptatiegate | End-to-end tests | De end-to-end tests slagen in Playwright, met stubs voor keuken, bar en kassa | Testen, Domein |
+| Acceptatiegate | DAST (backlog) | De draaiende applicatie heeft geen hoge of kritieke bevindingen in de DAST-scan | Security, Testen |
+| Acceptatiegate | Performancetests (backlog) | 95% van de verzoeken krijgt binnen 1 seconde antwoord | Testen, Operations |
+| Acceptatiegate | Exploratory test (backlog) | Een tester heeft exploratory getest | Testen, Domein |
+| Releasegate | Terugzettest (backlog) | De vorige versie is terug te zetten | Operations, Continuous Delivery |
+| Releasegate | Zichtbaarheidscontrole (backlog) | Elke uitgevoerde stap en gate is zichtbaar in FCD-dashboard | Operations, Team |
+| Releasegate | Akkoord | De product owner keurt goed vóór het releasen | Team, Continuous Delivery |
+| Productie (geen gate) | Releasen | Elk image in productie is hetzelfde als het image dat is goedgekeurd | Continuous Delivery, Security |
+| Productie (geen gate) | Gezondheidscontrole productie (backlog) | Het hele subproduct is gezond in productie | Operations |
+| Productie (geen gate) | Dagelijkse scan (backlog) | Elk image in productie is hoogstens een dag geleden gescand op kwetsbaarheden | Security, Operations |
+
+## 2026-12-31: de perspectieven van FCD-basis
+
+Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.
+
+- Perspectieven zijn belangrijk: ze laten zien waar nog geen policy is, en van welke kant iemand kijkt. Een perspectief zonder policy blijft daarom staan; een principle zonder policy niet.
+- **Agile/DevOps** (people en process) en **AI** gelden overal. Ze staan op de plaat, maar worden niet per policy ingevuld.
+- **Security** heeft prioriteit: een eigen gate, en ook twee policies bij de Uitrolgate.
+- Hoogstens twee perspectieven per policy (eigen keuze van Claude).
+- Nog open: Operations heeft geen policy over logging, monitoring of terugrollen.
+
+| Gate | Policy | Perspectieven |
+|---|---|---|
+| Goedkeuring | Elke wijziging verwijst naar de intent of doc/changes/ | Kwaliteit, Domein |
+| Codegate | Alle unittests slagen | Testen |
+| Codegate | De testdekking is minstens 80% | Testen, Kwaliteit |
+| Codegate | De statische controle vindt geen lintfouten | Kwaliteit |
+| Codegate | De frontendcode voldoet aan de ESLint-regels | Kwaliteit |
+| Codegate | De provider voldoet aan het OpenAPI-contract | Architectuur, Testen |
+| Codegate | De consumer gebruikt de API zoals het OpenAPI-contract zegt | Architectuur, Testen |
+| Codegate | Elke versie volgt semantic versioning en staat alleen in versions.env | Continuous Delivery |
+| Bouwgate | De integratietests draaien tegen PostgreSQL | Testen, Architectuur |
+| Bouwgate | Elk image is herleidbaar tot de commit waaruit het is gebouwd | Continuous Delivery, Operations |
+| Securitygate | De images en libraries bevatten geen kritieke of hoge kwetsbaarheden | Security |
+| Securitygate | De code bevat geen geheimen | Security |
+| Securitygate | De configuratie bevat geen kritieke of hoge bevindingen | Security, Operations |
+| Securitygate | Elke library loopt hoogstens één major-versie achter | Security, Kwaliteit |
+| Securitygate | Elke library in de SBOM heeft een toegestane licentie | Security |
+| Uitrolgate | Het hele subproduct staat gezond met docker-compose | Architectuur, Operations |
+| Uitrolgate | Elk uitgerold image is hetzelfde als het image dat is gebouwd en gescand | Continuous Delivery, Security |
+| Uitrolgate | De end-to-end tests slagen in Playwright, met stubs voor keuken, bar en kassa | Testen, Domein |
+| Uitrolgate | De draaiende applicatie heeft geen hoge of kritieke bevindingen in de DAST-scan | Security, Testen |
+| Uitrolgate | 95% van de verzoeken krijgt binnen 1 seconde antwoord | Testen, Operations |
+| Uitrolgate | Een tester heeft exploratory getest | Testen, Domein |
+| Uitrolgate | De product owner keurt goed vóór het releasen | Team, Continuous Delivery |
+
 ## 2026-12-31: de principles van FCD-basis 0.1.0
 
 Status: **besloten door sim007: voorstel 2** (16 principles). Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.

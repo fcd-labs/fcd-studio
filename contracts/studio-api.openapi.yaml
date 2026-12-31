@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: FCD-studio API
-  version: 0.3.0
+  version: 0.4.0
   description: >-
     Contract first: the API between studio-frontend and studio-backend. The frontend reaches it under /api
     (nginx passes /api/v1/... to /v1/... of the backend). No login (no IAM): only on 127.0.0.1.
@@ -268,7 +268,7 @@ paths:
   /v1/fcds/{id}/policies/{name}/move:
     parameters: [{ $ref: '#/components/parameters/Id' }, { $ref: '#/components/parameters/Name' }]
     post:
-      summary: F9, a policy one place earlier (up) or later (down) within its gate; the steps of the pipeline follow
+      summary: F9, a policy one place earlier (up) or later (down) within its gate or production; the steps of the pipeline follow
       operationId: movePolicy
       requestBody: { $ref: '#/components/requestBodies/Move' }
       responses:
@@ -505,6 +505,7 @@ components:
           properties:
             name: { $ref: '#/components/schemas/Name' }
             title: { type: [string, 'null'] }
+        production: { type: boolean, description: 'Holds in production, after the last gate; then without a gate' }
         nonNegotiable: { type: boolean, description: The norm (S8) }
         manual: { type: boolean, description: 'F10: a human checks; the pipeline waits' }
         approver: { type: [string, 'null'], description: 'F10: who checks a manual policy (a role)' }
@@ -534,6 +535,7 @@ components:
         perspectives: { type: array, items: { type: string } }
         steps: { type: array, items: { type: string } }
         gates: { type: array, items: { type: string } }
+        production: { type: boolean, description: 'Holds in production, after the last gate' }
         nonNegotiable: { type: boolean }
         compliance: { enum: [comply, explain, not-applicable] }
         explanation: { oneOf: [{ $ref: '#/components/schemas/Explain' }, { type: 'null' }] }
@@ -564,6 +566,7 @@ components:
           type: array
           description: The gates in their order (F9), each with its policies in their order
           items: { $ref: '#/components/schemas/Item' }
+        production: { type: array, items: { type: string }, description: 'The policies that hold in production, in their order' }
         orderSet: { type: boolean, description: 'F9: someone set the order; the steps of the pipeline follow from it' }
         steps: { type: array, items: { $ref: '#/components/schemas/Item' } }
         policies: { type: array, items: { $ref: '#/components/schemas/PolicyState' } }

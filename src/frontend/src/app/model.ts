@@ -24,6 +24,8 @@ export interface PolicyState {
   perspectives: string[];
   steps: string[];
   gates: string[];
+  /** Holds in production: after the last gate, so without a gate. */
+  production: boolean;
   nonNegotiable: boolean;
   /** F10: a human checks; the pipeline waits. */
   manual: boolean;
@@ -114,6 +116,8 @@ export interface State {
   principles: Label[];
   /** The gates in their order (F9), each with its policies in their order. */
   gates: Gate[];
+  /** The policies that hold in production, in their order. */
+  production: string[];
   /** F9: someone set the order; the steps of the pipeline follow from it. */
   orderSet: boolean;
   steps: StepState[];
@@ -132,6 +136,7 @@ export interface PolicyEdit {
   newStep: { name: string; title: string | null; level: string; after: string | null } | null;
   gate: string | null;
   newGate: { name: string; title: string | null } | null;
+  production: boolean;
   nonNegotiable: boolean;
   /** F10: a human checks; the pipeline waits. */
   manual: boolean;

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/fcd-labs/fcd-studio/contracts/fcd.schema.json",
   "title": "The output contract fcd/v0: what FCD-pipeline and FCD-dashboard read from a .fcd.yaml",
-  "x-version": "0.2.0",
+  "x-version": "0.3.0",
   "description": "One schema per YAML document. The files of a FCD: fcd/fcd-<name>.fcd.yaml (Factory, Perspective, Principle, Policy, QualityGate, Pipeline, Step, Explanation), fcd/pipeline-<name>.fcd.yaml (Environment), fcd/dashboard-<name>.fcd.yaml (Dashboard). The file of the product, such as sk-bestellen.fcd.yaml, holds Product, SubProduct, Container and Contract; FCD-studio does not change it. The view is the policy: via the policy FCD-pipeline and FCD-dashboard find the step, the gate and the explain. FCD-pipeline reads Policy, Step, QualityGate, Explanation, Pipeline, Contract, Environment, Factory, SubProduct and Dashboard. FCD-dashboard reads Policy, Step, QualityGate, Explanation, Pipeline, Dashboard, Factory, Product, SubProduct and Container. Neither reads Principle or Perspective. Nothing runs in production: the contract may still change.",
   "type": "object",
   "required": [
@@ -339,7 +339,7 @@
     },
     "policy": {
       "type": "object",
-      "description": "The core and the view: an explicit statement, with the choice in it (\"De data staat in PostgreSQL\"). One or more principles, one or more perspectives, exactly one step (Step.policy) and exactly one gate (QualityGate.policies). Comply or explain happens only on a policy.",
+      "description": "The core and the view: an explicit statement, with the choice in it (\"De data staat in PostgreSQL\"). One or more principles, one or more perspectives, exactly one step (Step.policy) and exactly one gate (QualityGate.policies), or it holds in production (Pipeline.production). Comply or explain happens only on a policy.",
       "required": [
         "principles",
         "perspectives"
@@ -439,6 +439,10 @@
         "gates": {
           "$ref": "#/$defs/names",
           "description": "The order of the quality gates, set in FCD-studio. When present, FCD-studio derives the order of the steps from it: per gate, the steps of its policies in the order of QualityGate.policies."
+        },
+        "production": {
+          "$ref": "#/$defs/names",
+          "description": "The policies that hold in production, in their order: after the last gate, so without a gate. Their steps come last in the pipeline."
         },
         "steps": {
           "$ref": "#/$defs/names"

@@ -57,8 +57,9 @@ object Order {
         val backlog = pipeline.list("backlog").toSet()
         val position = fcd.stepsInOrder().withIndex().associate { (i, s) -> s.name to i }
         val ordered = mutableListOf<String>()
-        gates(fcd).forEach { g ->
-            g.list("policies").forEach { p ->
+        // Production comes after the last gate.
+        (gates(fcd).map { it.list("policies") } + listOf(fcd.production())).forEach { policies ->
+            policies.forEach { p ->
                 fcd
                     .of(Kind.Step)
                     .filter { it.text("policy") == p && it.name !in backlog && it.name !in ordered }

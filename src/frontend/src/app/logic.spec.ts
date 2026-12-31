@@ -7,6 +7,7 @@ import {
   emptyDraft,
   gitCommands,
   goesAlong,
+  PRODUCTION,
   removable,
   replacementDraft,
   toEdit,
@@ -20,6 +21,7 @@ const policy = (over: Partial<PolicyState> = {}): PolicyState => ({
   perspectives: ['testing'],
   steps: ['unit-tests'],
   gates: ['code'],
+  production: false,
   nonNegotiable: true,
   manual: false,
   approver: null,
@@ -158,8 +160,10 @@ describe('logic of the policy view', () => {
         { name: 'deploy', title: 'Uitrolgate', policies: ['e2e', 'no-secrets'] },
         { name: 'code', title: 'Codegate', policies: ['unit-testing'] },
       ],
+      production: ['healthy'],
       steps: [],
       policies: [
+        policy({ name: 'healthy', gates: [], production: true }),
         policy({ name: 'no-secrets', gates: ['deploy'] }),
         policy({ name: 'e2e', steps: ['e2e'], gates: ['deploy'] }),
         policy(),
@@ -167,7 +171,19 @@ describe('logic of the policy view', () => {
       ],
     } as unknown as State;
     const groups = byGate(state);
-    expect(groups.map((g) => g.gate)).toEqual(['deploy', 'code', '']);
+    expect(groups.map((g) => g.gate)).toEqual(['deploy', 'code', PRODUCTION, '']);
     expect(groups[0].policies.map((p) => p.name)).toEqual(['e2e', 'no-secrets']);
+    expect(groups[3].policies.map((p) => p.name)).toEqual(['x']);
+  });
+
+  it('Production in the place of a gate: the policy has no gate', () => {
+    const d = draftOf(policy({ gates: [], production: true }));
+    expect(d.gate).toBe(PRODUCTION);
+    expect(draftFindings(d, false)).toEqual([]);
+    expect(toEdit(d, false)).toMatchObject({ gate: null, newGate: null, production: true });
+    expect(toEdit({ ...d, gate: 'code' }, false)).toMatchObject({
+      gate: 'code',
+      production: false,
+    });
   });
 });
