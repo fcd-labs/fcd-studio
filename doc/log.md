@@ -25,6 +25,12 @@ Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daar
 - Dezelfde controle op twee omgevingen zijn twee policies, zoals het FCD-model zegt. De gezondheidscontrole staat er dus twee keer in.
 - "Met docker-compose" is vervallen: dat is een keuze van de omgeving.
 
+**De cirkel** (sim007: de nieuwe intent mist)
+
+- De cirkel is intent, delivery, product, leren en weer intent. De nieuwe intent is geen gate aan het eind, maar de eerste: wat productie leert, begint weer vooraan.
+- Goedkeuring heet nu Intentgate: mag deze intent gebouwd worden? Nieuw daar: elke intent heeft een persona, een objective en een key result.
+- Nieuw in Productie: elk key result van de intent is gemeten. Dat is valideren: is product gelijk aan intent? Beide horen bij het nieuwe principle "Meet of het product de intent waarmaakt".
+
 **Nog open**
 
 - FCD-pipeline kent één omgeving. Releasen zet een versietag en brengt nog niets naar productie. Bouwen, Deployen en Releasen controleren hun policy nog niet.
@@ -32,7 +38,8 @@ Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daar
 
 | Gate | Stap | Policy | Perspectieven |
 |---|---|---|---|
-| Goedkeuring | Scopecontrole (backlog) | Elke wijziging verwijst naar de intent of doc/changes/ | Kwaliteit, Domein |
+| Intentgate | Intentcontrole (backlog) | Elke intent heeft een persona, een objective en een key result | Domein, Team |
+| Intentgate | Scopecontrole (backlog) | Elke wijziging verwijst naar de intent of doc/changes/ | Kwaliteit, Domein |
 | Codegate | Unittests | Alle unittests slagen | Testen |
 | Codegate | Testdekking (backlog) | De testdekking is minstens 80% | Testen, Kwaliteit |
 | Codegate | Statische controle | De statische controle vindt geen lintfouten | Kwaliteit |
@@ -60,6 +67,7 @@ Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daar
 | Productie (geen gate) | Releasen | Elk image in productie is hetzelfde als het image dat is goedgekeurd | Continuous Delivery, Security |
 | Productie (geen gate) | Gezondheidscontrole productie (backlog) | Het hele subproduct is gezond in productie | Operations |
 | Productie (geen gate) | Dagelijkse scan (backlog) | Elk image in productie is hoogstens een dag geleden gescand op kwetsbaarheden | Security, Operations |
+| Productie (geen gate) | Meten (backlog) | Elk key result van de intent is gemeten | Domein, Kwaliteit |
 
 ## 2026-12-31: de perspectieven van FCD-basis
 

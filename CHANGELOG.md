@@ -13,7 +13,8 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - Favicon van FCD (besluit sim007): een lichtgele tegel met de cirkel in vier tinten blauw (intentie, delivery, product, leren) en in het midden het product, een groen cadeau met een rode strik. Klein: `favicon.svg`; groot: `fcd-icoon.svg`. Het standaardicoon van Angular is weg. Het icoon staat ook in de kop van FCD-studio en op de Overzichtsplaat en de Checkplaat.
 
 ### Gewijzigd
-- **De pipeline op de Overzichtsplaat** is een lijn met de stappen als genummerde bollen en de gates als stop. Een pijl loopt van elke gate naar zijn policies, en op elke policy staat de bol van zijn stap; een stap in de backlog heeft een gestippelde bol zonder nummer. Hoogstens zes gates naast elkaar, daarna een tweede rij; lange namen breken af (wijziging `doc/changes/pipeline-op-de-plaat.md`).
+- **De Overzichtsplaat is liggend en rond**: zes gates en Productie op één regel, en een pijl "leren → nieuwe intent" van Productie terug naar het begin (wijziging `doc/changes/plaat-is-de-cirkel.md`).
+- **De pipeline op de Overzichtsplaat** is een lijn met de stappen als genummerde bollen en de gates als stop. Een pijl loopt van elke gate naar zijn policies, en op elke policy staat de bol van zijn stap; een stap in de backlog heeft een gestippelde bol zonder nummer. Hoogstens zeven kolommen naast elkaar, daarna een tweede rij; lange namen breken af (wijziging `doc/changes/pipeline-op-de-plaat.md`).
 - Verwijderen valt niet op: één knop naast Nieuwe policy; de vakjes en de redenen verschijnen pas na een klik. De knoppen boven de lijst blijven in beeld bij scrollen.
 - `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md`.
 - Wat nog in gebruik is, kan niet meer weg, ook niet één voor één; een policy uit FCD-basis kan in een FCD-‹naam› niet weg, ook niet via een import.

@@ -24,4 +24,4 @@ Een gate beslist of je verder mag. Een policy zoals "Het hele subproduct is gezo
 
 - De naam `production` en de plek bij de Pipeline.
 - Kies je Productie voor een policy, dan ligt de volgorde van de gates vast zoals hij op dat moment te zien is. Alleen zo staan de stappen van Productie zeker achteraan.
-- Productie telt mee als kolom op de plaat (hoogstens zes naast elkaar), niet als gate.
+- Productie telt mee als kolom op de plaat (hoogstens zeven naast elkaar), niet als gate.

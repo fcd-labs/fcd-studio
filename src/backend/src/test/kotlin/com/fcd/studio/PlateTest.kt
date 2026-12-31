@@ -89,7 +89,7 @@ class PlateTest {
     private fun assertReadable(svg: String) {
         val all = texts(svg)
         assertTrue(all.size > 20)
-        all.forEach { assertTrue(it.left >= 60 && it.right <= 3780, "outside the plate: $it") }
+        all.forEach { assertTrue(it.left >= 60 && it.right <= OverviewPlate.WIDTH - 60, "outside the plate: $it") }
         all.groupBy { it.y }.values.forEach { line ->
             line.sortedBy { it.left }.zipWithNext { a, b -> assertTrue(a.right <= b.left, "'${a.s}' runs into '${b.s}'") }
         }
@@ -102,13 +102,13 @@ class PlateTest {
 
     @Test
     fun `every gate has an arrow to its policies, and every row of gates has its policies right below it`() {
-        val svg = plate(withGates(7))
-        assertEquals(7, Regex("class=\"gate-link\"").findAll(svg).count())
+        val svg = plate(withGates(8))
+        assertEquals(8, Regex("class=\"gate-link\"").findAll(svg).count())
         val first = stops(svg).minOf { it.y }
         val second = stops(svg).maxOf { it.y }
         val headers = texts(svg).filter { "controleert" in it.s }.map { it.y }
         assertEquals(4, headers.count { it > first && it < second })
-        assertEquals(3, headers.count { it > second })
+        assertEquals(4, headers.count { it > second })
     }
 
     @Test
@@ -122,8 +122,8 @@ class PlateTest {
     }
 
     @Test
-    fun `five, seven and twelve gates are at most six next to each other and nothing overlaps`() {
-        listOf(listOf(2), listOf(5), listOf(6), listOf(4, 3), listOf(6, 6), listOf(5, 4, 4)).forEach { rows ->
+    fun `many gates are at most seven next to each other and nothing overlaps`() {
+        listOf(listOf(2), listOf(5), listOf(7), listOf(4, 4), listOf(6, 6), listOf(5, 5, 5)).forEach { rows ->
             val n = rows.sum()
             val svg = plate(withGates(n))
             assertReadable(svg)
@@ -154,8 +154,15 @@ class PlateTest {
         assertEquals(1, all.count { it == "In productie geldt 1 policy" })
         assertEquals(1, all.count { it.startsWith("Stap: ${fcd.find(Kind.Step, step)!!.label}") })
         assertFalse(all.any { "bevinding" in it })
-        // Without production the plate does not mention it.
+        // The circle: from production back to the start, once, and also with a second row.
+        assertEquals(1, all.count { it == "leren  →  nieuwe intent" })
+        val path = Regex("class=\"circle\" d=\"M([\\d.]+),([\\d.]+) V([\\d.]+) H([\\d.]+) V([\\d.]+)").find(svg)!!.groupValues.drop(1)
+        val (x, from, under, left, start) = path.map { it.toDouble() }
+        assertTrue(left < x && start < from && from < under)
+        assertTrue(texts(svg).filter { "Uitspraak" in it.s }.all { it.y < under })
+        // Without production the plate does not mention it, and there is no circle.
         assertFalse(plate(before).contains("Productie"))
+        assertFalse(plate(before).contains("class=\"circle\""))
     }
 
     @Test

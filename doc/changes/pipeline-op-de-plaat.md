@@ -15,7 +15,7 @@ Alle stappen stonden op één rij, met onder elke stap de uitspraak van de polic
 - De uitspraken staan alleen nog op de kaarten. Een stap in de backlog staat alleen op zijn kaart, met een gestippelde bol zonder nummer.
 - "Per container" staat op de kaart, achter de stap.
 - Een gate van vóór F10 staat niet meer los tussen de stappen.
-- **Meer gates**: hoogstens zes naast elkaar. Daarna een volgende rij, zo gelijk mogelijk verdeeld (zeven gates: vier en drie); een pijl aan het begin laat zien dat de lijn doorloopt. Elke rij heeft zijn policies er direct onder, zodat de pijlen geen andere rij kruisen.
+- **Meer gates**: hoogstens zeven naast elkaar (zie [plaat-is-de-cirkel.md](plaat-is-de-cirkel.md)). Daarna een volgende rij, zo gelijk mogelijk verdeeld (acht gates: vier en vier); een pijl aan het begin laat zien dat de lijn doorloopt. Elke rij heeft zijn policies er direct onder, zodat de pijlen geen andere rij kruisen.
 - Een lange naam breekt af, zo nodig midden in een woord.
 
 ## Nog niet: stappen tegelijk
@@ -24,7 +24,7 @@ Stappen kunnen ook tegelijk draaien. Het model kent nu alleen een vaste volgorde
 
 ## Eigen invullingen van de bouwer (ter beoordeling)
 
-- De grens van zes gates.
+- De grens van zeven kolommen.
 - Bij veel stappen voor één gate worden de bollen kleiner en staan ze dichter op elkaar.
 - Staan de stappen van een gate verspreid in de pipeline, dan staat er hoeveel het er zijn ("3 stappen").
 - De link is alleen te zien, niet te klikken: klikken werkt niet als de plaat als afbeelding op een site staat.

@@ -20,5 +20,6 @@ Nu in `doc/changes/`:
 - [meerdere-verwijderen.md](meerdere-verwijderen.md): meerdere policies of andere stamdata tegelijk verwijderen; wat in gebruik is, kan niet weg.
 - [pipeline-op-de-plaat.md](pipeline-op-de-plaat.md): de pipeline op de Overzichtsplaat als lijn met stappen en gates, verbonden met de policies; ook met veel gates en policies leesbaar.
 - [productie-na-de-gates.md](productie-na-de-gates.md): een policy kan in productie gelden, na de laatste gate en dus zonder gate.
+- [plaat-is-de-cirkel.md](plaat-is-de-cirkel.md): de Overzichtsplaat liggend op één regel, met de pijl van Productie terug naar de nieuwe intent.
 - [policy-schrijven.md](policy-schrijven.md): stap, policy en gate (besluiten van sim007) en een checklist om een policy te schrijven, met voorbeelden.
 - [wijzigingen-pipeline-en-dashboard.md](wijzigingen-pipeline-en-dashboard.md): wat het outputcontract `fcd/v0` vraagt van FCD-pipeline en FCD-dashboard. Voorgesteld, niet uitgevoerd.

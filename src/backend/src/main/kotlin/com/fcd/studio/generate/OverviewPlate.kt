@@ -38,7 +38,7 @@ class OverviewPlate(
     /** A preview from the concept: drawn even when it is not right and complete, with what is wrong. Not written. */
     private val findings: List<Finding>? = null,
 ) {
-    private val w = 3840
+    private val w = WIDTH
     private val ax = 60.0
     private val aw = w - 120.0
     private val svg = Svg()
@@ -184,7 +184,7 @@ class OverviewPlate(
         (perGate + production + rest).filter { it.steps.isNotEmpty() || it.policies.isNotEmpty() }
     }
 
-    /** At most [MAX_COLUMNS] gates next to each other, divided as evenly as possible: 7 gates become 4 and 3. */
+    /** At most [MAX_COLUMNS] gates next to each other, divided as evenly as possible: 8 gates become 4 and 4. */
     private val columnRows: List<List<Column>> by lazy {
         val rows = (columns.size + MAX_COLUMNS - 1) / MAX_COLUMNS
         var from = 0
@@ -231,10 +231,36 @@ class OverviewPlate(
             if (r > 0) y += 60
             y = policyRow(row, pipelineRow(row, y, first = r == 0))
         }
+        y = circle(y)
         val h = y - top + 36
         svg.set(bg, rectString(ax, top, aw, h, "#FFFFFF", 24))
         return top + h
     }
+
+    /**
+     * The circle of FCD: intent, delivery, product, learning, and intent again. What production teaches, goes from there under
+     * the policies and along the left side, back to the start of the pipeline. Only with policies in production.
+     */
+    private fun circle(top: Double): Double {
+        val (x, from) = production ?: return top
+        val y = top + 50
+        val left = ax + 14
+        svg.add(
+            "<path class=\"circle\" d=\"M${f(x)},${f(from)} V${f(y)} H${f(left)} V${f(start)} H${f(columnX(0) - 12)}\" " +
+                "fill=\"none\" stroke=\"$C_STEP\" stroke-width=\"6\" stroke-linejoin=\"round\"/>",
+        )
+        svg.add("<path d=\"M${f(columnX(0) - 14)},${f(start - 15)} l20,15 l-20,15 z\" fill=\"$C_STEP\"/>")
+        val label = "leren  →  nieuwe intent"
+        val lw = tw(label, 30, true) + 48
+        val lx = (left + x) / 2
+        svg.add(rectString(lx - lw / 2, y - 28, lw, 56.0, "#FFFFFF", 28, C_STEP, 3.0))
+        svg.text(lx, y + 10, label, 30, true, C_STEP, "middle")
+        return y + 30
+    }
+
+    /** Where the circle leaves production (x, y), and where it comes back: the start of the line of the pipeline. */
+    private var production: Pair<Double, Double>? = null
+    private var start = 0.0
 
     /** The ball of a step, the same on the line and on the policy. Without a number: the step is in the backlog. */
     private fun ball(
@@ -284,6 +310,7 @@ class OverviewPlate(
         val line = top + titles.maxOf { it.size } * 36 + 40
         val end = columnX(row.lastIndex) + cw - GATE
         svg.rect(columnX(0), line - 3, end - columnX(0), 6.0, LINE)
+        if (first) start = line
         if (!first) svg.add("<path d=\"M${f(columnX(0) - 14)},${f(line - 15)} l20,15 l-20,15 z\" fill=\"$INK\"/>")
         var bottom = line + 80
         row.forEachIndexed { i, c ->
@@ -443,6 +470,7 @@ class OverviewPlate(
             y += 104
             c.policies.forEach { p -> y += card(p, x + 12, y, cw - 24, true) + 18 }
             svg.set(hdr, rectString(x, top, cw, y - top, BG, 18))
+            if (c.production) production = x + cw / 2 to y
             bottom = maxOf(bottom, y)
         }
         return bottom
@@ -553,8 +581,11 @@ class OverviewPlate(
     }
 
     companion object {
-        /** More gates next to each other make the cards too narrow to read. */
-        const val MAX_COLUMNS = 6
+        /** Landscape: six gates and production next to each other fit on one A4 or A3. */
+        const val WIDTH = 5200
+
+        /** More columns next to each other make the cards too narrow to read. */
+        const val MAX_COLUMNS = 7
         private const val LINE = "#9AA3B0"
         private const val STEP_FILL = "#DCE9F8"
 
@@ -568,6 +599,6 @@ class OverviewPlate(
                 "t=document.getElementById('nvt-toggle');if(!g||!t)return;t.addEventListener('click',function(){" +
                 "var open=g.style.display==='none';g.style.display=open?'':'none';" +
                 "var h=open?s.getAttribute('data-h-open'):s.getAttribute('data-h-closed');" +
-                "s.setAttribute('height',h);s.setAttribute('viewBox','0 0 3840 '+h);});})();]]></script>"
+                "s.setAttribute('height',h);s.setAttribute('viewBox','0 0 $WIDTH '+h);});})();]]></script>"
     }
 }
