@@ -7,7 +7,7 @@ kind: Factory
 metadata:
   name: fcd-basis
 spec:
-  version: 0.1.0
+  version: 0.2.0
 ---
 apiVersion: fcd/v0
 kind: Perspective
@@ -26,8 +26,6 @@ kind: Perspective
 metadata:
   name: agile-devops
   title: Agile/DevOps
-spec:
-  description: Kan bij elke policy horen
 ---
 apiVersion: fcd/v0
 kind: Perspective
@@ -70,8 +68,6 @@ kind: Perspective
 metadata:
   name: ai
   title: AI
-spec:
-  description: Kan bij elke policy horen
 ---
 apiVersion: fcd/v0
 kind: Perspective
@@ -87,63 +83,28 @@ kind: Principle
 metadata:
   name: automated-testing
 spec:
-  statement: "Geautomatiseerd testen, behalve exploratory"
+  statement: Test automatisch wat automatisch kan
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: manual-testing
 spec:
-  statement: Handmatige test
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: tdd
-spec:
-  statement: Test-driven development (TDD)
+  statement: Een mens test wat je niet kunt automatiseren
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: shift-left
 spec:
-  statement: Shift left
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: test-once-run-many
-spec:
-  statement: "Test once, run many"
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: shift-right
-spec:
-  statement: Shift right
+  statement: "Shift left: vind fouten zo vroeg mogelijk"
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: contract-first
 spec:
-  statement: Contract first
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: datamodel-first
-spec:
-  statement: Datamodel first
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: layered-structure
-spec:
-  statement: Opbouw in lagen
+  statement: "Contract first: eerst de afspraak, dan de code"
 ---
 apiVersion: fcd/v0
 kind: Principle
@@ -151,20 +112,6 @@ metadata:
   name: deployable-unit
 spec:
   statement: Het subproduct is de eenheid van deployment
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: subproduct-version
-spec:
-  statement: Het subproduct heeft een eigen versie
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: stubs
-spec:
-  statement: Stubs zijn losse containers
 ---
 apiVersion: fcd/v0
 kind: Principle
@@ -178,77 +125,35 @@ kind: Principle
 metadata:
   name: build-once-deploy-many
 spec:
-  statement: "Build once, deploy many"
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: containerization
-spec:
-  statement: Containerization
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: kubernetes
-spec:
-  statement: Kubernetes
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: environments
-spec:
-  statement: "Omgevingen: OTAP"
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: gitops
-spec:
-  statement: GitOps
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: automate-everything
-spec:
-  statement: Automate everything
+  statement: "Build once, deploy many: wat je test, is wat je uitrolt"
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: single-source-of-truth
 spec:
-  statement: Single source of truth
+  statement: "Single source of truth: alles staat op één plek"
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: everything-as-code
 spec:
-  statement: Everything as code
----
-apiVersion: fcd/v0
-kind: Principle
-metadata:
-  name: declarative
-spec:
-  statement: Declarative
+  statement: "Everything as code: alles staat in git"
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: secure-by-default
 spec:
-  statement: Secure by default
+  statement: "Secure by default: veilig is de standaard"
 ---
 apiVersion: fcd/v0
 kind: Principle
 metadata:
   name: secure-supply-chain
 spec:
-  statement: Secure supply chain
+  statement: "Secure supply chain: ken en controleer wat je van anderen gebruikt"
 ---
 apiVersion: fcd/v0
 kind: Principle
@@ -267,9 +172,44 @@ spec:
 apiVersion: fcd/v0
 kind: Principle
 metadata:
-  name: language
+  name: production-like
 spec:
-  statement: "Taal: bestanden Nederlands, code Engels"
+  statement: Test waar het op productie lijkt
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: whole-before-release
+spec:
+  statement: Test het geheel vóór de release
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: artifact-version
+spec:
+  statement: Elk artefact heeft een versie
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: observability
+spec:
+  statement: "Wat je niet ziet, kun je niet bijsturen"
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: always-back
+spec:
+  statement: Je kunt altijd terug
+---
+apiVersion: fcd/v0
+kind: Principle
+metadata:
+  name: measure-the-intent
+spec:
+  statement: Meet of het product de intent waarmaakt
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -286,12 +226,14 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: integration-testing
-  title: De integratietests draaien tegen PostgreSQL
+  title: Alle integratietests slagen
 spec:
   principles:
     - automated-testing
+    - production-like
   perspectives:
     - testing
+    - architecture
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -301,8 +243,10 @@ metadata:
 spec:
   principles:
     - automated-testing
+    - whole-before-release
   perspectives:
     - testing
+    - domain
   decisions:
     - Playwright
 ---
@@ -314,8 +258,10 @@ metadata:
 spec:
   principles:
     - manual-testing
+    - whole-before-release
   perspectives:
     - testing
+    - domain
   manual: true
   approver: tester
 ---
@@ -346,14 +292,15 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: whole-subproduct-compose
-  title: Het hele subproduct staat gezond met docker-compose
+  name: whole-subproduct-healthy
+  title: Het hele subproduct is gezond op Test/Acceptatie
 spec:
   principles:
     - deployable-unit
+    - whole-before-release
   perspectives:
     - architecture
-    - continuous-delivery
+    - operations
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -362,7 +309,8 @@ metadata:
   title: Elke versie volgt semantic versioning en staat alleen in versions.env
 spec:
   principles:
-    - subproduct-version
+    - artifact-version
+    - single-source-of-truth
   perspectives:
     - continuous-delivery
 ---
@@ -374,8 +322,11 @@ metadata:
 spec:
   principles:
     - build-once-deploy-many
+    - everything-as-code
+    - artifact-version
   perspectives:
     - continuous-delivery
+    - operations
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -398,12 +349,13 @@ spec:
     - secure-by-default
   perspectives:
     - security
+    - operations
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: no-critical-high-vulnerabilities
-  title: De images en libraries bevatten geen kritieke of hoge kwetsbaarheden
+  title: De images en libraries bevatten geen kritieke of hoge kwetsbaarheden waarvoor een oplossing bestaat
 spec:
   principles:
     - secure-supply-chain
@@ -420,6 +372,7 @@ spec:
     - secure-supply-chain
   perspectives:
     - security
+    - quality
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -431,7 +384,6 @@ spec:
     - secure-supply-chain
   perspectives:
     - security
-    - quality
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -455,9 +407,10 @@ metadata:
 spec:
   principles:
     - out-of-scope
+    - single-source-of-truth
   perspectives:
     - quality
-    - ai
+    - domain
   manual: true
   approver: product owner
 ---
@@ -503,8 +456,10 @@ metadata:
 spec:
   principles:
     - secure-by-default
+    - whole-before-release
   perspectives:
     - security
+    - testing
 ---
 apiVersion: fcd/v0
 kind: Policy
@@ -514,31 +469,123 @@ metadata:
 spec:
   principles:
     - automated-testing
+    - whole-before-release
   perspectives:
     - testing
-    - quality
+    - operations
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: deployed-image-is-built-image
-  title: Elk uitgerold image is hetzelfde als het image dat is gebouwd en gescand
+  title: Elk image op Test/Acceptatie is hetzelfde als het image dat is gebouwd en gescand
 spec:
   principles:
     - build-once-deploy-many
+    - only-way-to-production
   perspectives:
+    - continuous-delivery
+    - security
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: contract-breaks-only-with-major
+  title: Een contract breekt alleen met een nieuwe major-versie
+spec:
+  principles:
+    - contract-first
+  perspectives:
+    - architecture
+    - testing
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: previous-version-restorable
+  title: De vorige versie is terug te zetten
+spec:
+  principles:
+    - always-back
+  perspectives:
+    - operations
     - continuous-delivery
 ---
 apiVersion: fcd/v0
-kind: QualityGate
+kind: Policy
 metadata:
-  name: human
-  title: Goedkeuring
+  name: production-image-is-approved-image
+  title: Elk image in productie is hetzelfde als het image dat is goedgekeurd
 spec:
-  policies:
-    - out-of-scope-open
-  afterSteps:
-    - scope-check
+  principles:
+    - build-once-deploy-many
+    - only-way-to-production
+  perspectives:
+    - continuous-delivery
+    - security
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: production-healthy
+  title: Het hele subproduct is gezond in productie
+spec:
+  principles:
+    - deployable-unit
+    - observability
+  perspectives:
+    - operations
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: pipeline-visible
+  title: Elke uitgevoerde stap en gate is zichtbaar in FCD-dashboard
+spec:
+  principles:
+    - observability
+  perspectives:
+    - operations
+    - team
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: production-images-scanned-daily
+  title: Elk image in productie is hoogstens een dag geleden gescand op kwetsbaarheden
+spec:
+  principles:
+    - secure-supply-chain
+  perspectives:
+    - security
+    - operations
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: intent-complete
+  title: "Elke intent heeft een persona, een objective en een key result"
+spec:
+  principles:
+    - out-of-scope
+    - measure-the-intent
+  perspectives:
+    - domain
+    - team
+  manual: true
+  approver: product owner
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: key-results-measured
+  title: Elk key result van de intent is gemeten
+spec:
+  principles:
+    - measure-the-intent
+  perspectives:
+    - domain
+    - quality
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -551,14 +598,13 @@ spec:
     - test-coverage
     - static-check-lint
     - frontend-eslint
-    - contract-test-provider
+    - contract-breaks-only-with-major
     - contract-test-consumer
     - semantic-versioning
   afterSteps:
     - unit-tests
     - static-check
     - contract-test
-    - version-check
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -567,11 +613,12 @@ metadata:
   title: Bouwgate
 spec:
   policies:
-    - integration-testing
     - image-traceable-to-commit
+    - integration-testing
+    - contract-test-provider
   afterSteps:
-    - integration-tests
     - build
+    - integration-tests
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -596,22 +643,41 @@ apiVersion: fcd/v0
 kind: QualityGate
 metadata:
   name: deploy
-  title: Uitrolgate
+  title: Acceptatiegate
 spec:
   policies:
-    - whole-subproduct-compose
     - deployed-image-is-built-image
+    - whole-subproduct-healthy
     - end-to-end-testing
     - dast-clean
     - response-time
     - exploratory-testing
-    - product-owner-approves-release
   afterSteps:
     - deploy
-    - image-check
     - end-to-end-tests
-    - exploratory-test
-    - release
+---
+apiVersion: fcd/v0
+kind: QualityGate
+metadata:
+  name: release
+  title: Releasegate
+spec:
+  policies:
+    - previous-version-restorable
+    - pipeline-visible
+    - product-owner-approves-release
+  afterSteps:
+    - approval
+---
+apiVersion: fcd/v0
+kind: QualityGate
+metadata:
+  name: intent
+  title: Intentgate
+spec:
+  policies:
+    - intent-complete
+    - out-of-scope-open
 ---
 apiVersion: fcd/v0
 kind: Pipeline
@@ -620,28 +686,31 @@ metadata:
   title: Pipeline
 spec:
   gates:
-    - human
+    - intent
     - code
     - build
     - security
     - deploy
+    - release
+  production:
+    - production-image-is-approved-image
+    - production-healthy
+    - production-images-scanned-daily
+    - key-results-measured
   steps:
-    - scope-check
     - unit-tests
     - static-check
     - contract-test
-    - version-check
-    - integration-tests
     - build
+    - integration-tests
     - vulnerabilities
     - secrets
     - configuration
     - freshness
     - sbom-licenses
     - deploy
-    - image-check
     - end-to-end-tests
-    - exploratory-test
+    - approval
     - release
   backlog:
     - eslint
@@ -649,6 +718,17 @@ spec:
     - consumer-contract-test
     - dast
     - performance-tests
+    - scope-check
+    - version-check
+    - exploratory-test
+    - provider-contract-test
+    - health-check
+    - rollback-test
+    - health-check-production
+    - visibility-check
+    - daily-scan
+    - intent-check
+    - measure
 ---
 apiVersion: fcd/v0
 kind: Step
@@ -677,7 +757,7 @@ metadata:
   title: Contracttest
 spec:
   level: container
-  policy: contract-test-provider
+  policy: contract-breaks-only-with-major
   gate: code
 ---
 apiVersion: fcd/v0
@@ -757,7 +837,7 @@ metadata:
   title: Deployen
 spec:
   level: subProduct
-  policy: whole-subproduct-compose
+  policy: deployed-image-is-built-image
   gate: deploy
 ---
 apiVersion: fcd/v0
@@ -777,8 +857,7 @@ metadata:
   title: Releasen
 spec:
   level: subProduct
-  policy: product-owner-approves-release
-  gate: deploy
+  policy: production-image-is-approved-image
 ---
 apiVersion: fcd/v0
 kind: Step
@@ -844,6 +923,7 @@ spec:
   level: subProduct
   policy: semantic-versioning
   gate: code
+  status: backlog
 ---
 apiVersion: fcd/v0
 kind: Step
@@ -854,6 +934,7 @@ spec:
   level: subProduct
   policy: exploratory-testing
   gate: deploy
+  status: backlog
 ---
 apiVersion: fcd/v0
 kind: Step
@@ -863,14 +944,100 @@ metadata:
 spec:
   level: subProduct
   policy: out-of-scope-open
-  gate: human
+  gate: intent
+  status: backlog
 ---
 apiVersion: fcd/v0
 kind: Step
 metadata:
-  name: image-check
-  title: Imagecontrole
+  name: provider-contract-test
+  title: Provider-contracttest
+spec:
+  level: container
+  policy: contract-test-provider
+  gate: build
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: health-check
+  title: Gezondheidscontrole
 spec:
   level: subProduct
-  policy: deployed-image-is-built-image
+  policy: whole-subproduct-healthy
   gate: deploy
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: rollback-test
+  title: Terugzettest
+spec:
+  level: subProduct
+  policy: previous-version-restorable
+  gate: release
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: approval
+  title: Akkoord
+spec:
+  level: subProduct
+  policy: product-owner-approves-release
+  gate: release
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: health-check-production
+  title: Gezondheidscontrole productie
+spec:
+  level: subProduct
+  policy: production-healthy
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: visibility-check
+  title: Zichtbaarheidscontrole
+spec:
+  level: subProduct
+  policy: pipeline-visible
+  gate: release
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: daily-scan
+  title: Dagelijkse scan
+spec:
+  level: subProduct
+  policy: production-images-scanned-daily
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: intent-check
+  title: Intentcontrole
+spec:
+  level: subProduct
+  policy: intent-complete
+  gate: intent
+  status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: measure
+  title: Meten
+spec:
+  level: subProduct
+  policy: key-results-measured
+  status: backlog

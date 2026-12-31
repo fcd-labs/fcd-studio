@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="3336" viewBox="0 0 3840 3336">
+<svg xmlns="http://www.w3.org/2000/svg" width="5200" height="3358" viewBox="0 0 5200 3358">
 <rect x="0" y="0" width="100%" height="100%" fill="#F2F4F7"/>
 <g class="fcd-icoon" transform="translate(60.0 52.0) scale(1.2)"><rect width="100" height="100" rx="22" fill="#FFF1B3"/><g fill="none" stroke-width="12" stroke-dasharray="47.5 178.7"><circle cx="50" cy="50" r="36" stroke="#A9CBEE" transform="rotate(-82.5 50 50)"/><circle cx="50" cy="50" r="36" stroke="#6AA0DA" transform="rotate(7.5 50 50)"/><circle cx="50" cy="50" r="36" stroke="#3A72B8" transform="rotate(97.5 50 50)"/><circle cx="50" cy="50" r="36" stroke="#1E4A86" transform="rotate(187.5 50 50)"/></g><ellipse cx="44.5" cy="37" rx="5" ry="3.2" fill="#DC2626" transform="rotate(-15 44.5 37)"/><ellipse cx="55.5" cy="37" rx="5" ry="3.2" fill="#DC2626" transform="rotate(15 55.5 37)"/><rect x="38" y="47" width="24" height="18" rx="1.5" fill="#16A34A"/><rect x="35" y="40" width="30" height="8" rx="1.5" fill="#15803D"/><rect x="47.5" y="40" width="5" height="25" fill="#DC2626"/></g>
 <text x="208.0" y="112.0" font-family="Inter, Segoe UI, sans-serif" font-size="68" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Overzichtsplaat FCD-basis</text>
-<text x="210.0" y="162.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">versie 0.1.0  ·  gegenereerd uit fcd-basis.fcd.yaml</text>
-<text x="60.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">22</text>
+<text x="210.0" y="162.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">versie 0.2.0  ·  gegenereerd uit fcd-basis.fcd.yaml</text>
+<text x="60.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">30</text>
 <text x="128.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">policies</text>
-<text x="277.9" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">27</text>
+<text x="277.9" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">19</text>
 <text x="345.9" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">principles</text>
 <text x="522.1" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">11</text>
 <text x="590.1" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">perspectieven</text>
-<text x="824.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">5</text>
+<text x="824.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">6</text>
 <text x="864.0" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">quality gates</text>
-<text x="1082.2" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">17</text>
+<text x="1082.2" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">14</text>
 <text x="1150.2" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">stappen</text>
 <text x="1302.9" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">0</text>
 <text x="1342.9" y="236.0" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">normen</text>
-<rect x="60.0" y="290.0" width="3720.0" height="172.0" rx="24" fill="#FFFFFF"/>
+<rect x="60.0" y="290.0" width="5080.0" height="172.0" rx="24" fill="#FFFFFF"/>
 <text x="96.0" y="352.0" font-family="Inter, Segoe UI, sans-serif" font-size="36" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Perspectieven (11)</text>
 <text x="455.8" y="350.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">de view op een policy; een policy heeft er één of meer</text>
 <rect x="96.0" y="390.0" width="109.6" height="38.0" rx="19" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
@@ -24,431 +24,629 @@
 <text x="286.6" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#4C6FFF" text-anchor="middle" letter-spacing="0">Team</text>
 <rect x="367.7" y="390.0" width="180.0" height="38.0" rx="19" fill="#C56A001A" stroke="#C56A00" stroke-width="2.0"/>
 <text x="457.7" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#C56A00" text-anchor="middle" letter-spacing="0">Agile/DevOps</text>
-<text x="559.7" y="417.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Kan bij elke policy horen</text>
-<rect x="846.9" y="390.0" width="247.2" height="38.0" rx="19" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="970.5" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
-<rect x="1130.1" y="390.0" width="105.0" height="38.0" rx="19" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="1182.6" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="1271.1" y="390.0" width="127.3" height="38.0" rx="19" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="1334.8" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="1434.4" y="390.0" width="164.2" height="38.0" rx="19" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
-<text x="1516.5" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
-<rect x="1634.6" y="390.0" width="120.3" height="38.0" rx="19" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="1694.8" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="1791.0" y="390.0" width="146.5" height="38.0" rx="19" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
-<text x="1864.2" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
-<rect x="1973.4" y="390.0" width="50.4" height="38.0" rx="19" fill="#D0458C1A" stroke="#D0458C" stroke-width="2.0"/>
-<text x="1998.6" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#D0458C" text-anchor="middle" letter-spacing="0">AI</text>
-<text x="2035.8" y="417.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Kan bij elke policy horen</text>
-<rect x="2323.1" y="390.0" width="128.7" height="38.0" rx="19" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="8 6"/>
-<text x="2387.4" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="middle" letter-spacing="0">Leeg vak</text>
-<text x="2463.8" y="417.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Welk perspectief mist bij jou?</text>
-<rect x="60.0" y="502.0" width="3720.0" height="2784.0" rx="24" fill="#FFFFFF"/>
-<text x="96.0" y="564.0" font-family="Inter, Segoe UI, sans-serif" font-size="36" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Pipeline en policies (22)</text>
-<text x="544.3" y="562.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">een bol op de lijn is een stap, met zijn nummer; op de policy staat de bol van zijn stap  ·  een ruit is een gate: je gaat pas verder als alles ervoor groen is</text>
+<rect x="583.7" y="390.0" width="247.2" height="38.0" rx="19" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="707.3" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="866.9" y="390.0" width="105.0" height="38.0" rx="19" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="919.4" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="1007.9" y="390.0" width="127.3" height="38.0" rx="19" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="1071.5" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="1171.2" y="390.0" width="164.2" height="38.0" rx="19" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="1253.3" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="1371.4" y="390.0" width="120.3" height="38.0" rx="19" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="1431.6" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="1527.7" y="390.0" width="146.5" height="38.0" rx="19" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="1601.0" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="1710.2" y="390.0" width="50.4" height="38.0" rx="19" fill="#D0458C1A" stroke="#D0458C" stroke-width="2.0"/>
+<text x="1735.4" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#D0458C" text-anchor="middle" letter-spacing="0">AI</text>
+<rect x="1796.6" y="390.0" width="128.7" height="38.0" rx="19" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="1861.0" y="416.9" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="middle" letter-spacing="0">Leeg vak</text>
+<text x="1937.3" y="417.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Welk perspectief mist bij jou?</text>
+<rect x="60.0" y="502.0" width="5080.0" height="2806.0" rx="24" fill="#FFFFFF"/>
+<text x="96.0" y="564.0" font-family="Inter, Segoe UI, sans-serif" font-size="36" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Pipeline en policies (30)</text>
+<text x="544.3" y="562.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">een bol op de lijn is een stap, met zijn nummer; op de policy staat de bol van zijn stap  ·  een ruit is een gate: je gaat pas verder als alles ervoor groen is  ·  Productie heeft geen gate: daar ben je al</text>
 <text x="544.3" y="598.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">P: het principle (het waarom)  ·  gekleurd: de perspectieven  ·  NORM: de policy is een norm  ·  gestippelde bol: de stap staat in de backlog</text>
-<rect x="96.0" y="715.0" width="3624.0" height="6.0" rx="0" fill="#9AA3B0"/>
-<text x="96.0" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 1</text>
-<text x="803.2" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Goedkeuring</text>
-<circle class="step" cx="132.0" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="132.0" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">1</text>
-<text x="140.0" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">1</text>
-<text x="156.0" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Scopecontrole</text>
-<text x="831.2" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 2 t/m 5</text>
-<text x="1538.4" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Codegate</text>
-<circle class="step" cx="867.2" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="867.2" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">2</text>
-<text x="875.2" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">2</text>
-<text x="891.2" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Unittests</text>
-<circle class="step" cx="977.2" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="977.2" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">3</text>
-<text x="875.2" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">3</text>
-<text x="891.2" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Statische controle</text>
-<circle class="step" cx="1087.2" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1087.2" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">4</text>
-<text x="875.2" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">4</text>
-<text x="891.2" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contracttest</text>
-<circle class="step" cx="1197.2" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1197.2" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">5</text>
-<text x="875.2" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">5</text>
-<text x="891.2" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Versiecontrole</text>
-<text x="1566.4" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 6 en 7</text>
-<text x="2273.6" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Bouwgate</text>
-<circle class="step" cx="1602.4" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1602.4" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">6</text>
-<text x="1610.4" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">6</text>
-<text x="1626.4" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Integratietests</text>
-<circle class="step" cx="1712.4" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1712.4" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">7</text>
-<text x="1610.4" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">7</text>
-<text x="1626.4" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Bouwen</text>
-<text x="2301.6" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 8 t/m 12</text>
-<text x="3008.8" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Securitygate</text>
-<circle class="step" cx="2337.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2337.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">8</text>
-<text x="2345.6" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">8</text>
-<text x="2361.6" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Kwetsbaarheden</text>
-<circle class="step" cx="2447.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2447.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">9</text>
-<text x="2345.6" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">9</text>
-<text x="2361.6" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geheimen</text>
-<circle class="step" cx="2557.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2557.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">10</text>
-<text x="2345.6" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">10</text>
-<text x="2361.6" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Configuratie</text>
-<circle class="step" cx="2667.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2667.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">11</text>
-<text x="2345.6" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">11</text>
-<text x="2361.6" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Versheid</text>
-<circle class="step" cx="2777.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2777.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">12</text>
-<text x="2345.6" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">12</text>
-<text x="2361.6" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">SBOM en licenties</text>
-<text x="3036.8" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 13 t/m 17</text>
-<text x="3744.0" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Uitrolgate</text>
-<circle class="step" cx="3072.8" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3072.8" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">13</text>
-<text x="3080.8" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">13</text>
-<text x="3096.8" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Deployen</text>
-<circle class="step" cx="3182.8" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3182.8" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">14</text>
-<text x="3080.8" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">14</text>
-<text x="3096.8" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Imagecontrole</text>
-<circle class="step" cx="3292.8" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3292.8" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">15</text>
-<text x="3080.8" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">15</text>
-<text x="3096.8" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">End-to-end tests</text>
-<circle class="step" cx="3402.8" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3402.8" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">16</text>
-<text x="3080.8" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">16</text>
-<text x="3096.8" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Exploratory test</text>
-<circle class="step" cx="3512.8" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3512.8" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">17</text>
-<text x="3080.8" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">17</text>
-<text x="3096.8" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Releasen</text>
-<rect x="776.2" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
-<path class="gate-link" d="M764.2,1004.0 h30 l-15,22 z" fill="#1F2937"/>
-<path d="M779.2,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
-<rect x="1511.4" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
-<path class="gate-link" d="M1499.4,1004.0 h30 l-15,22 z" fill="#1F2937"/>
-<path d="M1514.4,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
-<rect x="2246.6" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
-<path class="gate-link" d="M2234.6,1004.0 h30 l-15,22 z" fill="#1F2937"/>
-<path d="M2249.6,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
-<rect x="2981.8" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
-<path class="gate-link" d="M2969.8,1004.0 h30 l-15,22 z" fill="#1F2937"/>
-<path d="M2984.8,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
-<rect x="3717.0" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
-<path class="gate-link" d="M3705.0,1004.0 h30 l-15,22 z" fill="#1F2937"/>
-<path d="M3720.0,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
-<rect x="96.0" y="1028.0" width="707.2" height="450.0" rx="18" fill="#F2F4F7"/>
+<rect x="96.0" y="715.0" width="4984.0" height="6.0" rx="0" fill="#9AA3B0"/>
+<text x="96.0" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0"></text>
+<text x="787.4" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Intentgate</text>
+<text x="110.0" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#8A3FC2" text-anchor="start" letter-spacing="0">stappen in de backlog</text>
+<text x="815.4" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 1 t/m 3</text>
+<text x="1506.9" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Codegate</text>
+<circle class="step" cx="851.4" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="851.4" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">1</text>
+<text x="859.4" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">1</text>
+<text x="875.4" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Unittests</text>
+<circle class="step" cx="961.4" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="961.4" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">2</text>
+<text x="859.4" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">2</text>
+<text x="875.4" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Statische controle</text>
+<circle class="step" cx="1071.4" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="1071.4" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">3</text>
+<text x="859.4" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">3</text>
+<text x="875.4" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contracttest</text>
+<text x="1534.9" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 4 en 5</text>
+<text x="2226.3" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Bouwgate</text>
+<circle class="step" cx="1570.9" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="1570.9" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1578.9" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">4</text>
+<text x="1594.9" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Bouwen</text>
+<circle class="step" cx="1680.9" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="1680.9" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">5</text>
+<text x="1578.9" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">5</text>
+<text x="1594.9" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Integratietests</text>
+<text x="2254.3" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 6 t/m 10</text>
+<text x="2945.7" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Securitygate</text>
+<circle class="step" cx="2290.3" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2290.3" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">6</text>
+<text x="2298.3" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">6</text>
+<text x="2314.3" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Kwetsbaarheden</text>
+<circle class="step" cx="2400.3" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2400.3" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">7</text>
+<text x="2298.3" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">7</text>
+<text x="2314.3" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geheimen</text>
+<circle class="step" cx="2510.3" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2510.3" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">8</text>
+<text x="2298.3" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">8</text>
+<text x="2314.3" y="882.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Configuratie</text>
+<circle class="step" cx="2620.3" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2620.3" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">9</text>
+<text x="2298.3" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">9</text>
+<text x="2314.3" y="924.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Versheid</text>
+<circle class="step" cx="2730.3" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2730.3" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">10</text>
+<text x="2298.3" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">10</text>
+<text x="2314.3" y="966.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">SBOM en licenties</text>
+<text x="2973.7" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 11 en 12</text>
+<text x="3665.1" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Acceptatiegate</text>
+<circle class="step" cx="3009.7" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3009.7" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">11</text>
+<text x="3017.7" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">11</text>
+<text x="3033.7" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Deployen</text>
+<circle class="step" cx="3119.7" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3119.7" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">12</text>
+<text x="3017.7" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">12</text>
+<text x="3033.7" y="840.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">End-to-end tests</text>
+<text x="3693.1" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 13</text>
+<text x="4384.6" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Releasegate</text>
+<circle class="step" cx="3729.1" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3729.1" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">13</text>
+<text x="3737.1" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">13</text>
+<text x="3753.1" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Akkoord</text>
+<text x="4412.6" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#5B6472" text-anchor="start" letter-spacing="0">Stap 14</text>
+<text x="5104.0" y="672.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="end" letter-spacing="0">Productie</text>
+<circle class="step" cx="4448.6" cy="718.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="4448.6" y="726.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">14</text>
+<text x="4456.6" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#1E4A86" text-anchor="end" letter-spacing="0">14</text>
+<text x="4472.6" y="798.0" font-family="Inter, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Releasen</text>
+<rect x="760.4" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M748.4,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M763.4,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="1479.9" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M1467.9,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M1482.9,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="2199.3" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M2187.3,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M2202.3,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="2918.7" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M2906.7,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M2921.7,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="3638.1" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M3626.1,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M3641.1,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="4357.6" y="718.0" width="6.0" height="290.0" rx="0" fill="#1F2937"/>
+<path class="gate-link" d="M4345.6,1004.0 h30 l-15,22 z" fill="#1F2937"/>
+<path d="M4360.6,694.0 l24,24 l-24,24 l-24,-24 z" fill="#1F2937"/>
+<rect x="96.0" y="1028.0" width="691.4" height="892.0" rx="18" fill="#F2F4F7"/>
 <path d="M122.0,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
-<text x="146.0" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Goedkeuring controleert 1 policy</text>
-<rect x="108.0" y="1132.0" width="683.2" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="152.0" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="152.0" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">1</text>
-<text x="190.0" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Scopecontrole</text>
+<text x="146.0" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Intentgate controleert 2 policies</text>
+<rect x="108.0" y="1132.0" width="667.4" height="376.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="152.0" cy="1178.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="190.0" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Intentcontrole</text>
 <rect x="128.0" y="1220.0" width="257.0" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
 <text x="256.5" y="1241.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · product owner</text>
-<text x="128.0" y="1286.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke wijziging verwijst naar de intent of</text>
-<text x="128.0" y="1318.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">doc/changes/</text>
+<text x="128.0" y="1286.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke intent heeft een persona, een objective en</text>
+<text x="128.0" y="1318.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">een key result</text>
 <g class="principle" data-name="out-of-scope">
-<rect x="128.0" y="1356.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
+<rect x="128.0" y="1356.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
 <text x="142.0" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
 <text x="168.0" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Wat niet beschreven is, is buiten scope</text>
 </g>
-<rect x="128.0" y="1408.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="182.6" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="243.3" y="1408.0" width="46.3" height="34.0" rx="17" fill="#D0458C1A" stroke="#D0458C" stroke-width="2.0"/>
-<text x="266.4" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#D0458C" text-anchor="middle" letter-spacing="0">AI</text>
-<rect x="831.2" y="1028.0" width="707.2" height="2058.0" rx="18" fill="#F2F4F7"/>
-<path d="M857.2,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
-<text x="881.2" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Codegate controleert 7 policies</text>
-<rect x="843.2" y="1132.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="887.2" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">2</text>
-<text x="925.2" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Unittests · per container</text>
-<text x="863.2" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Alle unittests slagen</text>
-<g class="principle" data-name="automated-testing">
-<rect x="863.2" y="1276.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geautomatiseerd testen, behalve exploratory</text>
+<g class="principle" data-name="measure-the-intent">
+<rect x="128.0" y="1404.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="142.0" y="1429.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="168.0" y="1429.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Meet of het product de intent waarmaakt</text>
 </g>
-<rect x="863.2" y="1328.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="908.7" y="1351.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="843.2" y="1398.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="1444.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="925.2" y="1452.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Testdekking · per container</text>
-<text x="863.2" y="1504.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De testdekking is minstens 80%</text>
-<g class="principle" data-name="automated-testing">
-<rect x="863.2" y="1542.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="1567.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="1567.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geautomatiseerd testen, behalve exploratory</text>
+<rect x="128.0" y="1456.0" width="94.8" height="34.0" rx="17" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
+<text x="175.4" y="1479.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#7B3FB2" text-anchor="middle" letter-spacing="0">Domein</text>
+<rect x="228.8" y="1456.0" width="78.8" height="34.0" rx="17" fill="#4C6FFF1A" stroke="#4C6FFF" stroke-width="2.0"/>
+<text x="268.2" y="1479.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#4C6FFF" text-anchor="middle" letter-spacing="0">Team</text>
+<rect x="108.0" y="1526.0" width="667.4" height="376.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="152.0" cy="1572.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="190.0" y="1580.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Scopecontrole</text>
+<rect x="128.0" y="1614.0" width="257.0" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
+<text x="256.5" y="1635.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · product owner</text>
+<text x="128.0" y="1680.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke wijziging verwijst naar de intent of</text>
+<text x="128.0" y="1712.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">doc/changes/</text>
+<g class="principle" data-name="out-of-scope">
+<rect x="128.0" y="1750.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="142.0" y="1775.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="168.0" y="1775.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Wat niet beschreven is, is buiten scope</text>
 </g>
-<rect x="863.2" y="1594.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="908.7" y="1617.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="960.2" y="1594.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="1014.8" y="1617.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="843.2" y="1664.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="1710.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="887.2" y="1718.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">3</text>
-<text x="925.2" y="1718.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Statische controle · per container</text>
-<text x="863.2" y="1770.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De statische controle vindt geen lintfouten</text>
+<g class="principle" data-name="single-source-of-truth">
+<rect x="128.0" y="1798.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="142.0" y="1823.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="168.0" y="1823.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Single source of truth: alles staat op één plek</text>
+</g>
+<rect x="128.0" y="1850.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="182.6" y="1873.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="243.3" y="1850.0" width="94.8" height="34.0" rx="17" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
+<text x="290.7" y="1873.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#7B3FB2" text-anchor="middle" letter-spacing="0">Domein</text>
+<rect x="815.4" y="1028.0" width="691.4" height="2138.0" rx="18" fill="#F2F4F7"/>
+<path d="M841.4,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
+<text x="865.4" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Codegate controleert 7 policies</text>
+<rect x="827.4" y="1132.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="871.4" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">1</text>
+<text x="909.4" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Unittests · per container</text>
+<text x="847.4" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Alle unittests slagen</text>
+<g class="principle" data-name="automated-testing">
+<rect x="847.4" y="1276.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test automatisch wat automatisch kan</text>
+</g>
+<rect x="847.4" y="1328.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="892.9" y="1351.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="827.4" y="1398.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="1444.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="909.4" y="1452.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Testdekking · per container</text>
+<text x="847.4" y="1504.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De testdekking is minstens 80%</text>
+<g class="principle" data-name="automated-testing">
+<rect x="847.4" y="1542.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="1567.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="1567.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test automatisch wat automatisch kan</text>
+</g>
+<rect x="847.4" y="1594.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="892.9" y="1617.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="944.4" y="1594.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="999.0" y="1617.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="827.4" y="1664.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="1710.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="871.4" y="1718.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">2</text>
+<text x="909.4" y="1718.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Statische controle · per container</text>
+<text x="847.4" y="1770.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De statische controle vindt geen lintfouten</text>
 <g class="principle" data-name="shift-left">
-<rect x="863.2" y="1808.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="1833.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="1833.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Shift left</text>
+<rect x="847.4" y="1808.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="1833.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="1833.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Shift left: vind fouten zo vroeg mogelijk</text>
 </g>
-<rect x="863.2" y="1860.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="917.8" y="1883.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="843.2" y="1930.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="1976.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="925.2" y="1984.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: ESLint · per container</text>
-<text x="863.2" y="2036.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De frontendcode voldoet aan de ESLint-regels</text>
+<rect x="847.4" y="1860.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="902.1" y="1883.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="827.4" y="1930.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="1976.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="909.4" y="1984.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: ESLint · per container</text>
+<text x="847.4" y="2036.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De frontendcode voldoet aan de ESLint-regels</text>
 <g class="principle" data-name="shift-left">
-<rect x="863.2" y="2074.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="2099.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="2099.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Shift left</text>
+<rect x="847.4" y="2074.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="2099.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="2099.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Shift left: vind fouten zo vroeg mogelijk</text>
 </g>
-<rect x="863.2" y="2126.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="917.8" y="2149.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="843.2" y="2196.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="2242.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="887.2" y="2250.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">4</text>
-<text x="925.2" y="2250.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Contracttest · per container</text>
-<text x="863.2" y="2302.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De provider voldoet aan het OpenAPI-contract</text>
+<rect x="847.4" y="2126.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="902.1" y="2149.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="827.4" y="2196.0" width="667.4" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="2242.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="871.4" y="2250.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">3</text>
+<text x="909.4" y="2250.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Contracttest · per container</text>
+<text x="847.4" y="2302.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Een contract breekt alleen met een nieuwe</text>
+<text x="847.4" y="2334.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">major-versie</text>
 <g class="principle" data-name="contract-first">
-<rect x="863.2" y="2340.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="2365.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="2365.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contract first</text>
+<rect x="847.4" y="2372.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="2397.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="2397.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contract first: eerst de afspraak, dan de code</text>
 </g>
-<rect x="863.2" y="2392.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
-<text x="932.9" y="2415.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
-<rect x="1008.6" y="2392.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="1054.1" y="2415.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="843.2" y="2462.0" width="683.2" height="308.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="2508.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="925.2" y="2516.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Consumer-contracttest · per</text>
-<text x="925.2" y="2544.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">container</text>
-<text x="863.2" y="2596.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De consumer gebruikt de API zoals het</text>
-<text x="863.2" y="2628.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">OpenAPI-contract zegt</text>
+<rect x="847.4" y="2424.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="917.1" y="2447.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="992.9" y="2424.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="1038.3" y="2447.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="827.4" y="2494.0" width="667.4" height="308.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="2540.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="909.4" y="2548.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Consumer-contracttest · per</text>
+<text x="909.4" y="2576.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">container</text>
+<text x="847.4" y="2628.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De consumer gebruikt de API zoals het</text>
+<text x="847.4" y="2660.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">OpenAPI-contract zegt</text>
 <g class="principle" data-name="contract-first">
-<rect x="863.2" y="2666.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="2691.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="2691.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contract first</text>
+<rect x="847.4" y="2698.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="2723.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="2723.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contract first: eerst de afspraak, dan de code</text>
 </g>
-<rect x="863.2" y="2718.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
-<text x="932.9" y="2741.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
-<rect x="1008.6" y="2718.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="1054.1" y="2741.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="843.2" y="2788.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="887.2" cy="2834.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="887.2" y="2842.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">5</text>
-<text x="925.2" y="2842.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Versiecontrole</text>
-<text x="863.2" y="2894.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke versie volgt semantic versioning en staat</text>
-<text x="863.2" y="2926.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">alleen in versions.env</text>
-<g class="principle" data-name="subproduct-version">
-<rect x="863.2" y="2964.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="877.2" y="2989.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="903.2" y="2989.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Het subproduct heeft een eigen versie</text>
+<rect x="847.4" y="2750.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="917.1" y="2773.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="992.9" y="2750.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="1038.3" y="2773.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="827.4" y="2820.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="871.4" cy="2866.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="909.4" y="2874.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Versiecontrole</text>
+<text x="847.4" y="2926.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke versie volgt semantic versioning en staat</text>
+<text x="847.4" y="2958.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">alleen in versions.env</text>
+<g class="principle" data-name="artifact-version">
+<rect x="847.4" y="2996.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="3021.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="3021.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk artefact heeft een versie</text>
 </g>
-<rect x="863.2" y="3016.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="966.9" y="3039.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
-<rect x="1566.4" y="1028.0" width="707.2" height="668.0" rx="18" fill="#F2F4F7"/>
-<path d="M1592.4,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
-<text x="1616.4" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Bouwgate controleert 2 policies</text>
-<rect x="1578.4" y="1132.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="1622.4" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1622.4" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">6</text>
-<text x="1660.4" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Integratietests</text>
-<text x="1598.4" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De integratietests draaien tegen PostgreSQL</text>
-<g class="principle" data-name="automated-testing">
-<rect x="1598.4" y="1276.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="1612.4" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="1638.4" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geautomatiseerd testen, behalve exploratory</text>
+<g class="principle" data-name="single-source-of-truth">
+<rect x="847.4" y="3044.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="861.4" y="3069.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="887.4" y="3069.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Single source of truth: alles staat op één plek</text>
 </g>
-<rect x="1598.4" y="1328.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="1643.9" y="1351.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="1578.4" y="1398.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="1622.4" cy="1444.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="1622.4" y="1452.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">7</text>
-<text x="1660.4" y="1452.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Bouwen · per container</text>
-<text x="1598.4" y="1504.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk image is herleidbaar tot de commit waaruit het</text>
-<text x="1598.4" y="1536.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">is gebouwd</text>
+<rect x="847.4" y="3096.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="951.1" y="3119.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="1534.9" y="1028.0" width="691.4" height="1106.0" rx="18" fill="#F2F4F7"/>
+<path d="M1560.9,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
+<text x="1584.9" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Bouwgate controleert 3 policies</text>
+<rect x="1546.9" y="1132.0" width="667.4" height="376.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="1590.9" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="1590.9" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">4</text>
+<text x="1628.9" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Bouwen · per container</text>
+<text x="1566.9" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk image is herleidbaar tot de commit waaruit</text>
+<text x="1566.9" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">het is gebouwd</text>
 <g class="principle" data-name="build-once-deploy-many">
-<rect x="1598.4" y="1574.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="1612.4" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="1638.4" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Build once, deploy many</text>
+<rect x="1566.9" y="1308.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Build once, deploy many: wat je test, is wat je uitrolt</text>
 </g>
-<rect x="1598.4" y="1626.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="1702.1" y="1649.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
-<rect x="2301.6" y="1028.0" width="707.2" height="1562.0" rx="18" fill="#F2F4F7"/>
-<path d="M2327.6,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
-<text x="2351.6" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Securitygate controleert 5 policies</text>
-<rect x="2313.6" y="1132.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="2357.6" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2357.6" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">8</text>
-<text x="2395.6" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Kwetsbaarheden</text>
-<text x="2333.6" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De images en libraries bevatten geen kritieke of</text>
-<text x="2333.6" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">hoge kwetsbaarheden</text>
+<g class="principle" data-name="everything-as-code">
+<rect x="1566.9" y="1356.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Everything as code: alles staat in git</text>
+</g>
+<g class="principle" data-name="artifact-version">
+<rect x="1566.9" y="1404.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="1429.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="1429.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk artefact heeft een versie</text>
+</g>
+<rect x="1566.9" y="1456.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="1670.5" y="1479.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="1780.2" y="1456.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="1842.7" y="1479.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="1546.9" y="1526.0" width="667.4" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="1590.9" cy="1572.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="1590.9" y="1580.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">5</text>
+<text x="1628.9" y="1580.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Integratietests</text>
+<text x="1566.9" y="1632.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Alle integratietests slagen</text>
+<g class="principle" data-name="automated-testing">
+<rect x="1566.9" y="1670.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test automatisch wat automatisch kan</text>
+</g>
+<g class="principle" data-name="production-like">
+<rect x="1566.9" y="1718.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="1743.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="1743.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test waar het op productie lijkt</text>
+</g>
+<rect x="1566.9" y="1770.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="1612.3" y="1793.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="1663.8" y="1770.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="1733.5" y="1793.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="1546.9" y="1840.0" width="667.4" height="276.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="1590.9" cy="1886.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="1628.9" y="1894.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Provider-contracttest · per</text>
+<text x="1628.9" y="1922.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">container</text>
+<text x="1566.9" y="1974.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De provider voldoet aan het OpenAPI-contract</text>
+<g class="principle" data-name="contract-first">
+<rect x="1566.9" y="2012.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="1580.9" y="2037.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="1606.9" y="2037.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Contract first: eerst de afspraak, dan de code</text>
+</g>
+<rect x="1566.9" y="2064.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="1636.6" y="2087.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="1712.3" y="2064.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="1757.8" y="2087.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="2254.3" y="1028.0" width="691.4" height="1672.0" rx="18" fill="#F2F4F7"/>
+<path d="M2280.3,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
+<text x="2304.3" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Securitygate controleert 5 policies</text>
+<rect x="2266.3" y="1132.0" width="667.4" height="338.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="2310.3" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2310.3" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">6</text>
+<text x="2348.3" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Kwetsbaarheden</text>
+<text x="2286.3" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De images en libraries bevatten geen kritieke of</text>
+<text x="2286.3" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">hoge kwetsbaarheden waarvoor een oplossing</text>
+<text x="2286.3" y="1302.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">bestaat</text>
 <g class="principle" data-name="secure-supply-chain">
-<rect x="2333.6" y="1308.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="2347.6" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="2373.6" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain</text>
+<rect x="2286.3" y="1340.0" width="627.4" height="66.0" rx="10" fill="#F2F4F7"/>
+<text x="2300.3" y="1365.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="2326.3" y="1365.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain: ken en controleer wat je van anderen</text>
+<text x="2326.3" y="1391.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">gebruikt</text>
 </g>
-<rect x="2333.6" y="1360.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="2385.4" y="1383.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="2313.6" y="1430.0" width="683.2" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="2357.6" cy="1476.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2357.6" y="1484.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">9</text>
-<text x="2395.6" y="1484.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Geheimen</text>
-<text x="2333.6" y="1536.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De code bevat geen geheimen</text>
+<rect x="2286.3" y="1418.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="2338.1" y="1441.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2266.3" y="1488.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="2310.3" cy="1534.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2310.3" y="1542.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">7</text>
+<text x="2348.3" y="1542.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Geheimen</text>
+<text x="2286.3" y="1594.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De code bevat geen geheimen</text>
 <g class="principle" data-name="secure-by-default">
-<rect x="2333.6" y="1574.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="2347.6" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="2373.6" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default</text>
+<rect x="2286.3" y="1632.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="2300.3" y="1657.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="2326.3" y="1657.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default: veilig is de standaard</text>
 </g>
-<rect x="2333.6" y="1626.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="2385.4" y="1649.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="2313.6" y="1696.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="2357.6" cy="1742.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2357.6" y="1750.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">10</text>
-<text x="2395.6" y="1750.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Configuratie</text>
-<text x="2333.6" y="1802.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De configuratie bevat geen kritieke of hoge</text>
-<text x="2333.6" y="1834.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">bevindingen</text>
+<rect x="2286.3" y="1684.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="2338.1" y="1707.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2266.3" y="1754.0" width="667.4" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="2310.3" cy="1800.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2310.3" y="1808.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">8</text>
+<text x="2348.3" y="1808.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Configuratie</text>
+<text x="2286.3" y="1860.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De configuratie bevat geen kritieke of hoge</text>
+<text x="2286.3" y="1892.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">bevindingen</text>
 <g class="principle" data-name="secure-by-default">
-<rect x="2333.6" y="1872.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="2347.6" y="1897.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="2373.6" y="1897.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default</text>
+<rect x="2286.3" y="1930.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="2300.3" y="1955.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="2326.3" y="1955.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default: veilig is de standaard</text>
 </g>
-<rect x="2333.6" y="1924.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="2385.4" y="1947.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="2313.6" y="1994.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="2357.6" cy="2040.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2357.6" y="2048.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">11</text>
-<text x="2395.6" y="2048.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Versheid</text>
-<text x="2333.6" y="2100.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke library loopt hoogstens één major-versie</text>
-<text x="2333.6" y="2132.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">achter</text>
+<rect x="2286.3" y="1982.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="2338.1" y="2005.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2395.8" y="1982.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="2458.3" y="2005.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="2266.3" y="2052.0" width="667.4" height="306.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="2310.3" cy="2098.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2310.3" y="2106.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">9</text>
+<text x="2348.3" y="2106.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Versheid</text>
+<text x="2286.3" y="2158.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke library loopt hoogstens één major-versie</text>
+<text x="2286.3" y="2190.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">achter</text>
 <g class="principle" data-name="secure-supply-chain">
-<rect x="2333.6" y="2170.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="2347.6" y="2195.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="2373.6" y="2195.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain</text>
+<rect x="2286.3" y="2228.0" width="627.4" height="66.0" rx="10" fill="#F2F4F7"/>
+<text x="2300.3" y="2253.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="2326.3" y="2253.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain: ken en controleer wat je van anderen</text>
+<text x="2326.3" y="2279.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">gebruikt</text>
 </g>
-<rect x="2333.6" y="2222.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="2385.4" y="2245.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="2313.6" y="2292.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="2357.6" cy="2338.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="2357.6" y="2346.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">12</text>
-<text x="2395.6" y="2346.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: SBOM en licenties</text>
-<text x="2333.6" y="2398.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke library in de SBOM heeft een toegestane</text>
-<text x="2333.6" y="2430.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">licentie</text>
+<rect x="2286.3" y="2306.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="2338.1" y="2329.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2395.8" y="2306.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="2450.5" y="2329.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<rect x="2266.3" y="2376.0" width="667.4" height="306.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="2310.3" cy="2422.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="2310.3" y="2430.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">10</text>
+<text x="2348.3" y="2430.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: SBOM en licenties</text>
+<text x="2286.3" y="2482.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke library in de SBOM heeft een toegestane</text>
+<text x="2286.3" y="2514.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">licentie</text>
 <g class="principle" data-name="secure-supply-chain">
-<rect x="2333.6" y="2468.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="2347.6" y="2493.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="2373.6" y="2493.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain</text>
+<rect x="2286.3" y="2552.0" width="627.4" height="66.0" rx="10" fill="#F2F4F7"/>
+<text x="2300.3" y="2577.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="2326.3" y="2577.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain: ken en controleer wat je van anderen</text>
+<text x="2326.3" y="2603.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">gebruikt</text>
 </g>
-<rect x="2333.6" y="2520.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="2385.4" y="2543.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="2443.2" y="2520.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="2497.8" y="2543.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="3036.8" y="1028.0" width="707.2" height="2222.0" rx="18" fill="#F2F4F7"/>
-<path d="M3062.8,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
-<text x="3086.8" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Uitrolgate controleert 7 policies</text>
-<rect x="3048.8" y="1132.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3092.8" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">13</text>
-<text x="3130.8" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Deployen</text>
-<text x="3068.8" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Het hele subproduct staat gezond met</text>
-<text x="3068.8" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">docker-compose</text>
+<rect x="2286.3" y="2630.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="2338.1" y="2653.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2973.7" y="1028.0" width="691.4" height="2164.0" rx="18" fill="#F2F4F7"/>
+<path d="M2999.7,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
+<text x="3023.7" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Acceptatiegate controleert 6 policies</text>
+<rect x="2985.7" y="1132.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3029.7" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">11</text>
+<text x="3067.7" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Deployen</text>
+<text x="3005.7" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk image op Test/Acceptatie is hetzelfde als het</text>
+<text x="3005.7" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">image dat is gebouwd en gescand</text>
+<g class="principle" data-name="build-once-deploy-many">
+<rect x="3005.7" y="1308.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Build once, deploy many: wat je test, is wat je uitrolt</text>
+</g>
+<g class="principle" data-name="only-way-to-production">
+<rect x="3005.7" y="1356.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">CI/CD, the only way to production</text>
+</g>
+<rect x="3005.7" y="1408.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="3109.4" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="3219.1" y="1408.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="3270.8" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="2985.7" y="1478.0" width="667.4" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="1524.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3067.7" y="1532.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Gezondheidscontrole</text>
+<text x="3005.7" y="1584.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Het hele subproduct is gezond op Test/Acceptatie</text>
 <g class="principle" data-name="deployable-unit">
-<rect x="3068.8" y="1308.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Het subproduct is de eenheid van deployment</text>
+<rect x="3005.7" y="1622.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="1647.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="1647.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Het subproduct is de eenheid van deployment</text>
 </g>
-<rect x="3068.8" y="1360.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
-<text x="3138.5" y="1383.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
-<rect x="3214.2" y="1360.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="3317.9" y="1383.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
-<rect x="3048.8" y="1430.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="1476.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3092.8" y="1484.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">14</text>
-<text x="3130.8" y="1484.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Imagecontrole</text>
-<text x="3068.8" y="1536.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk uitgerold image is hetzelfde als het image dat</text>
-<text x="3068.8" y="1568.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">is gebouwd en gescand</text>
-<g class="principle" data-name="build-once-deploy-many">
-<rect x="3068.8" y="1606.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="1631.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="1631.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Build once, deploy many</text>
+<g class="principle" data-name="whole-before-release">
+<rect x="3005.7" y="1670.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test het geheel vóór de release</text>
 </g>
-<rect x="3068.8" y="1658.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="3172.5" y="1681.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
-<rect x="3048.8" y="1728.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="1774.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3092.8" y="1782.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">15</text>
-<text x="3130.8" y="1782.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: End-to-end tests</text>
-<text x="3068.8" y="1834.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De end-to-end tests slagen in Playwright, met</text>
-<text x="3068.8" y="1866.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">stubs voor keuken, bar en kassa</text>
+<rect x="3005.7" y="1722.0" width="139.4" height="34.0" rx="17" fill="#8A6D1F1A" stroke="#8A6D1F" stroke-width="2.0"/>
+<text x="3075.4" y="1745.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#8A6D1F" text-anchor="middle" letter-spacing="0">Architectuur</text>
+<rect x="3151.1" y="1722.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="3213.6" y="1745.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="2985.7" y="1792.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="1838.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3029.7" y="1846.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">12</text>
+<text x="3067.7" y="1846.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: End-to-end tests</text>
+<text x="3005.7" y="1898.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De end-to-end tests slagen in Playwright, met</text>
+<text x="3005.7" y="1930.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">stubs voor keuken, bar en kassa</text>
 <g class="principle" data-name="automated-testing">
-<rect x="3068.8" y="1904.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="1929.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="1929.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geautomatiseerd testen, behalve exploratory</text>
+<rect x="3005.7" y="1968.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="1993.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="1993.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test automatisch wat automatisch kan</text>
 </g>
-<rect x="3068.8" y="1956.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="3114.3" y="1979.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="3048.8" y="2026.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="2072.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="3130.8" y="2080.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: DAST</text>
-<text x="3068.8" y="2132.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De draaiende applicatie heeft geen hoge of kritieke</text>
-<text x="3068.8" y="2164.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">bevindingen in de DAST-scan</text>
+<g class="principle" data-name="whole-before-release">
+<rect x="3005.7" y="2016.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="2041.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="2041.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test het geheel vóór de release</text>
+</g>
+<rect x="3005.7" y="2068.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="3051.2" y="2091.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="3102.7" y="2068.0" width="94.8" height="34.0" rx="17" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
+<text x="3150.1" y="2091.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#7B3FB2" text-anchor="middle" letter-spacing="0">Domein</text>
+<rect x="2985.7" y="2138.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="2184.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3067.7" y="2192.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: DAST</text>
+<text x="3005.7" y="2244.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De draaiende applicatie heeft geen hoge of</text>
+<text x="3005.7" y="2276.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">kritieke bevindingen in de DAST-scan</text>
 <g class="principle" data-name="secure-by-default">
-<rect x="3068.8" y="2202.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="2227.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="2227.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default</text>
+<rect x="3005.7" y="2314.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="2339.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="2339.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure by default: veilig is de standaard</text>
 </g>
-<rect x="3068.8" y="2254.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
-<text x="3120.6" y="2277.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
-<rect x="3048.8" y="2324.0" width="683.2" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="2370.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="3130.8" y="2378.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Performancetests</text>
-<text x="3068.8" y="2430.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">95% van de verzoeken krijgt binnen 1 seconde</text>
-<text x="3068.8" y="2462.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">antwoord</text>
+<g class="principle" data-name="whole-before-release">
+<rect x="3005.7" y="2362.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="2387.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="2387.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test het geheel vóór de release</text>
+</g>
+<rect x="3005.7" y="2414.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="3057.5" y="2437.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="3115.3" y="2414.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="3160.8" y="2437.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="2985.7" y="2484.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="2530.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3067.7" y="2538.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Performancetests</text>
+<text x="3005.7" y="2590.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">95% van de verzoeken krijgt binnen 1 seconde</text>
+<text x="3005.7" y="2622.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">antwoord</text>
 <g class="principle" data-name="automated-testing">
-<rect x="3068.8" y="2500.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="2525.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="2525.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Geautomatiseerd testen, behalve exploratory</text>
+<rect x="3005.7" y="2660.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="2685.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="2685.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test automatisch wat automatisch kan</text>
 </g>
-<rect x="3068.8" y="2552.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="3114.3" y="2575.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="3165.8" y="2552.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
-<text x="3220.4" y="2575.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
-<rect x="3048.8" y="2622.0" width="683.2" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="2668.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3092.8" y="2676.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">16</text>
-<text x="3130.8" y="2676.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Exploratory test</text>
-<rect x="3068.8" y="2710.0" width="190.1" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
-<text x="3163.9" y="2731.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · tester</text>
-<text x="3068.8" y="2776.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Een tester heeft exploratory getest</text>
+<g class="principle" data-name="whole-before-release">
+<rect x="3005.7" y="2708.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="2733.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="2733.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test het geheel vóór de release</text>
+</g>
+<rect x="3005.7" y="2760.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="3051.2" y="2783.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="3102.7" y="2760.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="3165.1" y="2783.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="2985.7" y="2830.0" width="667.4" height="344.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3029.7" cy="2876.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3067.7" y="2884.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Exploratory test</text>
+<rect x="3005.7" y="2918.0" width="190.1" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
+<text x="3100.8" y="2939.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · tester</text>
+<text x="3005.7" y="2984.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Een tester heeft exploratory getest</text>
 <g class="principle" data-name="manual-testing">
-<rect x="3068.8" y="2814.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="2839.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="2839.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Handmatige test</text>
+<rect x="3005.7" y="3022.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="3047.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="3047.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Een mens test wat je niet kunt automatiseren</text>
 </g>
-<rect x="3068.8" y="2866.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
-<text x="3114.3" y="2889.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
-<rect x="3048.8" y="2936.0" width="683.2" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
-<circle class="step" cx="3092.8" cy="2982.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
-<text x="3092.8" y="2990.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">17</text>
-<text x="3130.8" y="2990.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Releasen</text>
-<rect x="3068.8" y="3024.0" width="257.0" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
-<text x="3197.3" y="3045.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · product owner</text>
-<text x="3068.8" y="3090.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De product owner keurt goed vóór het releasen</text>
+<g class="principle" data-name="whole-before-release">
+<rect x="3005.7" y="3070.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3019.7" y="3095.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3045.7" y="3095.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Test het geheel vóór de release</text>
+</g>
+<rect x="3005.7" y="3122.0" width="91.0" height="34.0" rx="17" fill="#239B451A" stroke="#239B45" stroke-width="2.0"/>
+<text x="3051.2" y="3145.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#239B45" text-anchor="middle" letter-spacing="0">Testen</text>
+<rect x="3102.7" y="3122.0" width="94.8" height="34.0" rx="17" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
+<text x="3150.1" y="3145.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#7B3FB2" text-anchor="middle" letter-spacing="0">Domein</text>
+<rect x="3693.1" y="1028.0" width="691.4" height="982.0" rx="18" fill="#F2F4F7"/>
+<path d="M3719.1,1055.0 l13,13 l-13,13 l-13,-13 z" fill="#1F2937"/>
+<text x="3743.1" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Releasegate controleert 3 policies</text>
+<rect x="3705.1" y="1132.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3749.1" cy="1178.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3787.1" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Terugzettest</text>
+<text x="3725.1" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De vorige versie is terug te zetten</text>
+<g class="principle" data-name="always-back">
+<rect x="3725.1" y="1276.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3739.1" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3765.1" y="1301.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Je kunt altijd terug</text>
+</g>
+<rect x="3725.1" y="1328.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="3787.6" y="1351.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="3856.1" y="1328.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="3959.7" y="1351.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="3705.1" y="1398.0" width="667.4" height="280.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3749.1" cy="1444.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="3787.1" y="1452.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Zichtbaarheidscontrole</text>
+<text x="3725.1" y="1504.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elke uitgevoerde stap en gate is zichtbaar in</text>
+<text x="3725.1" y="1536.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">FCD-dashboard</text>
+<g class="principle" data-name="observability">
+<rect x="3725.1" y="1574.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3739.1" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3765.1" y="1599.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Wat je niet ziet, kun je niet bijsturen</text>
+</g>
+<rect x="3725.1" y="1626.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="3787.6" y="1649.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="3856.1" y="1626.0" width="78.8" height="34.0" rx="17" fill="#4C6FFF1A" stroke="#4C6FFF" stroke-width="2.0"/>
+<text x="3895.4" y="1649.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#4C6FFF" text-anchor="middle" letter-spacing="0">Team</text>
+<rect x="3705.1" y="1696.0" width="667.4" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="3749.1" cy="1742.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="3749.1" y="1750.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">13</text>
+<text x="3787.1" y="1750.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Akkoord</text>
+<rect x="3725.1" y="1784.0" width="257.0" height="32.0" rx="16" fill="#1D5FA81A" stroke="#1D5FA8" stroke-width="2.0"/>
+<text x="3853.6" y="1805.8" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1D5FA8" text-anchor="middle" letter-spacing="0">HANDMATIG · product owner</text>
+<text x="3725.1" y="1850.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">De product owner keurt goed vóór het releasen</text>
 <g class="principle" data-name="human-approves">
-<rect x="3068.8" y="3128.0" width="643.2" height="40.0" rx="10" fill="#F2F4F7"/>
-<text x="3082.8" y="3153.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
-<text x="3108.8" y="3153.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Een mens keurt goed</text>
+<rect x="3725.1" y="1888.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="3739.1" y="1913.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="3765.1" y="1913.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Een mens keurt goed</text>
 </g>
-<rect x="3068.8" y="3180.0" width="78.8" height="34.0" rx="17" fill="#4C6FFF1A" stroke="#4C6FFF" stroke-width="2.0"/>
-<text x="3108.2" y="3203.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#4C6FFF" text-anchor="middle" letter-spacing="0">Team</text>
-<rect x="3153.6" y="3180.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
-<text x="3257.2" y="3203.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="3725.1" y="1940.0" width="78.8" height="34.0" rx="17" fill="#4C6FFF1A" stroke="#4C6FFF" stroke-width="2.0"/>
+<text x="3764.5" y="1963.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#4C6FFF" text-anchor="middle" letter-spacing="0">Team</text>
+<rect x="3809.9" y="1940.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="3913.6" y="1963.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="4412.6" y="1028.0" width="691.4" height="1354.0" rx="18" fill="#F2F4F7"/>
+<text x="4432.6" y="1077.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">In productie gelden 4 policies</text>
+<rect x="4424.6" y="1132.0" width="667.4" height="328.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="4468.6" cy="1178.0" r="24.0" fill="#DCE9F8" stroke="#1E4A86" stroke-width="2.5"/>
+<text x="4468.6" y="1186.6" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">14</text>
+<text x="4506.6" y="1186.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#1E4A86" text-anchor="start" letter-spacing="0">Stap: Releasen</text>
+<text x="4444.6" y="1238.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk image in productie is hetzelfde als het image</text>
+<text x="4444.6" y="1270.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">dat is goedgekeurd</text>
+<g class="principle" data-name="build-once-deploy-many">
+<rect x="4444.6" y="1308.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="1333.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Build once, deploy many: wat je test, is wat je uitrolt</text>
+</g>
+<g class="principle" data-name="only-way-to-production">
+<rect x="4444.6" y="1356.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="1381.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">CI/CD, the only way to production</text>
+</g>
+<rect x="4444.6" y="1408.0" width="207.4" height="34.0" rx="17" fill="#2176C71A" stroke="#2176C7" stroke-width="2.0"/>
+<text x="4548.2" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#2176C7" text-anchor="middle" letter-spacing="0">Continuous Delivery</text>
+<rect x="4657.9" y="1408.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="4709.7" y="1431.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="4424.6" y="1478.0" width="667.4" height="296.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="4468.6" cy="1524.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="4506.6" y="1532.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Gezondheidscontrole productie</text>
+<text x="4444.6" y="1584.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Het hele subproduct is gezond in productie</text>
+<g class="principle" data-name="deployable-unit">
+<rect x="4444.6" y="1622.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="1647.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="1647.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Het subproduct is de eenheid van deployment</text>
+</g>
+<g class="principle" data-name="observability">
+<rect x="4444.6" y="1670.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="1695.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Wat je niet ziet, kun je niet bijsturen</text>
+</g>
+<rect x="4444.6" y="1722.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="4507.0" y="1745.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="4424.6" y="1792.0" width="667.4" height="306.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="4468.6" cy="1838.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="4506.6" y="1846.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Dagelijkse scan</text>
+<text x="4444.6" y="1898.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk image in productie is hoogstens een dag</text>
+<text x="4444.6" y="1930.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">geleden gescand op kwetsbaarheden</text>
+<g class="principle" data-name="secure-supply-chain">
+<rect x="4444.6" y="1968.0" width="627.4" height="66.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="1993.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="1993.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Secure supply chain: ken en controleer wat je van anderen</text>
+<text x="4484.6" y="2019.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">gebruikt</text>
+</g>
+<rect x="4444.6" y="2046.0" width="103.6" height="34.0" rx="17" fill="#C0392B1A" stroke="#C0392B" stroke-width="2.0"/>
+<text x="4496.3" y="2069.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#C0392B" text-anchor="middle" letter-spacing="0">Security</text>
+<rect x="4554.1" y="2046.0" width="124.9" height="34.0" rx="17" fill="#3D5A801A" stroke="#3D5A80" stroke-width="2.0"/>
+<text x="4616.6" y="2069.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#3D5A80" text-anchor="middle" letter-spacing="0">Operations</text>
+<rect x="4424.6" y="2116.0" width="667.4" height="248.0" rx="14" fill="#FFFFFF" stroke="#DDE2E9" stroke-width="2.0"/>
+<circle class="step" cx="4468.6" cy="2162.0" r="24.0" fill="#FFFFFF" stroke="#8A3FC2" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="4506.6" y="2170.0" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8A3FC2" text-anchor="start" letter-spacing="0">Stap in de backlog: Meten</text>
+<text x="4444.6" y="2222.0" font-family="Inter, Segoe UI, sans-serif" font-size="25" font-weight="700" fill="#1F2937" text-anchor="start" letter-spacing="0">Elk key result van de intent is gemeten</text>
+<g class="principle" data-name="measure-the-intent">
+<rect x="4444.6" y="2260.0" width="627.4" height="40.0" rx="10" fill="#F2F4F7"/>
+<text x="4458.6" y="2285.0" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#5B6472" text-anchor="start" letter-spacing="0">P</text>
+<text x="4484.6" y="2285.0" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="400" fill="#1F2937" text-anchor="start" letter-spacing="0">Meet of het product de intent waarmaakt</text>
+</g>
+<rect x="4444.6" y="2312.0" width="94.8" height="34.0" rx="17" fill="#7B3FB21A" stroke="#7B3FB2" stroke-width="2.0"/>
+<text x="4492.0" y="2335.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#7B3FB2" text-anchor="middle" letter-spacing="0">Domein</text>
+<rect x="4545.4" y="2312.0" width="109.3" height="34.0" rx="17" fill="#1AA6B71A" stroke="#1AA6B7" stroke-width="2.0"/>
+<text x="4600.0" y="2335.5" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#1AA6B7" text-anchor="middle" letter-spacing="0">Kwaliteit</text>
+<path class="circle" d="M4758.3,2382.0 V3242.0 H74.0 V718.0 H84.0" fill="none" stroke="#1E4A86" stroke-width="6" stroke-linejoin="round"/>
+<path d="M82.0,703.0 l20,15 l-20,15 z" fill="#1E4A86"/>
+<rect x="2226.8" y="3214.0" width="378.7" height="56.0" rx="28" fill="#FFFFFF" stroke="#1E4A86" stroke-width="3.0"/>
+<text x="2416.1" y="3252.0" font-family="Inter, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#1E4A86" text-anchor="middle" letter-spacing="0">leren  →  nieuwe intent</text>
 </svg>

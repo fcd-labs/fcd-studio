@@ -4,7 +4,7 @@ Analyses en overwegingen bij FCD-basis. Recente eerst. Een analyse is nog geen b
 
 ## 2026-12-31: juistheid van de policies, en twee omgevingen
 
-Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.
+Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; vastgelegd in FCD-basis 0.2.0.
 
 Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daarom zijn de policies naast de code van FCD-pipeline gelegd.
 
@@ -71,7 +71,7 @@ Aanleiding: "0 bevindingen" zegt dat alles is ingevuld, niet dat het klopt. Daar
 
 ## 2026-12-31: de perspectieven van FCD-basis
 
-Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.
+Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 2026-12-31; vastgelegd in FCD-basis 0.2.0.
 
 - Perspectieven zijn belangrijk: ze laten zien waar nog geen policy is, en van welke kant iemand kijkt. Een perspectief zonder policy blijft daarom staan; een principle zonder policy niet.
 - **Agile/DevOps** (people en process) en **AI** gelden overal. Ze staan op de plaat, maar worden niet per policy ingevuld.
@@ -106,7 +106,7 @@ Status: **besloten door sim007**. Doorgevoerd in het concept van FCD-basis op 20
 
 ## 2026-12-31: de principles van FCD-basis 0.1.0
 
-Status: **besloten door sim007: voorstel 2** (16 principles). Doorgevoerd in het concept van FCD-basis op 2026-12-31; nog niet vastgelegd.
+Status: **besloten door sim007: voorstel 2** (16 principles). Doorgevoerd in het concept van FCD-basis op 2026-12-31; vastgelegd in FCD-basis 0.2.0.
 
 Aanleiding: 16 van de 27 principles hebben geen policy, terwijl het model zegt dat elk principle er minstens één heeft.
 

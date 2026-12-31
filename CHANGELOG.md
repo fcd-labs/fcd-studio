@@ -6,6 +6,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 
 ### Toegevoegd
 - **Productie na de laatste gate**: een policy heeft precies één gate, of geldt in productie. Productie is op de Overzichtsplaat de laatste kolom, zonder gate (wijziging `doc/changes/productie-na-de-gates.md`). Contracten: `fcd/v0` schema 0.3.0 (`Pipeline.production`) en studio-api 0.4.0.
+- **FCD-basis 0.2.0**: 30 policies, 19 principles en 6 gates, van de Intentgate tot en met Productie. De policies zijn nagelopen tegen FCD-pipeline; wat die nog niet kan, staat in de backlog. Elk principle heeft minstens één policy, en er zijn twee omgevingen: Test/Acceptatie en Productie (overwegingen in `doc/log.md`).
 - **FCD-basis 0.1.0**: de eerste vastgelegde versie, met 22 policies, 5 gates en de Overzichtsplaat (`fcd-basis/fcd/` en `fcd-basis/platen/`). De startinhoud uit fcd-policy is nagelopen: policies zonder controle zijn weg, de andere zijn uitspraken die waar of niet waar zijn.
 - **Meerdere tegelijk verwijderen**: policies, perspectieven, principles, gates of stappen selecteren en na een bevestiging in één keer verwijderen; alles of niets, en bij wat niet weg kan staat waardoor (wijziging `doc/changes/meerdere-verwijderen.md`). Contract studio-api 0.3.0: `/v1/fcds/{id}/delete`, en `usedBy` per policy en gegeven.
 - Versietag: verandert de versie op `main`, dan zet een GitHub Action de tag `v<versie>` (`.github/workflows/tag.yml`, gedeeld vanuit `fcd`).
