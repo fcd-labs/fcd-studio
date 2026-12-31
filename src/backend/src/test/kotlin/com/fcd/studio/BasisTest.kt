@@ -60,6 +60,26 @@ class BasisTest {
     }
 
     @Test
+    fun `F9 a policy that is saved keeps its place in its gate, and goes to the end of another gate`() {
+        // An explicit order: the pipeline follows the order of the policies.
+        var fcd = Edits.movePolicy(TestKit.fixtureBasis(), "database-postgresql", up = true)
+        val policies = { gate: String -> fcd.find(Kind.QualityGate, gate)!!.list("policies") }
+        val save = { change: (PolicyEdit) -> PolicyEdit ->
+            val edit = change(TestKit.editOf(view(fcd, "database-postgresql")))
+            fcd = Edits.putPolicy(fcd, "database-postgresql", edit, create = false, owned = false)
+        }
+        assertEquals(listOf("database-postgresql", "unit-testing"), policies("code"))
+
+        save { it.copy(title = "De data staat in PostgreSQL 18") }
+        assertEquals(listOf("database-postgresql", "unit-testing"), policies("code"))
+
+        val before = policies("deploy")
+        save { it.copy(gate = "deploy") }
+        assertEquals(listOf("unit-testing"), policies("code"))
+        assertEquals(before + "database-postgresql", policies("deploy"))
+    }
+
+    @Test
     fun `S1 a new policy with a new step and a new gate, and perspectives and principles added and removed`() {
         var fcd = TestKit.fixtureBasis()
         fcd = Edits.putPerspective(fcd, "operations", "Operations", null, create = true)

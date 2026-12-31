@@ -17,6 +17,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - `CLAUDE.md` verwijst naar de gezamenlijke regels in `fcd/CLAUDE.md`.
 - Wat nog in gebruik is, kan niet meer weg, ook niet één voor één; een policy uit FCD-basis kan in een FCD-‹naam› niet weg, ook niet via een import.
 - `doc/changes/policy-schrijven.md`: de besluiten over stap, policy en gate, en een checklist om een policy te schrijven, met voorbeelden.
+- `doc/log.md`: analyses en overwegingen bij FCD-basis; als eerste de principles.
 - `doc/makingOf.md`: hoe FCD-studio gemaakt is met Claude Code (tijden en tokens per werkblok).
 - nginx antwoordt alleen op de eigen hostnamen (127.0.0.1, localhost en studio-frontend; anders 421) en de eigen origin (anders 403).
 - De git-commando's onder Vastleggen gebruiken de naam van de map (`fcd-‹naam›`) in plaats van de titel, met een versie x.y.z.
@@ -27,6 +28,9 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 - De pagina wordt niet meer door de browser bewaard (`Cache-Control: no-cache`); de gebouwde bestanden wel (met hash, immutable); een ontbrekend bestand is een 404 in plaats van de pagina (F20).
 - De accentkleur is het blauw van het icoon, niet meer paars (F19). De lijst en het paneel ernaast zijn even hoog (F18). Responsive: op een smal scherm staan de panelen onder elkaar (F17). De selectierand gaat om de hele regel, ook om de pijltjes (F16).
 - Gegevens: de keuzes passen in het paneel (twee bij twee) en blijven bovenaan de lijst staan; het paneel rechts blijft staan als de pagina scrolt, ook bij Policies (finding F15).
+
+### Opgelost
+- Een policy die je opslaat, houdt zijn plek in de gate. Hij kwam achteraan te staan, waardoor ook de volgorde van de pipeline veranderde (bijvoorbeeld Releasen vóór Deployen).
 
 ## [0.2.0] - 2026-12-19
 

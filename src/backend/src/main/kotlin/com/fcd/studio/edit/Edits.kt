@@ -102,8 +102,13 @@ object Edits {
         out =
             out.map { d ->
                 if (d.kind != Kind.QualityGate) return@map d
-                val without = d.list("policies").filterNot { it == name }
-                d.with("policies", if (d.name == gate) without + name else without)
+                val policies = d.list("policies")
+                when {
+                    d.name != gate -> d.with("policies", policies.filterNot { it == name })
+                    // Already in this gate: it keeps its place, since the pipeline follows this order (F9).
+                    name in policies -> d
+                    else -> d.with("policies", policies + name)
+                }
             }
 
         val step = edit.newStep?.name ?: edit.step
