@@ -1,6 +1,13 @@
-# De basis van FCD: policies, principles, perspectieven, quality gates en stappen.
-# Geschreven door FCD-policy; wijzig via FCD-policy. Schema: contracts/fcd.schema.json.
+# fcd-basis.fcd.yaml: de way of working, met de policies en hun eigenschappen.
+# Geschreven door FCD-studio; wijzig via FCD-studio. Schema: contracts/fcd.schema.json (fcd/v0).
 # afterSteps bij een quality gate is afgeleid (uit de stappen en hun volgorde).
+---
+apiVersion: fcd/v0
+kind: Factory
+metadata:
+  name: fcd-basis
+spec:
+  version: 0.1.0
 ---
 apiVersion: fcd/v0
 kind: Perspective
@@ -268,7 +275,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: unit-testing
-  title: Unittesten
+  title: Alle unittests slagen
 spec:
   principles:
     - automated-testing
@@ -279,7 +286,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: integration-testing
-  title: Integratietesten
+  title: De integratietests draaien tegen PostgreSQL
 spec:
   principles:
     - automated-testing
@@ -290,7 +297,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: end-to-end-testing
-  title: "End-to-end testen, keuze Playwright"
+  title: "De end-to-end tests slagen in Playwright, met stubs voor keuken, bar en kassa"
 spec:
   principles:
     - automated-testing
@@ -303,78 +310,20 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: exploratory-testing
-  title: "Exploratory testen, door een mens"
+  title: Een tester heeft exploratory getest
 spec:
   principles:
     - manual-testing
   perspectives:
     - testing
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: tdd-open
-  title: Bij elke codewijziging hoort een test in dezelfde wijziging
-spec:
-  principles:
-    - tdd
-  perspectives:
-    - testing
-    - ai
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: local-test-before-merge
-  title: Vóór de merge lokaal testen met hetzelfde script
-spec:
-  principles:
-    - shift-left
-  perspectives:
-    - testing
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: test-once-run-many-open
-  title: "Dezelfde testset draait lokaal, in de pipeline en op elke omgeving"
-spec:
-  principles:
-    - test-once-run-many
-  perspectives:
-    - testing
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: key-result-in-use
-  title: "Key result meten in gebruik: bestelling aan bij keuken, bar en kassa"
-spec:
-  principles:
-    - shift-right
-  perspectives:
-    - testing
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: contract-openapi
-  title: "Contract, keuze OpenAPI"
-spec:
-  principles:
-    - contract-first
-  perspectives:
-    - architecture
-    - testing
-  decisions:
-    - OpenAPI
+  manual: true
+  approver: tester
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: contract-test-provider
-  title: Contracttest provider
+  title: De provider voldoet aan het OpenAPI-contract
 spec:
   principles:
     - contract-first
@@ -386,7 +335,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: contract-test-consumer
-  title: Contracttest consumer
+  title: De consumer gebruikt de API zoals het OpenAPI-contract zegt
 spec:
   principles:
     - contract-first
@@ -397,32 +346,8 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: database-postgresql
-  title: "Database, keuze PostgreSQL"
-spec:
-  principles:
-    - datamodel-first
-  perspectives:
-    - architecture
-  decisions:
-    - PostgreSQL
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: layers
-  title: "Micro-frontend (Angular), UX-API (Kotlin), backend (Kotlin), datastore"
-spec:
-  principles:
-    - layered-structure
-  perspectives:
-    - architecture
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
   name: whole-subproduct-compose
-  title: Hele subproduct met docker-compose
+  title: Het hele subproduct staat gezond met docker-compose
 spec:
   principles:
     - deployable-unit
@@ -434,7 +359,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: semantic-versioning
-  title: Semantic versioning op één plek
+  title: Elke versie volgt semantic versioning en staat alleen in versions.env
 spec:
   principles:
     - subproduct-version
@@ -444,41 +369,8 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: stubs-kitchen-bar-cash-register
-  title: "Stubs keuken, bar en kassa"
-spec:
-  principles:
-    - stubs
-  perspectives:
-    - architecture
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: one-bash-script
-  title: Eén bash-script
-spec:
-  principles:
-    - only-way-to-production
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: github-actions-same-script
-  title: GitHub Actions roept hetzelfde script aan
-spec:
-  principles:
-    - only-way-to-production
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: same-image
-  title: Hetzelfde image van bouwen tot uitrol
+  name: image-traceable-to-commit
+  title: Elk image is herleidbaar tot de commit waaruit het is gebouwd
 spec:
   principles:
     - build-once-deploy-many
@@ -488,98 +380,8 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: container-images
-  title: Container-images
-spec:
-  principles:
-    - containerization
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: run-on-kubernetes
-  title: Draaien op Kubernetes
-spec:
-  principles:
-    - kubernetes
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: environments-otap
-  title: "Omgevingen O, T, A en P"
-spec:
-  principles:
-    - environments
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: local-git-server
-  title: Lokale git-server; de pipeline rolt uit
-spec:
-  principles:
-    - gitops
-  perspectives:
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: automate-build-test-deploy-release
-  title: "Bouwen, testen, uitrollen en releasen gaan automatisch"
-spec:
-  principles:
-    - automate-everything
-  perspectives:
-    - agile-devops
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: single-source-of-truth-open
-  title: "Alle code en configuratie staan in Git. Wat draait, is terug te voeren op één commit"
-spec:
-  principles:
-    - single-source-of-truth
-  perspectives:
-    - agile-devops
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: everything-as-code-open
-  title: "Infrastructuur, pipeline en omgevingen zijn beschreven in bestanden (compose, manifests, workflows). Niets wordt met de hand op een omgeving ingesteld"
-spec:
-  principles:
-    - everything-as-code
-  perspectives:
-    - agile-devops
-    - continuous-delivery
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: declarative-file
-  title: Het declaratieve bestand
-spec:
-  principles:
-    - declarative
-  perspectives:
-    - agile-devops
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
   name: no-secrets
-  title: Geen geheimen
+  title: De code bevat geen geheimen
 spec:
   principles:
     - secure-by-default
@@ -590,7 +392,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: no-insecure-configuration
-  title: Geen onveilige configuratie
+  title: De configuratie bevat geen kritieke of hoge bevindingen
 spec:
   principles:
     - secure-by-default
@@ -601,7 +403,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: no-critical-high-vulnerabilities
-  title: Geen kritieke of hoge kwetsbaarheden
+  title: De images en libraries bevatten geen kritieke of hoge kwetsbaarheden
 spec:
   principles:
     - secure-supply-chain
@@ -612,7 +414,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: libraries-fresh
-  title: "Libraries vers: hoogstens één major achter"
+  title: Elke library loopt hoogstens één major-versie achter
 spec:
   principles:
     - secure-supply-chain
@@ -623,7 +425,7 @@ apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: allowed-licenses-sbom
-  title: "Toegestane licenties, met SBOM"
+  title: Elke library in de SBOM heeft een toegestane licentie
 spec:
   principles:
     - secure-supply-chain
@@ -634,55 +436,36 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: product-owner-approves
-  title: De product owner keurt afwijkingen goed
-spec:
-  principles:
-    - human-approves
-  perspectives:
-    - team
-    - quality
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: product-owner-approves-start-release
-  title: De product owner keurt goed bij de start en vóór het releasen
+  name: product-owner-approves-release
+  title: De product owner keurt goed vóór het releasen
 spec:
   principles:
     - human-approves
   perspectives:
     - team
     - continuous-delivery
+  manual: true
+  approver: product owner
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: out-of-scope-open
-  title: Er wordt alleen gebouwd wat in de intent of in een wijziging in doc/changes/ staat. Elke wijziging verwijst ernaar
+  title: Elke wijziging verwijst naar de intent of doc/changes/
 spec:
   principles:
     - out-of-scope
   perspectives:
     - quality
     - ai
----
-apiVersion: fcd/v0
-kind: Policy
-metadata:
-  name: language-open
-  title: "Bestanden voor mensen (intent, docs, titels) zijn in het Nederlands. Code en namen in de code zijn in het Engels"
-spec:
-  principles:
-    - language
-  perspectives:
-    - quality
+  manual: true
+  approver: product owner
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
   name: static-check-lint
-  title: "Statische controle: lint schoon"
+  title: De statische controle vindt geen lintfouten
 spec:
   principles:
     - shift-left
@@ -692,25 +475,59 @@ spec:
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: generated-never-by-hand
-  title: Gegenereerde bestanden worden nooit met de hand gewijzigd. Een stap genereert opnieuw en vergelijkt
+  name: frontend-eslint
+  title: De frontendcode voldoet aan de ESLint-regels
 spec:
   principles:
-    - single-source-of-truth
+    - shift-left
   perspectives:
-    - agile-devops
+    - quality
 ---
 apiVersion: fcd/v0
 kind: Policy
 metadata:
-  name: one-dashboard
-  title: "FCD-dashboard is de enige plek voor de status: pipeline, gates, key result en explains. Het leest uit de pipeline en FCD-policy, zonder eigen gegevens"
+  name: test-coverage
+  title: De testdekking is minstens 80%
 spec:
   principles:
-    - single-source-of-truth
+    - automated-testing
   perspectives:
-    - agile-devops
-    - team
+    - testing
+    - quality
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: dast-clean
+  title: De draaiende applicatie heeft geen hoge of kritieke bevindingen in de DAST-scan
+spec:
+  principles:
+    - secure-by-default
+  perspectives:
+    - security
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: response-time
+  title: 95% van de verzoeken krijgt binnen 1 seconde antwoord
+spec:
+  principles:
+    - automated-testing
+  perspectives:
+    - testing
+    - quality
+---
+apiVersion: fcd/v0
+kind: Policy
+metadata:
+  name: deployed-image-is-built-image
+  title: Elk uitgerold image is hetzelfde als het image dat is gebouwd en gescand
+spec:
+  principles:
+    - build-once-deploy-many
+  perspectives:
+    - continuous-delivery
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -719,13 +536,9 @@ metadata:
   title: Goedkeuring
 spec:
   policies:
-    - product-owner-approves-start-release
-    - product-owner-approves
     - out-of-scope-open
-  beforeSteps:
-    - static-check
-    - release
-  approver: product owner
+  afterSteps:
+    - scope-check
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -735,17 +548,17 @@ metadata:
 spec:
   policies:
     - unit-testing
-    - contract-openapi
+    - test-coverage
+    - static-check-lint
+    - frontend-eslint
     - contract-test-provider
     - contract-test-consumer
     - semantic-versioning
-    - static-check-lint
-    - tdd-open
-    - generated-never-by-hand
   afterSteps:
-    - static-check
     - unit-tests
+    - static-check
     - contract-test
+    - version-check
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -755,11 +568,10 @@ metadata:
 spec:
   policies:
     - integration-testing
-    - container-images
-    - automate-build-test-deploy-release
+    - image-traceable-to-commit
   afterSteps:
-    - build
     - integration-tests
+    - build
 ---
 apiVersion: fcd/v0
 kind: QualityGate
@@ -787,15 +599,19 @@ metadata:
   title: Uitrolgate
 spec:
   policies:
-    - end-to-end-testing
     - whole-subproduct-compose
-    - same-image
-    - test-once-run-many-open
-    - single-source-of-truth-open
-    - everything-as-code-open
+    - deployed-image-is-built-image
+    - end-to-end-testing
+    - dast-clean
+    - response-time
+    - exploratory-testing
+    - product-owner-approves-release
   afterSteps:
     - deploy
+    - image-check
     - end-to-end-tests
+    - exploratory-test
+    - release
 ---
 apiVersion: fcd/v0
 kind: Pipeline
@@ -803,19 +619,29 @@ metadata:
   name: pipeline
   title: Pipeline
 spec:
-  steps:
-    - static-check
-    - unit-tests
-    - contract-test
+  gates:
+    - human
+    - code
     - build
+    - security
+    - deploy
+  steps:
+    - scope-check
+    - unit-tests
+    - static-check
+    - contract-test
+    - version-check
     - integration-tests
+    - build
     - vulnerabilities
     - secrets
     - configuration
     - freshness
     - sbom-licenses
     - deploy
+    - image-check
     - end-to-end-tests
+    - exploratory-test
     - release
   backlog:
     - eslint
@@ -861,6 +687,7 @@ metadata:
   title: Bouwen
 spec:
   level: container
+  policy: image-traceable-to-commit
   gate: build
 ---
 apiVersion: fcd/v0
@@ -930,6 +757,7 @@ metadata:
   title: Deployen
 spec:
   level: subProduct
+  policy: whole-subproduct-compose
   gate: deploy
 ---
 apiVersion: fcd/v0
@@ -949,7 +777,8 @@ metadata:
   title: Releasen
 spec:
   level: subProduct
-  gate: human
+  policy: product-owner-approves-release
+  gate: deploy
 ---
 apiVersion: fcd/v0
 kind: Step
@@ -958,6 +787,8 @@ metadata:
   title: ESLint
 spec:
   level: container
+  policy: frontend-eslint
+  gate: code
   status: backlog
 ---
 apiVersion: fcd/v0
@@ -967,6 +798,8 @@ metadata:
   title: Testdekking
 spec:
   level: container
+  policy: test-coverage
+  gate: code
   status: backlog
 ---
 apiVersion: fcd/v0
@@ -987,6 +820,8 @@ metadata:
   title: DAST
 spec:
   level: subProduct
+  policy: dast-clean
+  gate: deploy
   status: backlog
 ---
 apiVersion: fcd/v0
@@ -996,4 +831,46 @@ metadata:
   title: Performancetests
 spec:
   level: subProduct
+  policy: response-time
+  gate: deploy
   status: backlog
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: version-check
+  title: Versiecontrole
+spec:
+  level: subProduct
+  policy: semantic-versioning
+  gate: code
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: exploratory-test
+  title: Exploratory test
+spec:
+  level: subProduct
+  policy: exploratory-testing
+  gate: deploy
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: scope-check
+  title: Scopecontrole
+spec:
+  level: subProduct
+  policy: out-of-scope-open
+  gate: human
+---
+apiVersion: fcd/v0
+kind: Step
+metadata:
+  name: image-check
+  title: Imagecontrole
+spec:
+  level: subProduct
+  policy: deployed-image-is-built-image
+  gate: deploy

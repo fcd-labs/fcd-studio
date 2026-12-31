@@ -5,6 +5,7 @@ Wijzigingen van het subproduct FCD-studio, per versie. Formaat: [Keep a Changelo
 ## [Unreleased]
 
 ### Toegevoegd
+- **FCD-basis 0.1.0**: de eerste vastgelegde versie, met 22 policies, 5 gates en de Overzichtsplaat (`fcd-basis/fcd/` en `fcd-basis/platen/`). De startinhoud uit fcd-policy is nagelopen: policies zonder controle zijn weg, de andere zijn uitspraken die waar of niet waar zijn.
 - **Meerdere tegelijk verwijderen**: policies, perspectieven, principles, gates of stappen selecteren en na een bevestiging in één keer verwijderen; alles of niets, en bij wat niet weg kan staat waardoor (wijziging `doc/changes/meerdere-verwijderen.md`). Contract studio-api 0.3.0: `/v1/fcds/{id}/delete`, en `usedBy` per policy en gegeven.
 - Versietag: verandert de versie op `main`, dan zet een GitHub Action de tag `v<versie>` (`.github/workflows/tag.yml`, gedeeld vanuit `fcd`).
 - **Stappen in Gegevens** (finding F14): toevoegen, wijzigen, hernoemen en verwijderen, met niveau en backlog; de pipeline gaat mee. **Een policy hernoemen** (F12): stap, gate, explain en "in de plaats van" gaan mee; in een FCD-‹naam› alleen een eigen policy (wijziging `doc/changes/stappen-en-namen.md`).

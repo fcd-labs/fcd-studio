@@ -1,0 +1,14 @@
+# pipeline-basis.fcd.yaml: de praktische zaken van FCD-pipeline, zoals de omgeving en de poorten (Environment).
+# Startinhoud van FCD-studio; de eigenaar past hem aan.
+---
+apiVersion: fcd/v0
+kind: Environment
+metadata:
+  name: basis
+  title: lokaal
+spec:
+  composeProjectPrefix: basis
+  ports:
+    dashboard: 8070
+    registry: 8071
+    registry-ui: 8072

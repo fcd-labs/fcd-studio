@@ -1,0 +1,16 @@
+# dashboard-basis.fcd.yaml: de praktische zaken van FCD-dashboard, zoals de titel en de layout (Dashboard).
+# Startinhoud van FCD-studio; de eigenaar past hem aan.
+---
+apiVersion: fcd/v0
+kind: Dashboard
+metadata:
+  name: dashboard
+  title: Dashboard
+spec:
+  uses:
+    subProduct: fcd-dashboard
+    version: 0.5.0
+  live:
+    layout: stacked
+    presentation:
+      title: fcd-basis – live
